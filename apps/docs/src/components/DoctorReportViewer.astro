@@ -85,13 +85,15 @@ import { Alert, Badge, Button, Card, Field, Label, Textarea } from '@santi020k/l
     workspaceProjects: ['packages/app', 'packages/shared']
   }
 
+  const docsPath = (path: string): string => `${window.location.pathname.startsWith('/v2/') ? '/v2' : ''}${path}`
+
   const guidanceFor = (message: string, payload: DoctorPayload): Guidance => {
     const normalized = message.toLowerCase()
 
     if (normalized.includes('v1 framework')) {
       return {
         command: 'npx @santi020k/eslint-config-basic migrate --write',
-        href: '/guide/migration-v1-to-v2/',
+        href: docsPath('/guide/migration-v1-to-v2/'),
         label: 'Open migration guide'
       }
     }
@@ -99,36 +101,44 @@ import { Alert, Badge, Button, Card, Field, Label, Textarea } from '@santi020k/l
     if (normalized.includes('no eslint.config')) {
       return {
         command: 'npx @santi020k/eslint-config-basic init',
-        href: '/guide/cli/#usage',
+        href: docsPath('/guide/cli/#usage'),
         label: 'Create a config'
       }
     }
 
     if (normalized.includes('could not be loaded')) {
-      return { command: 'npx eslint .', href: '/guide/troubleshooting/', label: 'Troubleshoot config loading' }
+      return {
+        command: 'npx eslint .',
+        href: docsPath('/guide/troubleshooting/'),
+        label: 'Troubleshoot config loading'
+      }
     }
 
     if (normalized.includes('workspace') || normalized.includes('projects scoping')) {
-      return { href: '/guide/monorepo/', label: 'Configure the monorepo' }
+      return { href: docsPath('/guide/monorepo/'), label: 'Configure the monorepo' }
     }
 
     if (normalized.includes('two eslint copies')) {
       return {
         command: `${payload.packageManager ?? 'pnpm'} dedupe`,
-        href: '/guide/troubleshooting/#two-eslint-versions-are-installed',
+        href: docsPath('/guide/troubleshooting/#two-eslint-versions-are-installed'),
         label: 'Resolve duplicate ESLint versions'
       }
     }
 
     if (normalized.includes('lite config') && payload.liteInstallCommand) {
-      return { command: payload.liteInstallCommand, href: '/guide/lite-migration/', label: 'Review Lite setup' }
+      return {
+        command: payload.liteInstallCommand,
+        href: docsPath('/guide/lite-migration/'),
+        label: 'Review Lite setup'
+      }
     }
 
     if (normalized.includes('lint script')) {
-      return { href: '/guide/installation/', label: 'Review installation steps' }
+      return { href: docsPath('/guide/installation/'), label: 'Review installation steps' }
     }
 
-    return { href: '/guide/troubleshooting/', label: 'Open troubleshooting' }
+    return { href: docsPath('/guide/troubleshooting/'), label: 'Open troubleshooting' }
   }
 
   const createFinding = (kind: 'issue' | 'warning', message: string, payload: DoctorPayload): HTMLElement => {
