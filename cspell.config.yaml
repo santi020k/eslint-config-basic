@@ -27,6 +27,7 @@ words:
   - codecov
   - codegen
   - commitlint
+  - commitprompt
   - commonmark
   - cspell
   - darraghor
