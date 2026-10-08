@@ -73,3 +73,10 @@ inside the validation workflow.
 After Pages deployment, the workflow checks `release-build.json` against the exact
 build commit, representative live routes, and the Pagefind search bundle. It retries
 briefly for deployment propagation and fails if the live site stays stale or broken.
+
+## Generated social images
+
+The documentation uses `@santi020k/og` 1.2 presets and a route manifest with content-versioned
+image URLs. Generation fingerprints include copy, assets, renderer configuration and the
+library version, so regenerated cards invalidate social preview caches. Run the workspace
+build to regenerate cards and verify the built metadata, images and sitemap audit.

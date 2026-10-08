@@ -153,6 +153,8 @@ peerDependencyRules:
     typescript: "*"
 
 minimumReleaseAgeExclude:
+  # OG 1.2 pins this stable renderer; retain the age gate for every other dependency.
+  - satori@0.36.0
   - '@santi020k/lumen'
   - '@santi020k/lumen-astro'
   - '@santi020k/lumen-core'

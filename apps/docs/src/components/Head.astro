@@ -4,9 +4,25 @@ import StarlightMetadataHead from '@santi020k/og/astro/starlight'
 import { serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
 
 import { readDocumentMetadata } from '../data/document-metadata'
+import { getGeneratedSocialImagePath } from '../lib/generated-social-image'
 
 const route: StarlightRouteData = Astro.locals.starlightRoute
 const { description, title } = readDocumentMetadata(route.entry, route.siteTitle)
+const imagePath = getGeneratedSocialImagePath(Astro.url.pathname)
+
+if (imagePath) {
+  const imageUrl = new URL(imagePath, Astro.site ?? Astro.url.origin).href
+
+  route.head = route.head.filter(item => item.tag !== 'meta' || (
+    item.attrs?.property !== 'og:image' && item.attrs?.name !== 'twitter:image'
+  ))
+
+  route.head.push(
+    { attrs: { content: imageUrl, property: 'og:image' }, tag: 'meta' },
+    { attrs: { content: imageUrl, name: 'twitter:image' }, tag: 'meta' }
+  )
+}
+
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href
 const indexable = Astro.url.pathname !== '/404' && Astro.url.pathname !== '/404/'
 

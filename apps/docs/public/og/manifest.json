@@ -1,5 +1,5 @@
 {
-  "generatorVersion": "1.1.1",
+  "generatorVersion": "1.2.0",
   "routes": {
     "/api/": {
       "images": [
@@ -8,7 +8,8 @@
           "height": 630,
           "output": "api.webp",
           "primary": true,
-          "url": "/og/api.webp",
+          "url": "/og/api.webp?v=7c792f39d941",
+          "version": "7c792f39d941",
           "width": 1200
         }
       ],
@@ -21,7 +22,8 @@
           "height": 630,
           "output": "api--reference--astro--src.webp",
           "primary": true,
-          "url": "/og/api--reference--astro--src.webp",
+          "url": "/og/api--reference--astro--src.webp?v=ac35444d8ae0",
+          "version": "ac35444d8ae0",
           "width": 1200
         }
       ],
@@ -34,7 +36,8 @@
           "height": 630,
           "output": "api--reference--basic--src.webp",
           "primary": true,
-          "url": "/og/api--reference--basic--src.webp",
+          "url": "/og/api--reference--basic--src.webp?v=1e1bf8412a6a",
+          "version": "1e1bf8412a6a",
           "width": 1200
         }
       ],
@@ -47,7 +50,8 @@
           "height": 630,
           "output": "api--reference--core--src.webp",
           "primary": true,
-          "url": "/og/api--reference--core--src.webp",
+          "url": "/og/api--reference--core--src.webp?v=6b0b81be074d",
+          "version": "6b0b81be074d",
           "width": 1200
         }
       ],
@@ -60,7 +64,8 @@
           "height": 630,
           "output": "api--reference--expo--src.webp",
           "primary": true,
-          "url": "/og/api--reference--expo--src.webp",
+          "url": "/og/api--reference--expo--src.webp?v=e708caf54e96",
+          "version": "e708caf54e96",
           "width": 1200
         }
       ],
@@ -73,7 +78,8 @@
           "height": 630,
           "output": "api--reference.webp",
           "primary": true,
-          "url": "/og/api--reference.webp",
+          "url": "/og/api--reference.webp?v=42113ea0bdf5",
+          "version": "42113ea0bdf5",
           "width": 1200
         }
       ],
@@ -86,7 +92,8 @@
           "height": 630,
           "output": "api--reference--integrations--src.webp",
           "primary": true,
-          "url": "/og/api--reference--integrations--src.webp",
+          "url": "/og/api--reference--integrations--src.webp?v=585235e7f9eb",
+          "version": "585235e7f9eb",
           "width": 1200
         }
       ],
@@ -99,7 +106,8 @@
           "height": 630,
           "output": "api--reference--nest--src.webp",
           "primary": true,
-          "url": "/og/api--reference--nest--src.webp",
+          "url": "/og/api--reference--nest--src.webp?v=2347376e5aad",
+          "version": "2347376e5aad",
           "width": 1200
         }
       ],
@@ -112,7 +120,8 @@
           "height": 630,
           "output": "api--reference--next--src.webp",
           "primary": true,
-          "url": "/og/api--reference--next--src.webp",
+          "url": "/og/api--reference--next--src.webp?v=35bf8e5988e2",
+          "version": "35bf8e5988e2",
           "width": 1200
         }
       ],
@@ -125,7 +134,8 @@
           "height": 630,
           "output": "api--reference--react--src.webp",
           "primary": true,
-          "url": "/og/api--reference--react--src.webp",
+          "url": "/og/api--reference--react--src.webp?v=dc9621a2fb69",
+          "version": "dc9621a2fb69",
           "width": 1200
         }
       ],
@@ -138,7 +148,8 @@
           "height": 630,
           "output": "api--reference--typescript--src.webp",
           "primary": true,
-          "url": "/og/api--reference--typescript--src.webp",
+          "url": "/og/api--reference--typescript--src.webp?v=1d6fbe10e31e",
+          "version": "1d6fbe10e31e",
           "width": 1200
         }
       ],
@@ -151,7 +162,8 @@
           "height": 630,
           "output": "frameworks--angular.webp",
           "primary": true,
-          "url": "/og/frameworks--angular.webp",
+          "url": "/og/frameworks--angular.webp?v=33ca23cc154f",
+          "version": "33ca23cc154f",
           "width": 1200
         }
       ],
@@ -164,7 +176,8 @@
           "height": 630,
           "output": "frameworks--astro.webp",
           "primary": true,
-          "url": "/og/frameworks--astro.webp",
+          "url": "/og/frameworks--astro.webp?v=703d12ffd54e",
+          "version": "703d12ffd54e",
           "width": 1200
         }
       ],
@@ -177,7 +190,8 @@
           "height": 630,
           "output": "frameworks--expo.webp",
           "primary": true,
-          "url": "/og/frameworks--expo.webp",
+          "url": "/og/frameworks--expo.webp?v=81b62a92ddd9",
+          "version": "81b62a92ddd9",
           "width": 1200
         }
       ],
@@ -190,7 +204,8 @@
           "height": 630,
           "output": "frameworks--hono.webp",
           "primary": true,
-          "url": "/og/frameworks--hono.webp",
+          "url": "/og/frameworks--hono.webp?v=38ab8b1dea3c",
+          "version": "38ab8b1dea3c",
           "width": 1200
         }
       ],
@@ -203,7 +218,8 @@
           "height": 630,
           "output": "frameworks--lit.webp",
           "primary": true,
-          "url": "/og/frameworks--lit.webp",
+          "url": "/og/frameworks--lit.webp?v=76f3aae3f956",
+          "version": "76f3aae3f956",
           "width": 1200
         }
       ],
@@ -216,7 +232,8 @@
           "height": 630,
           "output": "frameworks--nest.webp",
           "primary": true,
-          "url": "/og/frameworks--nest.webp",
+          "url": "/og/frameworks--nest.webp?v=61f24d97a5d1",
+          "version": "61f24d97a5d1",
           "width": 1200
         }
       ],
@@ -229,7 +246,8 @@
           "height": 630,
           "output": "frameworks--next.webp",
           "primary": true,
-          "url": "/og/frameworks--next.webp",
+          "url": "/og/frameworks--next.webp?v=8effeda461fe",
+          "version": "8effeda461fe",
           "width": 1200
         }
       ],
@@ -242,7 +260,8 @@
           "height": 630,
           "output": "frameworks--nuxt.webp",
           "primary": true,
-          "url": "/og/frameworks--nuxt.webp",
+          "url": "/og/frameworks--nuxt.webp?v=788d8f2a05a2",
+          "version": "788d8f2a05a2",
           "width": 1200
         }
       ],
@@ -255,7 +274,8 @@
           "height": 630,
           "output": "frameworks--preact.webp",
           "primary": true,
-          "url": "/og/frameworks--preact.webp",
+          "url": "/og/frameworks--preact.webp?v=837de0e8c318",
+          "version": "837de0e8c318",
           "width": 1200
         }
       ],
@@ -268,7 +288,8 @@
           "height": 630,
           "output": "frameworks--qwik.webp",
           "primary": true,
-          "url": "/og/frameworks--qwik.webp",
+          "url": "/og/frameworks--qwik.webp?v=64ee184ce038",
+          "version": "64ee184ce038",
           "width": 1200
         }
       ],
@@ -281,7 +302,8 @@
           "height": 630,
           "output": "frameworks--react-router.webp",
           "primary": true,
-          "url": "/og/frameworks--react-router.webp",
+          "url": "/og/frameworks--react-router.webp?v=38607b00fa22",
+          "version": "38607b00fa22",
           "width": 1200
         }
       ],
@@ -294,7 +316,8 @@
           "height": 630,
           "output": "frameworks--react.webp",
           "primary": true,
-          "url": "/og/frameworks--react.webp",
+          "url": "/og/frameworks--react.webp?v=9f642691bdc4",
+          "version": "9f642691bdc4",
           "width": 1200
         }
       ],
@@ -307,7 +330,8 @@
           "height": 630,
           "output": "frameworks--remix.webp",
           "primary": true,
-          "url": "/og/frameworks--remix.webp",
+          "url": "/og/frameworks--remix.webp?v=b048ec3124a2",
+          "version": "b048ec3124a2",
           "width": 1200
         }
       ],
@@ -320,7 +344,8 @@
           "height": 630,
           "output": "frameworks--slidev.webp",
           "primary": true,
-          "url": "/og/frameworks--slidev.webp",
+          "url": "/og/frameworks--slidev.webp?v=145f037f3caa",
+          "version": "145f037f3caa",
           "width": 1200
         }
       ],
@@ -333,7 +358,8 @@
           "height": 630,
           "output": "frameworks--solid.webp",
           "primary": true,
-          "url": "/og/frameworks--solid.webp",
+          "url": "/og/frameworks--solid.webp?v=29b6c3c90622",
+          "version": "29b6c3c90622",
           "width": 1200
         }
       ],
@@ -346,7 +372,8 @@
           "height": 630,
           "output": "frameworks--svelte.webp",
           "primary": true,
-          "url": "/og/frameworks--svelte.webp",
+          "url": "/og/frameworks--svelte.webp?v=c89adce500e4",
+          "version": "c89adce500e4",
           "width": 1200
         }
       ],
@@ -359,7 +386,8 @@
           "height": 630,
           "output": "frameworks--tanstack-start.webp",
           "primary": true,
-          "url": "/og/frameworks--tanstack-start.webp",
+          "url": "/og/frameworks--tanstack-start.webp?v=dc261b7b100c",
+          "version": "dc261b7b100c",
           "width": 1200
         }
       ],
@@ -372,7 +400,8 @@
           "height": 630,
           "output": "frameworks--typescript.webp",
           "primary": true,
-          "url": "/og/frameworks--typescript.webp",
+          "url": "/og/frameworks--typescript.webp?v=cea649fe3356",
+          "version": "cea649fe3356",
           "width": 1200
         }
       ],
@@ -385,7 +414,8 @@
           "height": 630,
           "output": "frameworks--vite.webp",
           "primary": true,
-          "url": "/og/frameworks--vite.webp",
+          "url": "/og/frameworks--vite.webp?v=89b68f1ea849",
+          "version": "89b68f1ea849",
           "width": 1200
         }
       ],
@@ -398,7 +428,8 @@
           "height": 630,
           "output": "frameworks--vue.webp",
           "primary": true,
-          "url": "/og/frameworks--vue.webp",
+          "url": "/og/frameworks--vue.webp?v=8b8606f3f1d3",
+          "version": "8b8606f3f1d3",
           "width": 1200
         }
       ],
@@ -411,7 +442,8 @@
           "height": 630,
           "output": "guide--acknowledgements.webp",
           "primary": true,
-          "url": "/og/guide--acknowledgements.webp",
+          "url": "/og/guide--acknowledgements.webp?v=701f5a803c07",
+          "version": "701f5a803c07",
           "width": 1200
         }
       ],
@@ -424,7 +456,8 @@
           "height": 630,
           "output": "guide--ai-agents.webp",
           "primary": true,
-          "url": "/og/guide--ai-agents.webp",
+          "url": "/og/guide--ai-agents.webp?v=ffe95964c164",
+          "version": "ffe95964c164",
           "width": 1200
         }
       ],
@@ -437,7 +470,8 @@
           "height": 630,
           "output": "guide--architecture.webp",
           "primary": true,
-          "url": "/og/guide--architecture.webp",
+          "url": "/og/guide--architecture.webp?v=adc31ac6f547",
+          "version": "adc31ac6f547",
           "width": 1200
         }
       ],
@@ -450,7 +484,8 @@
           "height": 630,
           "output": "guide--changelog.webp",
           "primary": true,
-          "url": "/og/guide--changelog.webp",
+          "url": "/og/guide--changelog.webp?v=4bc413d82d05",
+          "version": "4bc413d82d05",
           "width": 1200
         }
       ],
@@ -463,7 +498,8 @@
           "height": 630,
           "output": "guide--cli.webp",
           "primary": true,
-          "url": "/og/guide--cli.webp",
+          "url": "/og/guide--cli.webp?v=62bf294544c3",
+          "version": "62bf294544c3",
           "width": 1200
         }
       ],
@@ -476,7 +512,8 @@
           "height": 630,
           "output": "guide--config-builder.webp",
           "primary": true,
-          "url": "/og/guide--config-builder.webp",
+          "url": "/og/guide--config-builder.webp?v=0ad84ced914a",
+          "version": "0ad84ced914a",
           "width": 1200
         }
       ],
@@ -489,7 +526,8 @@
           "height": 630,
           "output": "guide--configuration.webp",
           "primary": true,
-          "url": "/og/guide--configuration.webp",
+          "url": "/og/guide--configuration.webp?v=0dbb1c471bc9",
+          "version": "0dbb1c471bc9",
           "width": 1200
         }
       ],
@@ -502,7 +540,8 @@
           "height": 630,
           "output": "guide--development.webp",
           "primary": true,
-          "url": "/og/guide--development.webp",
+          "url": "/og/guide--development.webp?v=f84e22a32b85",
+          "version": "f84e22a32b85",
           "width": 1200
         }
       ],
@@ -515,7 +554,8 @@
           "height": 630,
           "output": "guide--doctor-report.webp",
           "primary": true,
-          "url": "/og/guide--doctor-report.webp",
+          "url": "/og/guide--doctor-report.webp?v=cffe259b9e24",
+          "version": "cffe259b9e24",
           "width": 1200
         }
       ],
@@ -528,7 +568,8 @@
           "height": 630,
           "output": "guide--getting-started.webp",
           "primary": true,
-          "url": "/og/guide--getting-started.webp",
+          "url": "/og/guide--getting-started.webp?v=54f7dab150a9",
+          "version": "54f7dab150a9",
           "width": 1200
         }
       ],
@@ -541,7 +582,8 @@
           "height": 630,
           "output": "guide--inspector.webp",
           "primary": true,
-          "url": "/og/guide--inspector.webp",
+          "url": "/og/guide--inspector.webp?v=323463067f27",
+          "version": "323463067f27",
           "width": 1200
         }
       ],
@@ -554,7 +596,8 @@
           "height": 630,
           "output": "guide--installation.webp",
           "primary": true,
-          "url": "/og/guide--installation.webp",
+          "url": "/og/guide--installation.webp?v=6f14a8d7ee4f",
+          "version": "6f14a8d7ee4f",
           "width": 1200
         }
       ],
@@ -567,7 +610,8 @@
           "height": 630,
           "output": "guide--lite-migration.webp",
           "primary": true,
-          "url": "/og/guide--lite-migration.webp",
+          "url": "/og/guide--lite-migration.webp?v=1f963264d755",
+          "version": "1f963264d755",
           "width": 1200
         }
       ],
@@ -580,7 +624,8 @@
           "height": 630,
           "output": "guide--migration-v1-to-v2.webp",
           "primary": true,
-          "url": "/og/guide--migration-v1-to-v2.webp",
+          "url": "/og/guide--migration-v1-to-v2.webp?v=87ac3485ae45",
+          "version": "87ac3485ae45",
           "width": 1200
         }
       ],
@@ -593,7 +638,8 @@
           "height": 630,
           "output": "guide--migration-v2-to-v3.webp",
           "primary": true,
-          "url": "/og/guide--migration-v2-to-v3.webp",
+          "url": "/og/guide--migration-v2-to-v3.webp?v=ff86ce96e224",
+          "version": "ff86ce96e224",
           "width": 1200
         }
       ],
@@ -606,7 +652,8 @@
           "height": 630,
           "output": "guide--monorepo.webp",
           "primary": true,
-          "url": "/og/guide--monorepo.webp",
+          "url": "/og/guide--monorepo.webp?v=6d982a651158",
+          "version": "6d982a651158",
           "width": 1200
         }
       ],
@@ -619,7 +666,8 @@
           "height": 630,
           "output": "guide--playgrounds.webp",
           "primary": true,
-          "url": "/og/guide--playgrounds.webp",
+          "url": "/og/guide--playgrounds.webp?v=f41833cc79e1",
+          "version": "f41833cc79e1",
           "width": 1200
         }
       ],
@@ -632,7 +680,8 @@
           "height": 630,
           "output": "guide--presets.webp",
           "primary": true,
-          "url": "/og/guide--presets.webp",
+          "url": "/og/guide--presets.webp?v=5bccaa3baa3b",
+          "version": "5bccaa3baa3b",
           "width": 1200
         }
       ],
@@ -645,7 +694,8 @@
           "height": 630,
           "output": "guide--releases.webp",
           "primary": true,
-          "url": "/og/guide--releases.webp",
+          "url": "/og/guide--releases.webp?v=ec9e2a9a1754",
+          "version": "ec9e2a9a1754",
           "width": 1200
         }
       ],
@@ -658,7 +708,8 @@
           "height": 630,
           "output": "guide--runtime.webp",
           "primary": true,
-          "url": "/og/guide--runtime.webp",
+          "url": "/og/guide--runtime.webp?v=ff2a3c81c458",
+          "version": "ff2a3c81c458",
           "width": 1200
         }
       ],
@@ -671,7 +722,8 @@
           "height": 630,
           "output": "guide--troubleshooting.webp",
           "primary": true,
-          "url": "/og/guide--troubleshooting.webp",
+          "url": "/og/guide--troubleshooting.webp?v=2a40c6144948",
+          "version": "2a40c6144948",
           "width": 1200
         }
       ],
@@ -684,7 +736,8 @@
           "height": 630,
           "output": "guide--v4-removals.webp",
           "primary": true,
-          "url": "/og/guide--v4-removals.webp",
+          "url": "/og/guide--v4-removals.webp?v=e5c9debd7dfb",
+          "version": "e5c9debd7dfb",
           "width": 1200
         }
       ],
@@ -697,7 +750,8 @@
           "height": 630,
           "output": "index.webp",
           "primary": true,
-          "url": "/og/index.webp",
+          "url": "/og/index.webp?v=463f746556a0",
+          "version": "463f746556a0",
           "width": 1200
         }
       ],
@@ -710,7 +764,8 @@
           "height": 630,
           "output": "packages--basic.webp",
           "primary": true,
-          "url": "/og/packages--basic.webp",
+          "url": "/og/packages--basic.webp?v=f29d970569c6",
+          "version": "f29d970569c6",
           "width": 1200
         }
       ],
@@ -723,7 +778,8 @@
           "height": 630,
           "output": "packages--core.webp",
           "primary": true,
-          "url": "/og/packages--core.webp",
+          "url": "/og/packages--core.webp?v=46ada938d2aa",
+          "version": "46ada938d2aa",
           "width": 1200
         }
       ],
@@ -736,7 +792,8 @@
           "height": 630,
           "output": "packages--full.webp",
           "primary": true,
-          "url": "/og/packages--full.webp",
+          "url": "/og/packages--full.webp?v=edbdea2a3e81",
+          "version": "edbdea2a3e81",
           "width": 1200
         }
       ],
@@ -749,7 +806,8 @@
           "height": 630,
           "output": "packages--integrations.webp",
           "primary": true,
-          "url": "/og/packages--integrations.webp",
+          "url": "/og/packages--integrations.webp?v=ba293ea58a72",
+          "version": "ba293ea58a72",
           "width": 1200
         }
       ],
@@ -762,7 +820,8 @@
           "height": 630,
           "output": "packages--lite.webp",
           "primary": true,
-          "url": "/og/packages--lite.webp",
+          "url": "/og/packages--lite.webp?v=5f1105521dc8",
+          "version": "5f1105521dc8",
           "width": 1200
         }
       ],
@@ -775,7 +834,8 @@
           "height": 630,
           "output": "packages--playground.webp",
           "primary": true,
-          "url": "/og/packages--playground.webp",
+          "url": "/og/packages--playground.webp?v=123e7db5e526",
+          "version": "123e7db5e526",
           "width": 1200
         }
       ],
@@ -788,7 +848,8 @@
           "height": 630,
           "output": "packages--tests.webp",
           "primary": true,
-          "url": "/og/packages--tests.webp",
+          "url": "/og/packages--tests.webp?v=765ec382bc4c",
+          "version": "765ec382bc4c",
           "width": 1200
         }
       ],
@@ -801,7 +862,8 @@
           "height": 630,
           "output": "tooling--extensions.webp",
           "primary": true,
-          "url": "/og/tooling--extensions.webp",
+          "url": "/og/tooling--extensions.webp?v=b55ba1093b8e",
+          "version": "b55ba1093b8e",
           "width": 1200
         }
       ],
@@ -814,7 +876,8 @@
           "height": 630,
           "output": "tooling--formats.webp",
           "primary": true,
-          "url": "/og/tooling--formats.webp",
+          "url": "/og/tooling--formats.webp?v=971cdf8b46ed",
+          "version": "971cdf8b46ed",
           "width": 1200
         }
       ],
@@ -827,7 +890,8 @@
           "height": 630,
           "output": "tooling--libraries.webp",
           "primary": true,
-          "url": "/og/tooling--libraries.webp",
+          "url": "/og/tooling--libraries.webp?v=e85a24995cd6",
+          "version": "e85a24995cd6",
           "width": 1200
         }
       ],
@@ -840,7 +904,8 @@
           "height": 630,
           "output": "tooling--overview.webp",
           "primary": true,
-          "url": "/og/tooling--overview.webp",
+          "url": "/og/tooling--overview.webp?v=58fd7b7f75f4",
+          "version": "58fd7b7f75f4",
           "width": 1200
         }
       ],
@@ -853,7 +918,8 @@
           "height": 630,
           "output": "tooling--testing.webp",
           "primary": true,
-          "url": "/og/tooling--testing.webp",
+          "url": "/og/tooling--testing.webp?v=1ee241bdce3c",
+          "version": "1ee241bdce3c",
           "width": 1200
         }
       ],
@@ -866,7 +932,8 @@
           "height": 630,
           "output": "tooling--tools.webp",
           "primary": true,
-          "url": "/og/tooling--tools.webp",
+          "url": "/og/tooling--tools.webp?v=d495148c263e",
+          "version": "d495148c263e",
           "width": 1200
         }
       ],
@@ -879,7 +946,8 @@
           "height": 630,
           "output": "v1--changelog.webp",
           "primary": true,
-          "url": "/og/v1--changelog.webp",
+          "url": "/og/v1--changelog.webp?v=fa95d4a6657e",
+          "version": "fa95d4a6657e",
           "width": 1200
         }
       ],
@@ -892,7 +960,8 @@
           "height": 630,
           "output": "v1--readme.webp",
           "primary": true,
-          "url": "/og/v1--readme.webp",
+          "url": "/og/v1--readme.webp?v=88cabb168ff9",
+          "version": "88cabb168ff9",
           "width": 1200
         }
       ],
@@ -905,7 +974,8 @@
           "height": 630,
           "output": "v1--api.webp",
           "primary": true,
-          "url": "/og/v1--api.webp",
+          "url": "/og/v1--api.webp?v=8280aa80ac6e",
+          "version": "8280aa80ac6e",
           "width": 1200
         }
       ],
@@ -918,7 +988,8 @@
           "height": 630,
           "output": "v1--api--reference--astro--src.webp",
           "primary": true,
-          "url": "/og/v1--api--reference--astro--src.webp",
+          "url": "/og/v1--api--reference--astro--src.webp?v=7562f65b435f",
+          "version": "7562f65b435f",
           "width": 1200
         }
       ],
@@ -931,7 +1002,8 @@
           "height": 630,
           "output": "v1--api--reference--basic--src.webp",
           "primary": true,
-          "url": "/og/v1--api--reference--basic--src.webp",
+          "url": "/og/v1--api--reference--basic--src.webp?v=e78d182348ba",
+          "version": "e78d182348ba",
           "width": 1200
         }
       ],
@@ -944,7 +1016,8 @@
           "height": 630,
           "output": "v1--api--reference--core--src.webp",
           "primary": true,
-          "url": "/og/v1--api--reference--core--src.webp",
+          "url": "/og/v1--api--reference--core--src.webp?v=25aebd5abc71",
+          "version": "25aebd5abc71",
           "width": 1200
         }
       ],
@@ -957,7 +1030,8 @@
           "height": 630,
           "output": "v1--api--reference--expo--src.webp",
           "primary": true,
-          "url": "/og/v1--api--reference--expo--src.webp",
+          "url": "/og/v1--api--reference--expo--src.webp?v=c18368ef74ba",
+          "version": "c18368ef74ba",
           "width": 1200
         }
       ],
@@ -970,7 +1044,8 @@
           "height": 630,
           "output": "v1--api--reference.webp",
           "primary": true,
-          "url": "/og/v1--api--reference.webp",
+          "url": "/og/v1--api--reference.webp?v=6c9a8fbd5a2c",
+          "version": "6c9a8fbd5a2c",
           "width": 1200
         }
       ],
@@ -983,7 +1058,8 @@
           "height": 630,
           "output": "v1--api--reference--nest--src.webp",
           "primary": true,
-          "url": "/og/v1--api--reference--nest--src.webp",
+          "url": "/og/v1--api--reference--nest--src.webp?v=d2e6e90026f5",
+          "version": "d2e6e90026f5",
           "width": 1200
         }
       ],
@@ -996,7 +1072,8 @@
           "height": 630,
           "output": "v1--api--reference--next--src.webp",
           "primary": true,
-          "url": "/og/v1--api--reference--next--src.webp",
+          "url": "/og/v1--api--reference--next--src.webp?v=ebabc41b437e",
+          "version": "ebabc41b437e",
           "width": 1200
         }
       ],
@@ -1009,7 +1086,8 @@
           "height": 630,
           "output": "v1--api--reference--optionals--src.webp",
           "primary": true,
-          "url": "/og/v1--api--reference--optionals--src.webp",
+          "url": "/og/v1--api--reference--optionals--src.webp?v=118691f17271",
+          "version": "118691f17271",
           "width": 1200
         }
       ],
@@ -1022,7 +1100,8 @@
           "height": 630,
           "output": "v1--api--reference--react--src.webp",
           "primary": true,
-          "url": "/og/v1--api--reference--react--src.webp",
+          "url": "/og/v1--api--reference--react--src.webp?v=4c56250a4a3a",
+          "version": "4c56250a4a3a",
           "width": 1200
         }
       ],
@@ -1035,7 +1114,8 @@
           "height": 630,
           "output": "v1--api--reference--typescript--src.webp",
           "primary": true,
-          "url": "/og/v1--api--reference--typescript--src.webp",
+          "url": "/og/v1--api--reference--typescript--src.webp?v=f0317be3558b",
+          "version": "f0317be3558b",
           "width": 1200
         }
       ],
@@ -1048,7 +1128,8 @@
           "height": 630,
           "output": "v1--frameworks--angular.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--angular.webp",
+          "url": "/og/v1--frameworks--angular.webp?v=990ec11c4927",
+          "version": "990ec11c4927",
           "width": 1200
         }
       ],
@@ -1061,7 +1142,8 @@
           "height": 630,
           "output": "v1--frameworks--astro.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--astro.webp",
+          "url": "/og/v1--frameworks--astro.webp?v=aff8a6a1abef",
+          "version": "aff8a6a1abef",
           "width": 1200
         }
       ],
@@ -1074,7 +1156,8 @@
           "height": 630,
           "output": "v1--frameworks--expo.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--expo.webp",
+          "url": "/og/v1--frameworks--expo.webp?v=0cb0c99cb4ec",
+          "version": "0cb0c99cb4ec",
           "width": 1200
         }
       ],
@@ -1087,7 +1170,8 @@
           "height": 630,
           "output": "v1--frameworks--hono.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--hono.webp",
+          "url": "/og/v1--frameworks--hono.webp?v=c3f29a2a9f91",
+          "version": "c3f29a2a9f91",
           "width": 1200
         }
       ],
@@ -1100,7 +1184,8 @@
           "height": 630,
           "output": "v1--frameworks--nest.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--nest.webp",
+          "url": "/og/v1--frameworks--nest.webp?v=3c9842d84b13",
+          "version": "3c9842d84b13",
           "width": 1200
         }
       ],
@@ -1113,7 +1198,8 @@
           "height": 630,
           "output": "v1--frameworks--next.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--next.webp",
+          "url": "/og/v1--frameworks--next.webp?v=219e67378da7",
+          "version": "219e67378da7",
           "width": 1200
         }
       ],
@@ -1126,7 +1212,8 @@
           "height": 630,
           "output": "v1--frameworks--qwik.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--qwik.webp",
+          "url": "/og/v1--frameworks--qwik.webp?v=a16917f1b379",
+          "version": "a16917f1b379",
           "width": 1200
         }
       ],
@@ -1139,7 +1226,8 @@
           "height": 630,
           "output": "v1--frameworks--react.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--react.webp",
+          "url": "/og/v1--frameworks--react.webp?v=2273dba65a56",
+          "version": "2273dba65a56",
           "width": 1200
         }
       ],
@@ -1152,7 +1240,8 @@
           "height": 630,
           "output": "v1--frameworks--remix.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--remix.webp",
+          "url": "/og/v1--frameworks--remix.webp?v=9c17583545cc",
+          "version": "9c17583545cc",
           "width": 1200
         }
       ],
@@ -1165,7 +1254,8 @@
           "height": 630,
           "output": "v1--frameworks--solid.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--solid.webp",
+          "url": "/og/v1--frameworks--solid.webp?v=09c38b04221b",
+          "version": "09c38b04221b",
           "width": 1200
         }
       ],
@@ -1178,7 +1268,8 @@
           "height": 630,
           "output": "v1--frameworks--svelte.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--svelte.webp",
+          "url": "/og/v1--frameworks--svelte.webp?v=6f3ff2a1bba9",
+          "version": "6f3ff2a1bba9",
           "width": 1200
         }
       ],
@@ -1191,7 +1282,8 @@
           "height": 630,
           "output": "v1--frameworks--typescript.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--typescript.webp",
+          "url": "/og/v1--frameworks--typescript.webp?v=713e85023030",
+          "version": "713e85023030",
           "width": 1200
         }
       ],
@@ -1204,7 +1296,8 @@
           "height": 630,
           "output": "v1--frameworks--vue.webp",
           "primary": true,
-          "url": "/og/v1--frameworks--vue.webp",
+          "url": "/og/v1--frameworks--vue.webp?v=91c6a217c2b4",
+          "version": "91c6a217c2b4",
           "width": 1200
         }
       ],
@@ -1217,7 +1310,8 @@
           "height": 630,
           "output": "v1--guide--changelog.webp",
           "primary": true,
-          "url": "/og/v1--guide--changelog.webp",
+          "url": "/og/v1--guide--changelog.webp?v=8a45e3accc35",
+          "version": "8a45e3accc35",
           "width": 1200
         }
       ],
@@ -1230,7 +1324,8 @@
           "height": 630,
           "output": "v1--guide--cli.webp",
           "primary": true,
-          "url": "/og/v1--guide--cli.webp",
+          "url": "/og/v1--guide--cli.webp?v=a4f5d198267d",
+          "version": "a4f5d198267d",
           "width": 1200
         }
       ],
@@ -1243,7 +1338,8 @@
           "height": 630,
           "output": "v1--guide--configuration.webp",
           "primary": true,
-          "url": "/og/v1--guide--configuration.webp",
+          "url": "/og/v1--guide--configuration.webp?v=18101a9398f7",
+          "version": "18101a9398f7",
           "width": 1200
         }
       ],
@@ -1256,7 +1352,8 @@
           "height": 630,
           "output": "v1--guide--getting-started.webp",
           "primary": true,
-          "url": "/og/v1--guide--getting-started.webp",
+          "url": "/og/v1--guide--getting-started.webp?v=35c09e698045",
+          "version": "35c09e698045",
           "width": 1200
         }
       ],
@@ -1269,7 +1366,8 @@
           "height": 630,
           "output": "v1--guide--inspector.webp",
           "primary": true,
-          "url": "/og/v1--guide--inspector.webp",
+          "url": "/og/v1--guide--inspector.webp?v=c0cefdfc714c",
+          "version": "c0cefdfc714c",
           "width": 1200
         }
       ],
@@ -1282,7 +1380,8 @@
           "height": 630,
           "output": "v1--guide--installation.webp",
           "primary": true,
-          "url": "/og/v1--guide--installation.webp",
+          "url": "/og/v1--guide--installation.webp?v=66f77a3d8c41",
+          "version": "66f77a3d8c41",
           "width": 1200
         }
       ],
@@ -1295,7 +1394,8 @@
           "height": 630,
           "output": "v1--guide--playgrounds.webp",
           "primary": true,
-          "url": "/og/v1--guide--playgrounds.webp",
+          "url": "/og/v1--guide--playgrounds.webp?v=fffbbde9833f",
+          "version": "fffbbde9833f",
           "width": 1200
         }
       ],
@@ -1308,7 +1408,8 @@
           "height": 630,
           "output": "v1.webp",
           "primary": true,
-          "url": "/og/v1.webp",
+          "url": "/og/v1.webp?v=485c9b31cce0",
+          "version": "485c9b31cce0",
           "width": 1200
         }
       ],
@@ -1321,7 +1422,8 @@
           "height": 630,
           "output": "v1--packages--basic.webp",
           "primary": true,
-          "url": "/og/v1--packages--basic.webp",
+          "url": "/og/v1--packages--basic.webp?v=d9ef31868a6f",
+          "version": "d9ef31868a6f",
           "width": 1200
         }
       ],
@@ -1334,7 +1436,8 @@
           "height": 630,
           "output": "v1--packages--core.webp",
           "primary": true,
-          "url": "/og/v1--packages--core.webp",
+          "url": "/og/v1--packages--core.webp?v=8d80b80f6253",
+          "version": "8d80b80f6253",
           "width": 1200
         }
       ],
@@ -1347,7 +1450,8 @@
           "height": 630,
           "output": "v1--packages--integrations.webp",
           "primary": true,
-          "url": "/og/v1--packages--integrations.webp",
+          "url": "/og/v1--packages--integrations.webp?v=76168c48596b",
+          "version": "76168c48596b",
           "width": 1200
         }
       ],
@@ -1360,7 +1464,8 @@
           "height": 630,
           "output": "v1--packages--playground.webp",
           "primary": true,
-          "url": "/og/v1--packages--playground.webp",
+          "url": "/og/v1--packages--playground.webp?v=661bc385be73",
+          "version": "661bc385be73",
           "width": 1200
         }
       ],
@@ -1373,7 +1478,8 @@
           "height": 630,
           "output": "v1--packages--tests.webp",
           "primary": true,
-          "url": "/og/v1--packages--tests.webp",
+          "url": "/og/v1--packages--tests.webp?v=37c3cd71b3a1",
+          "version": "37c3cd71b3a1",
           "width": 1200
         }
       ],
@@ -1386,7 +1492,8 @@
           "height": 630,
           "output": "v1--tooling--extensions.webp",
           "primary": true,
-          "url": "/og/v1--tooling--extensions.webp",
+          "url": "/og/v1--tooling--extensions.webp?v=a78c2facbb84",
+          "version": "a78c2facbb84",
           "width": 1200
         }
       ],
@@ -1399,7 +1506,8 @@
           "height": 630,
           "output": "v1--tooling--formats.webp",
           "primary": true,
-          "url": "/og/v1--tooling--formats.webp",
+          "url": "/og/v1--tooling--formats.webp?v=fc460f6ef102",
+          "version": "fc460f6ef102",
           "width": 1200
         }
       ],
@@ -1412,7 +1520,8 @@
           "height": 630,
           "output": "v1--tooling--libraries.webp",
           "primary": true,
-          "url": "/og/v1--tooling--libraries.webp",
+          "url": "/og/v1--tooling--libraries.webp?v=dfeaec626f30",
+          "version": "dfeaec626f30",
           "width": 1200
         }
       ],
@@ -1425,7 +1534,8 @@
           "height": 630,
           "output": "v1--tooling--overview.webp",
           "primary": true,
-          "url": "/og/v1--tooling--overview.webp",
+          "url": "/og/v1--tooling--overview.webp?v=909d35f39769",
+          "version": "909d35f39769",
           "width": 1200
         }
       ],
@@ -1438,7 +1548,8 @@
           "height": 630,
           "output": "v1--tooling--testing.webp",
           "primary": true,
-          "url": "/og/v1--tooling--testing.webp",
+          "url": "/og/v1--tooling--testing.webp?v=6665fcc377db",
+          "version": "6665fcc377db",
           "width": 1200
         }
       ],
@@ -1451,7 +1562,8 @@
           "height": 630,
           "output": "v1--tooling--tools.webp",
           "primary": true,
-          "url": "/og/v1--tooling--tools.webp",
+          "url": "/og/v1--tooling--tools.webp?v=eac5ec2bb777",
+          "version": "eac5ec2bb777",
           "width": 1200
         }
       ],
@@ -1464,7 +1576,8 @@
           "height": 630,
           "output": "v2--api.webp",
           "primary": true,
-          "url": "/og/v2--api.webp",
+          "url": "/og/v2--api.webp?v=75b032cc8b3d",
+          "version": "75b032cc8b3d",
           "width": 1200
         }
       ],
@@ -1477,7 +1590,8 @@
           "height": 630,
           "output": "v2--api--reference--astro--src.webp",
           "primary": true,
-          "url": "/og/v2--api--reference--astro--src.webp",
+          "url": "/og/v2--api--reference--astro--src.webp?v=a752580d4646",
+          "version": "a752580d4646",
           "width": 1200
         }
       ],
@@ -1490,7 +1604,8 @@
           "height": 630,
           "output": "v2--api--reference--basic--src.webp",
           "primary": true,
-          "url": "/og/v2--api--reference--basic--src.webp",
+          "url": "/og/v2--api--reference--basic--src.webp?v=e1d9ec31e63e",
+          "version": "e1d9ec31e63e",
           "width": 1200
         }
       ],
@@ -1503,7 +1618,8 @@
           "height": 630,
           "output": "v2--api--reference--core--src.webp",
           "primary": true,
-          "url": "/og/v2--api--reference--core--src.webp",
+          "url": "/og/v2--api--reference--core--src.webp?v=a7621a2cceae",
+          "version": "a7621a2cceae",
           "width": 1200
         }
       ],
@@ -1516,7 +1632,8 @@
           "height": 630,
           "output": "v2--api--reference--expo--src.webp",
           "primary": true,
-          "url": "/og/v2--api--reference--expo--src.webp",
+          "url": "/og/v2--api--reference--expo--src.webp?v=e3621f74a847",
+          "version": "e3621f74a847",
           "width": 1200
         }
       ],
@@ -1529,7 +1646,8 @@
           "height": 630,
           "output": "v2--api--reference.webp",
           "primary": true,
-          "url": "/og/v2--api--reference.webp",
+          "url": "/og/v2--api--reference.webp?v=e689261f9496",
+          "version": "e689261f9496",
           "width": 1200
         }
       ],
@@ -1542,7 +1660,8 @@
           "height": 630,
           "output": "v2--api--reference--integrations--src.webp",
           "primary": true,
-          "url": "/og/v2--api--reference--integrations--src.webp",
+          "url": "/og/v2--api--reference--integrations--src.webp?v=82eac200e251",
+          "version": "82eac200e251",
           "width": 1200
         }
       ],
@@ -1555,7 +1674,8 @@
           "height": 630,
           "output": "v2--api--reference--nest--src.webp",
           "primary": true,
-          "url": "/og/v2--api--reference--nest--src.webp",
+          "url": "/og/v2--api--reference--nest--src.webp?v=7277781de5dc",
+          "version": "7277781de5dc",
           "width": 1200
         }
       ],
@@ -1568,7 +1688,8 @@
           "height": 630,
           "output": "v2--api--reference--next--src.webp",
           "primary": true,
-          "url": "/og/v2--api--reference--next--src.webp",
+          "url": "/og/v2--api--reference--next--src.webp?v=fe41759f02e3",
+          "version": "fe41759f02e3",
           "width": 1200
         }
       ],
@@ -1581,7 +1702,8 @@
           "height": 630,
           "output": "v2--api--reference--react--src.webp",
           "primary": true,
-          "url": "/og/v2--api--reference--react--src.webp",
+          "url": "/og/v2--api--reference--react--src.webp?v=a6c138c6045b",
+          "version": "a6c138c6045b",
           "width": 1200
         }
       ],
@@ -1594,7 +1716,8 @@
           "height": 630,
           "output": "v2--api--reference--typescript--src.webp",
           "primary": true,
-          "url": "/og/v2--api--reference--typescript--src.webp",
+          "url": "/og/v2--api--reference--typescript--src.webp?v=67847af0580e",
+          "version": "67847af0580e",
           "width": 1200
         }
       ],
@@ -1607,7 +1730,8 @@
           "height": 630,
           "output": "v2--frameworks--angular.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--angular.webp",
+          "url": "/og/v2--frameworks--angular.webp?v=f8399c36dd59",
+          "version": "f8399c36dd59",
           "width": 1200
         }
       ],
@@ -1620,7 +1744,8 @@
           "height": 630,
           "output": "v2--frameworks--astro.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--astro.webp",
+          "url": "/og/v2--frameworks--astro.webp?v=216f96244b61",
+          "version": "216f96244b61",
           "width": 1200
         }
       ],
@@ -1633,7 +1758,8 @@
           "height": 630,
           "output": "v2--frameworks--expo.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--expo.webp",
+          "url": "/og/v2--frameworks--expo.webp?v=8562bfbae379",
+          "version": "8562bfbae379",
           "width": 1200
         }
       ],
@@ -1646,7 +1772,8 @@
           "height": 630,
           "output": "v2--frameworks--hono.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--hono.webp",
+          "url": "/og/v2--frameworks--hono.webp?v=179fa16d9ced",
+          "version": "179fa16d9ced",
           "width": 1200
         }
       ],
@@ -1659,7 +1786,8 @@
           "height": 630,
           "output": "v2--frameworks--lit.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--lit.webp",
+          "url": "/og/v2--frameworks--lit.webp?v=090c33d28f81",
+          "version": "090c33d28f81",
           "width": 1200
         }
       ],
@@ -1672,7 +1800,8 @@
           "height": 630,
           "output": "v2--frameworks--nest.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--nest.webp",
+          "url": "/og/v2--frameworks--nest.webp?v=4ada3fb843c2",
+          "version": "4ada3fb843c2",
           "width": 1200
         }
       ],
@@ -1685,7 +1814,8 @@
           "height": 630,
           "output": "v2--frameworks--next.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--next.webp",
+          "url": "/og/v2--frameworks--next.webp?v=bc1a6ef5c4e9",
+          "version": "bc1a6ef5c4e9",
           "width": 1200
         }
       ],
@@ -1698,7 +1828,8 @@
           "height": 630,
           "output": "v2--frameworks--nuxt.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--nuxt.webp",
+          "url": "/og/v2--frameworks--nuxt.webp?v=62fbbef5c047",
+          "version": "62fbbef5c047",
           "width": 1200
         }
       ],
@@ -1711,7 +1842,8 @@
           "height": 630,
           "output": "v2--frameworks--preact.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--preact.webp",
+          "url": "/og/v2--frameworks--preact.webp?v=6c41c57a5b04",
+          "version": "6c41c57a5b04",
           "width": 1200
         }
       ],
@@ -1724,7 +1856,8 @@
           "height": 630,
           "output": "v2--frameworks--qwik.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--qwik.webp",
+          "url": "/og/v2--frameworks--qwik.webp?v=fc97205af6ce",
+          "version": "fc97205af6ce",
           "width": 1200
         }
       ],
@@ -1737,7 +1870,8 @@
           "height": 630,
           "output": "v2--frameworks--react-router.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--react-router.webp",
+          "url": "/og/v2--frameworks--react-router.webp?v=f3c03817dd3a",
+          "version": "f3c03817dd3a",
           "width": 1200
         }
       ],
@@ -1750,7 +1884,8 @@
           "height": 630,
           "output": "v2--frameworks--react.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--react.webp",
+          "url": "/og/v2--frameworks--react.webp?v=d95c1768d182",
+          "version": "d95c1768d182",
           "width": 1200
         }
       ],
@@ -1763,7 +1898,8 @@
           "height": 630,
           "output": "v2--frameworks--remix.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--remix.webp",
+          "url": "/og/v2--frameworks--remix.webp?v=62c4ed14d3cd",
+          "version": "62c4ed14d3cd",
           "width": 1200
         }
       ],
@@ -1776,7 +1912,8 @@
           "height": 630,
           "output": "v2--frameworks--slidev.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--slidev.webp",
+          "url": "/og/v2--frameworks--slidev.webp?v=fade365c3392",
+          "version": "fade365c3392",
           "width": 1200
         }
       ],
@@ -1789,7 +1926,8 @@
           "height": 630,
           "output": "v2--frameworks--solid.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--solid.webp",
+          "url": "/og/v2--frameworks--solid.webp?v=27e81027e2cc",
+          "version": "27e81027e2cc",
           "width": 1200
         }
       ],
@@ -1802,7 +1940,8 @@
           "height": 630,
           "output": "v2--frameworks--svelte.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--svelte.webp",
+          "url": "/og/v2--frameworks--svelte.webp?v=d59c8b82b05d",
+          "version": "d59c8b82b05d",
           "width": 1200
         }
       ],
@@ -1815,7 +1954,8 @@
           "height": 630,
           "output": "v2--frameworks--tanstack-start.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--tanstack-start.webp",
+          "url": "/og/v2--frameworks--tanstack-start.webp?v=8d855039657c",
+          "version": "8d855039657c",
           "width": 1200
         }
       ],
@@ -1828,7 +1968,8 @@
           "height": 630,
           "output": "v2--frameworks--typescript.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--typescript.webp",
+          "url": "/og/v2--frameworks--typescript.webp?v=a257abad56e7",
+          "version": "a257abad56e7",
           "width": 1200
         }
       ],
@@ -1841,7 +1982,8 @@
           "height": 630,
           "output": "v2--frameworks--vite.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--vite.webp",
+          "url": "/og/v2--frameworks--vite.webp?v=1b436b527af5",
+          "version": "1b436b527af5",
           "width": 1200
         }
       ],
@@ -1854,7 +1996,8 @@
           "height": 630,
           "output": "v2--frameworks--vue.webp",
           "primary": true,
-          "url": "/og/v2--frameworks--vue.webp",
+          "url": "/og/v2--frameworks--vue.webp?v=afd4170fe9a0",
+          "version": "afd4170fe9a0",
           "width": 1200
         }
       ],
@@ -1867,7 +2010,8 @@
           "height": 630,
           "output": "v2--guide--acknowledgements.webp",
           "primary": true,
-          "url": "/og/v2--guide--acknowledgements.webp",
+          "url": "/og/v2--guide--acknowledgements.webp?v=34fbfb7ffafa",
+          "version": "34fbfb7ffafa",
           "width": 1200
         }
       ],
@@ -1880,7 +2024,8 @@
           "height": 630,
           "output": "v2--guide--ai-agents.webp",
           "primary": true,
-          "url": "/og/v2--guide--ai-agents.webp",
+          "url": "/og/v2--guide--ai-agents.webp?v=46f9eb6575ba",
+          "version": "46f9eb6575ba",
           "width": 1200
         }
       ],
@@ -1893,7 +2038,8 @@
           "height": 630,
           "output": "v2--guide--architecture.webp",
           "primary": true,
-          "url": "/og/v2--guide--architecture.webp",
+          "url": "/og/v2--guide--architecture.webp?v=52ca222891bc",
+          "version": "52ca222891bc",
           "width": 1200
         }
       ],
@@ -1906,7 +2052,8 @@
           "height": 630,
           "output": "v2--guide--changelog.webp",
           "primary": true,
-          "url": "/og/v2--guide--changelog.webp",
+          "url": "/og/v2--guide--changelog.webp?v=0152fed5522f",
+          "version": "0152fed5522f",
           "width": 1200
         }
       ],
@@ -1919,7 +2066,8 @@
           "height": 630,
           "output": "v2--guide--cli.webp",
           "primary": true,
-          "url": "/og/v2--guide--cli.webp",
+          "url": "/og/v2--guide--cli.webp?v=f9de800d5fc8",
+          "version": "f9de800d5fc8",
           "width": 1200
         }
       ],
@@ -1932,7 +2080,8 @@
           "height": 630,
           "output": "v2--guide--config-builder.webp",
           "primary": true,
-          "url": "/og/v2--guide--config-builder.webp",
+          "url": "/og/v2--guide--config-builder.webp?v=553c67f19542",
+          "version": "553c67f19542",
           "width": 1200
         }
       ],
@@ -1945,7 +2094,8 @@
           "height": 630,
           "output": "v2--guide--configuration.webp",
           "primary": true,
-          "url": "/og/v2--guide--configuration.webp",
+          "url": "/og/v2--guide--configuration.webp?v=8318dd765bc6",
+          "version": "8318dd765bc6",
           "width": 1200
         }
       ],
@@ -1958,7 +2108,8 @@
           "height": 630,
           "output": "v2--guide--development.webp",
           "primary": true,
-          "url": "/og/v2--guide--development.webp",
+          "url": "/og/v2--guide--development.webp?v=13cda4b757c4",
+          "version": "13cda4b757c4",
           "width": 1200
         }
       ],
@@ -1971,7 +2122,8 @@
           "height": 630,
           "output": "v2--guide--doctor-report.webp",
           "primary": true,
-          "url": "/og/v2--guide--doctor-report.webp",
+          "url": "/og/v2--guide--doctor-report.webp?v=a8129922d516",
+          "version": "a8129922d516",
           "width": 1200
         }
       ],
@@ -1984,7 +2136,8 @@
           "height": 630,
           "output": "v2--guide--getting-started.webp",
           "primary": true,
-          "url": "/og/v2--guide--getting-started.webp",
+          "url": "/og/v2--guide--getting-started.webp?v=0c7670fa2de4",
+          "version": "0c7670fa2de4",
           "width": 1200
         }
       ],
@@ -1997,7 +2150,8 @@
           "height": 630,
           "output": "v2--guide--inspector.webp",
           "primary": true,
-          "url": "/og/v2--guide--inspector.webp",
+          "url": "/og/v2--guide--inspector.webp?v=0d5081a8e0cc",
+          "version": "0d5081a8e0cc",
           "width": 1200
         }
       ],
@@ -2010,7 +2164,8 @@
           "height": 630,
           "output": "v2--guide--installation.webp",
           "primary": true,
-          "url": "/og/v2--guide--installation.webp",
+          "url": "/og/v2--guide--installation.webp?v=3612738fe26e",
+          "version": "3612738fe26e",
           "width": 1200
         }
       ],
@@ -2023,7 +2178,8 @@
           "height": 630,
           "output": "v2--guide--lite-migration.webp",
           "primary": true,
-          "url": "/og/v2--guide--lite-migration.webp",
+          "url": "/og/v2--guide--lite-migration.webp?v=eb1863f47a71",
+          "version": "eb1863f47a71",
           "width": 1200
         }
       ],
@@ -2036,7 +2192,8 @@
           "height": 630,
           "output": "v2--guide--migration-v1-to-v2.webp",
           "primary": true,
-          "url": "/og/v2--guide--migration-v1-to-v2.webp",
+          "url": "/og/v2--guide--migration-v1-to-v2.webp?v=37b3fa95653f",
+          "version": "37b3fa95653f",
           "width": 1200
         }
       ],
@@ -2049,7 +2206,8 @@
           "height": 630,
           "output": "v2--guide--monorepo.webp",
           "primary": true,
-          "url": "/og/v2--guide--monorepo.webp",
+          "url": "/og/v2--guide--monorepo.webp?v=d1ec0ec05ed9",
+          "version": "d1ec0ec05ed9",
           "width": 1200
         }
       ],
@@ -2062,7 +2220,8 @@
           "height": 630,
           "output": "v2--guide--playgrounds.webp",
           "primary": true,
-          "url": "/og/v2--guide--playgrounds.webp",
+          "url": "/og/v2--guide--playgrounds.webp?v=fe0a1f8beffa",
+          "version": "fe0a1f8beffa",
           "width": 1200
         }
       ],
@@ -2075,7 +2234,8 @@
           "height": 630,
           "output": "v2--guide--presets.webp",
           "primary": true,
-          "url": "/og/v2--guide--presets.webp",
+          "url": "/og/v2--guide--presets.webp?v=b3b2ab120cb2",
+          "version": "b3b2ab120cb2",
           "width": 1200
         }
       ],
@@ -2088,7 +2248,8 @@
           "height": 630,
           "output": "v2--guide--releases.webp",
           "primary": true,
-          "url": "/og/v2--guide--releases.webp",
+          "url": "/og/v2--guide--releases.webp?v=313ffdf4c24f",
+          "version": "313ffdf4c24f",
           "width": 1200
         }
       ],
@@ -2101,7 +2262,8 @@
           "height": 630,
           "output": "v2--guide--runtime.webp",
           "primary": true,
-          "url": "/og/v2--guide--runtime.webp",
+          "url": "/og/v2--guide--runtime.webp?v=ef5b1b634023",
+          "version": "ef5b1b634023",
           "width": 1200
         }
       ],
@@ -2114,7 +2276,8 @@
           "height": 630,
           "output": "v2--guide--troubleshooting.webp",
           "primary": true,
-          "url": "/og/v2--guide--troubleshooting.webp",
+          "url": "/og/v2--guide--troubleshooting.webp?v=1c8ac83c5e6e",
+          "version": "1c8ac83c5e6e",
           "width": 1200
         }
       ],
@@ -2127,7 +2290,8 @@
           "height": 630,
           "output": "v2.webp",
           "primary": true,
-          "url": "/og/v2.webp",
+          "url": "/og/v2.webp?v=78ed4edd85d7",
+          "version": "78ed4edd85d7",
           "width": 1200
         }
       ],
@@ -2140,7 +2304,8 @@
           "height": 630,
           "output": "v2--packages--basic.webp",
           "primary": true,
-          "url": "/og/v2--packages--basic.webp",
+          "url": "/og/v2--packages--basic.webp?v=184f33ae60e9",
+          "version": "184f33ae60e9",
           "width": 1200
         }
       ],
@@ -2153,7 +2318,8 @@
           "height": 630,
           "output": "v2--packages--core.webp",
           "primary": true,
-          "url": "/og/v2--packages--core.webp",
+          "url": "/og/v2--packages--core.webp?v=6dd234902087",
+          "version": "6dd234902087",
           "width": 1200
         }
       ],
@@ -2166,7 +2332,8 @@
           "height": 630,
           "output": "v2--packages--integrations.webp",
           "primary": true,
-          "url": "/og/v2--packages--integrations.webp",
+          "url": "/og/v2--packages--integrations.webp?v=a3b54798d589",
+          "version": "a3b54798d589",
           "width": 1200
         }
       ],
@@ -2179,7 +2346,8 @@
           "height": 630,
           "output": "v2--packages--lite.webp",
           "primary": true,
-          "url": "/og/v2--packages--lite.webp",
+          "url": "/og/v2--packages--lite.webp?v=048389df9f95",
+          "version": "048389df9f95",
           "width": 1200
         }
       ],
@@ -2192,7 +2360,8 @@
           "height": 630,
           "output": "v2--packages--playground.webp",
           "primary": true,
-          "url": "/og/v2--packages--playground.webp",
+          "url": "/og/v2--packages--playground.webp?v=f14c1f4ea5d2",
+          "version": "f14c1f4ea5d2",
           "width": 1200
         }
       ],
@@ -2205,7 +2374,8 @@
           "height": 630,
           "output": "v2--packages--tests.webp",
           "primary": true,
-          "url": "/og/v2--packages--tests.webp",
+          "url": "/og/v2--packages--tests.webp?v=36a416d63b14",
+          "version": "36a416d63b14",
           "width": 1200
         }
       ],
@@ -2218,7 +2388,8 @@
           "height": 630,
           "output": "v2--tooling--extensions.webp",
           "primary": true,
-          "url": "/og/v2--tooling--extensions.webp",
+          "url": "/og/v2--tooling--extensions.webp?v=4e9ba81600d3",
+          "version": "4e9ba81600d3",
           "width": 1200
         }
       ],
@@ -2231,7 +2402,8 @@
           "height": 630,
           "output": "v2--tooling--formats.webp",
           "primary": true,
-          "url": "/og/v2--tooling--formats.webp",
+          "url": "/og/v2--tooling--formats.webp?v=9ddd89e5884b",
+          "version": "9ddd89e5884b",
           "width": 1200
         }
       ],
@@ -2244,7 +2416,8 @@
           "height": 630,
           "output": "v2--tooling--libraries.webp",
           "primary": true,
-          "url": "/og/v2--tooling--libraries.webp",
+          "url": "/og/v2--tooling--libraries.webp?v=4a7b9bd18c12",
+          "version": "4a7b9bd18c12",
           "width": 1200
         }
       ],
@@ -2257,7 +2430,8 @@
           "height": 630,
           "output": "v2--tooling--overview.webp",
           "primary": true,
-          "url": "/og/v2--tooling--overview.webp",
+          "url": "/og/v2--tooling--overview.webp?v=2e9eb8bed7a4",
+          "version": "2e9eb8bed7a4",
           "width": 1200
         }
       ],
@@ -2270,7 +2444,8 @@
           "height": 630,
           "output": "v2--tooling--testing.webp",
           "primary": true,
-          "url": "/og/v2--tooling--testing.webp",
+          "url": "/og/v2--tooling--testing.webp?v=d6b7d28e4620",
+          "version": "d6b7d28e4620",
           "width": 1200
         }
       ],
@@ -2283,7 +2458,8 @@
           "height": 630,
           "output": "v2--tooling--tools.webp",
           "primary": true,
-          "url": "/og/v2--tooling--tools.webp",
+          "url": "/og/v2--tooling--tools.webp?v=ed8c3a352443",
+          "version": "ed8c3a352443",
           "width": 1200
         }
       ],
