@@ -141,3 +141,32 @@ export default await defineConfig({
 
 - Library Playgrounds: [packages/playground/libraries](https://github.com/santi020k/eslint-config-basic/tree/main/packages/playground/libraries)
 - Libraries Package Source: [packages/libraries](https://github.com/santi020k/eslint-config-basic/tree/main/packages/libraries)
+
+## Lumen custom selects
+
+For personal product interfaces that require a custom option list, opt into the named helper.
+This policy is not auto-detected and does not remove NativeSelect from Lumen.
+
+```js
+import { defineConfig } from '@santi020k/eslint-config-basic'
+import { lumenCustomSelects } from '@santi020k/eslint-config-libraries'
+
+export default await defineConfig(undefined, ...lumenCustomSelects())
+```
+
+The helper checks Astro and JSX files with the project's matching framework parser. It reports
+NativeSelect imports from Lumen's web adapters, including aliases, namespace JSX usages, raw
+`<select>` markup, and JSX `<lumen-native-select>` controls. Use Select by default and Combobox
+when users need to search. Existing `no-restricted-syntax` rules remain intact.
+
+For a required platform picker, scope an exception to the specific file and document the reason:
+
+```js
+export default await defineConfig(undefined, ...lumenCustomSelects(), {
+  files: ['src/components/RequiredNativePicker.astro'],
+  rules: { 'lumen-ui/prefer-custom-select': 'off' }
+})
+```
+
+Keep native fallback and library implementation files outside this consumer policy. The guard does
+not inspect HTML strings, runtime DOM creation, or template languages other than Astro and JSX.
