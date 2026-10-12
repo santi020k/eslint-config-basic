@@ -28,6 +28,21 @@ Supported features can also be auto-detected from the project. Installing this
 package makes its libraries available to the Basic composer; it does not enable
 every feature in the package.
 
+## Lumen custom selects
+
+For product interfaces that require custom lists, explicitly enable the opt-in helper:
+
+```js
+import { defineConfig } from '@santi020k/eslint-config-basic'
+import { lumenCustomSelects } from '@santi020k/eslint-config-libraries'
+
+export default await defineConfig(undefined, ...lumenCustomSelects())
+```
+
+Use the matching Astro or JSX framework config. The helper preserves other syntax restrictions;
+NativeSelect stays available through a documented file-scoped exception. See the
+[Lumen selection policy](https://eslint.santi020k.com/tooling/libraries/#lumen-custom-selects).
+
 ## Compatibility
 
 - Node.js: `>=22.19.0`

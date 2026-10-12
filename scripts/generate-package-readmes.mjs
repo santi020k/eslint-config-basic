@@ -69,7 +69,22 @@ export default await defineConfig({
 
 Supported features can also be auto-detected from the project. Installing this
 package makes its ${slug} available to the Basic composer; it does not enable
-every feature in the package.`
+every feature in the package.${slug === 'libraries' ? `
+
+## Lumen custom selects
+
+For product interfaces that require custom lists, explicitly enable the opt-in helper:
+
+\`\`\`js
+import { defineConfig } from '${basicPackageName}'
+import { lumenCustomSelects } from '@santi020k/eslint-config-libraries'
+
+export default await defineConfig(undefined, ...lumenCustomSelects())
+\`\`\`
+
+Use the matching Astro or JSX framework config. The helper preserves other syntax restrictions;
+NativeSelect stays available through a documented file-scoped exception. See the
+[Lumen selection policy](${docsOrigin}/tooling/libraries/#lumen-custom-selects).` : ''}`
   }
 
   return `## Usage
