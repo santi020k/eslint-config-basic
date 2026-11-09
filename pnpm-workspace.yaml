@@ -154,7 +154,6 @@ peerDependencyRules:
     typescript: "*"
 
 minimumReleaseAgeExclude:
-  - '@santi020k/lumen'
   - '@santi020k/lumen-astro'
   - '@santi020k/lumen-core'
   - '@es-joy/jsdoccomment@0.93.1'
