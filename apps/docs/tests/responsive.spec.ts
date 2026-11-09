@@ -124,7 +124,7 @@ test.describe('Responsive page health', () => {
 
     await expect(visiblePanel.locator('pre')).toHaveCSS('margin-top', '0px')
 
-    expect((await copyButton.boundingBox())?.width).toBeLessThan(32)
+    expect(await copyButton.boundingBox()).toMatchObject({ height: 44, width: 44 })
 
     await expect(copyButton.locator('.ui-code__copy-icon')).toBeVisible()
 
@@ -137,24 +137,32 @@ test.describe('Responsive page health', () => {
     await page.goto('/guide/config-builder/')
 
     const desktop = await page.evaluate(() => {
-      const builder = document.querySelector<HTMLElement>('[data-config-builder]')
-      const checkGrid = document.querySelector<HTMLElement>('.s2k-check-grid')
-      const compactOption = document.querySelector<HTMLElement>('.s2k-check-option--compact')
-      const controls = document.querySelector<HTMLElement>('.s2k-builder-controls')
-      const output = document.querySelector<HTMLElement>('.s2k-builder-output')
-      const outputTitle = document.querySelector<HTMLElement>('.s2k-output-heading h2')
+      const requireElement = (selector: string): HTMLElement => {
+        const element = document.querySelector<HTMLElement>(selector)
+
+        if (!element) throw new Error(`Missing config builder element: ${selector}`)
+
+        return element
+      }
+
+      const builder = requireElement('[data-config-builder]')
+      const checkGrid = requireElement('.s2k-check-grid')
+      const compactOption = requireElement('.s2k-check-option--compact')
+      const controls = requireElement('.s2k-builder-controls')
+      const output = requireElement('.s2k-builder-output')
+      const outputTitle = requireElement('.s2k-output-heading h2')
 
       return {
-        builderWidth: builder?.getBoundingClientRect().width ?? 0,
-        callouts: builder?.querySelectorAll('.ui-callout').length ?? 0,
-        cards: builder?.querySelectorAll('.ui-card').length ?? 0,
-        checkGridGap: checkGrid ? Number.parseFloat(getComputedStyle(checkGrid).rowGap) : 0,
-        codeBlocks: builder?.querySelectorAll('.ui-code--block').length ?? 0,
-        compactOptionMarginTop: compactOption ? getComputedStyle(compactOption).marginTop : '',
-        controlsWidth: controls?.getBoundingClientRect().width ?? 0,
-        isNotContent: builder?.classList.contains('not-content') ?? false,
-        outputTitleHeight: outputTitle?.getBoundingClientRect().height ?? 0,
-        outputWidth: output?.getBoundingClientRect().width ?? 0,
+        builderWidth: builder.getBoundingClientRect().width,
+        callouts: builder.querySelectorAll('.ui-callout').length,
+        cards: builder.querySelectorAll('.ui-card').length,
+        checkGridGap: Number.parseFloat(getComputedStyle(checkGrid).rowGap),
+        codeBlocks: builder.querySelectorAll('.ui-code--block').length,
+        compactOptionMarginTop: getComputedStyle(compactOption).marginTop,
+        controlsWidth: controls.getBoundingClientRect().width,
+        isNotContent: builder.classList.contains('not-content'),
+        outputTitleHeight: outputTitle.getBoundingClientRect().height,
+        outputWidth: output.getBoundingClientRect().width,
         rightSidebar: document.querySelectorAll('.right-sidebar').length
       }
     })
