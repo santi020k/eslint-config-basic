@@ -1,7 +1,0 @@
-export { cypress } from './cypress.js'
-export { jest } from './jest.js'
-export { jestDom } from './jest-dom.js'
-export { playwright } from './playwright.js'
-export { features as testingFeatures } from './registry.js'
-export { testingLibrary } from './testing-library.js'
-export { vitest } from './vitest.js'
