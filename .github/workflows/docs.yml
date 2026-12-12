@@ -35,10 +35,11 @@ permissions:
   contents: read
   pull-requests: read
 
-# Cancel superseded PR checks. Production deployment is serialized in the deploy job.
+# Queue complete production runs so a slow older build cannot overtake a newer one.
+# No-op runs keep their place without replacing a pending deployment.
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || format('pages-run-{0}', github.run_id) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
+  queue: max
 
 jobs:
   plan:
@@ -233,9 +234,6 @@ jobs:
 
   deploy:
     needs: build
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
