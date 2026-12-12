@@ -1,6 +1,6 @@
 /* eslint-disable no-console -- this module owns the generate-skill CLI output */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 import { detectProjectOptions } from './index.js'
@@ -1169,11 +1169,11 @@ const outputGenerateSkillResults = (
 ): void => {
   if (check) {
     for (const file of result.skipped) {
-      console.log(`✅ Up to date: ${file.replace(cwd + '/', '')}`)
+      console.log(`✅ Up to date: ${relative(cwd, file)}`)
     }
 
     for (const file of result.stale) {
-      console.log(`❌ Stale or missing: ${file.replace(cwd + '/', '')}`)
+      console.log(`❌ Stale or missing: ${relative(cwd, file)}`)
     }
 
     if (result.stale.length > 0) {
@@ -1191,11 +1191,11 @@ const outputGenerateSkillResults = (
   }
 
   for (const file of result.written) {
-    console.log(`✅ Written: ${file.replace(cwd + '/', '')}`)
+    console.log(`✅ Written: ${relative(cwd, file)}`)
   }
 
   for (const file of result.skipped) {
-    console.log(`⏭️  Skipped (already exists): ${file.replace(cwd + '/', '')}`)
+    console.log(`⏭️  Skipped (already exists): ${relative(cwd, file)}`)
   }
 
   if (result.written.length > 0) {
@@ -1221,7 +1221,7 @@ export const handleGenerateSkill = async (
   const configFile = findEslintConfig(cwd)
 
   if (configFile) {
-    console.log(`📄 Reading config from: ${configFile.replace(cwd + '/', '')}`)
+    console.log(`📄 Reading config from: ${relative(cwd, configFile)}`)
   } else {
     console.log('⚠️  No eslint.config.js found — falling back to package.json detection.')
   }

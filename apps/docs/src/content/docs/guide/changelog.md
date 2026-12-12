@@ -34,6 +34,8 @@ ESLint Config Basic enters maintenance mode with this release. Use [Pawl](https:
 
 ### Patch Changes
 
+- Print project-relative paths when checking or generating agent skill files on Windows.
+
 - Updated dependencies [`dc44db6`]:
   - @santi020k/eslint-config-core@3.2.3
 
