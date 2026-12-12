@@ -1,4 +1,5 @@
 export interface PeerHealthIssue {
+  declaredBy?: null | string
   foundVersion: null | string
   introducedBy: string
   kind: string
@@ -21,7 +22,8 @@ export function createPeerHealthReport(
   rawReport: Record<string, unknown>,
   policy: {
     accepted: {
-      introducedBy: string
+      declaredBy?: string
+      introducedBy?: string
       kind: string
       owner: string
       peer: string

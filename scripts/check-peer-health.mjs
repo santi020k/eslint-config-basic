@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+const fullPackageName = '@santi020k/eslint-config-full'
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
 
 const dependencyNames = manifest => Object.keys({
@@ -40,7 +41,7 @@ const findDirectIntroducer = (cwd, manifest, parentName) => {
 const findIssueIntroducer = (cwd, manifest, parents = []) => {
   const configOwner = parents
     .map(parent => parent.name)
-    .filter(name => ownerForIntroducer(name) && name !== '@santi020k/eslint-config-full')
+    .filter(name => ownerForIntroducer(name) && name !== fullPackageName)
     .at(-1)
 
   if (configOwner) return configOwner
@@ -50,6 +51,7 @@ const findIssueIntroducer = (cwd, manifest, parents = []) => {
 
 export const createPeerHealthReport = (cwd, rawReport, policy) => {
   const manifest = readJson(join(cwd, 'package.json'))
+  const isFullConsumer = dependencyNames(manifest).includes(fullPackageName)
   const issues = []
 
   for (const [project, result] of Object.entries(rawReport)) {
@@ -58,6 +60,7 @@ export const createPeerHealthReport = (cwd, rawReport, policy) => {
         const introducedBy = findIssueIntroducer(cwd, manifest, occurrence.parents)
 
         issues.push({
+          declaredBy: occurrence.parents?.at(-1)?.name ?? null,
           foundVersion: occurrence.foundVersion ?? null,
           introducedBy,
           kind: 'incompatible',
@@ -100,10 +103,17 @@ export const createPeerHealthReport = (cwd, rawReport, policy) => {
     const exception = policy.accepted.find(entry => (
       entry.kind === issue.kind &&
       entry.peer === issue.peer &&
-      entry.introducedBy === issue.introducedBy &&
       entry.wantedRange === issue.wantedRange &&
-      (entry.owner === issue.project || (
-        issue.project === '.' && entry.owner === ownerForIntroducer(issue.introducedBy)
+      (entry.declaredBy ? (
+        entry.declaredBy === issue.declaredBy &&
+        entry.owner === 'packages/full' &&
+        issue.project === '.' &&
+        isFullConsumer
+      ) : (
+        entry.introducedBy === issue.introducedBy &&
+        (entry.owner === issue.project || (
+          issue.project === '.' && entry.owner === ownerForIntroducer(issue.introducedBy)
+        ))
       ))
     ))
 

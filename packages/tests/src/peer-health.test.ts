@@ -138,6 +138,48 @@ describe('peer health policy', () => {
     expect(report.accepted[0]?.owner).toBe('packages/astro')
   })
 
+  test('matches a Full consumer exception to the plugin that declared the peer', () => {
+    const cwd = createTempProject()
+    const plugin = { name: '@tanstack/eslint-plugin-query' }
+    const wantedRange = '^5.6.0 || ^6.0.0 || ^7.0.0'
+    const rawReport = {
+      '.': {
+        bad: {
+          typescript: [
+            { foundVersion: '5.0.2', parents: [{ name: '@santi020k/eslint-config-libraries' }, plugin], wantedRange },
+            { foundVersion: '5.0.2', parents: [{ name: '@santi020k/eslint-config-tanstack-start' }, plugin], wantedRange },
+            { foundVersion: '5.0.2', parents: [{ name: 'unrelated-plugin' }], wantedRange }
+          ]
+        }
+      }
+    }
+    const policy = {
+      accepted: [{
+        declaredBy: plugin.name,
+        kind: 'incompatible',
+        owner: 'packages/full',
+        peer: 'typescript',
+        removalCondition: 'Remove when the plugin supports TypeScript 5.0.',
+        wantedRange
+      }]
+    }
+
+    expect(createPeerHealthReport(cwd, rawReport, policy).accepted).toHaveLength(0)
+
+    writeFileSync(join(cwd, 'package.json'), JSON.stringify({
+      dependencies: { '@santi020k/eslint-config-full': '^3.2.0' }
+    }))
+
+    const report = createPeerHealthReport(cwd, rawReport, policy)
+
+    expect(report.accepted.map(issue => issue.introducedBy)).toEqual([
+      '@santi020k/eslint-config-libraries',
+      '@santi020k/eslint-config-tanstack-start'
+    ])
+    expect(report.actionable).toHaveLength(1)
+    expect(report.actionable[0]?.declaredBy).toBe('unrelated-plugin')
+  })
+
   test('does not accept an exception owned by another workspace project', () => {
     const cwd = createTempProject()
     const report = createPeerHealthReport(cwd, {

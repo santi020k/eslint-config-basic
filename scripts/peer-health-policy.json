@@ -1,6 +1,30 @@
 {
   "accepted": [
     {
+      "declaredBy": "eslint-plugin-import",
+      "kind": "incompatible",
+      "peer": "eslint",
+      "wantedRange": "^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9",
+      "owner": "packages/full",
+      "removalCondition": "Remove when eslint-plugin-import declares ESLint 10 support."
+    },
+    {
+      "declaredBy": "eslint-plugin-jsx-a11y",
+      "kind": "incompatible",
+      "peer": "eslint",
+      "wantedRange": "^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9",
+      "owner": "packages/full",
+      "removalCondition": "Remove when eslint-plugin-jsx-a11y declares ESLint 10 support. The React Router playground exercises the adapter on ESLint 10."
+    },
+    {
+      "declaredBy": "@tanstack/eslint-plugin-query",
+      "kind": "incompatible",
+      "peer": "typescript",
+      "wantedRange": "^5.6.0 || ^6.0.0 || ^7.0.0",
+      "owner": "packages/full",
+      "removalCondition": "Remove when the inactive TanStack Query plugin supports the full TypeScript >=5 <7 range or the documented floor changes."
+    },
+    {
       "kind": "incompatible",
       "peer": "eslint",
       "introducedBy": "@santi020k/eslint-config-extensions",
@@ -15,30 +39,6 @@
       "wantedRange": "^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9",
       "owner": "packages/astro",
       "removalCondition": "Remove when eslint-plugin-astro declares ESLint 10 support."
-    },
-    {
-      "kind": "incompatible",
-      "peer": "eslint",
-      "introducedBy": "@santi020k/eslint-config-nest",
-      "wantedRange": "^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9",
-      "owner": "packages/nest",
-      "removalCondition": "Remove when the Full consumer no longer resolves eslint-plugin-import under the NestJS adapter with a peer range that excludes ESLint 10."
-    },
-    {
-      "kind": "incompatible",
-      "peer": "eslint",
-      "introducedBy": "@santi020k/eslint-config-tools",
-      "wantedRange": "^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9",
-      "owner": "packages/tools",
-      "removalCondition": "Remove when the Full consumer no longer resolves eslint-plugin-import under the Tools adapter with a peer range that excludes ESLint 10."
-    },
-    {
-      "kind": "incompatible",
-      "peer": "eslint",
-      "introducedBy": "@santi020k/eslint-config-react-router",
-      "wantedRange": "^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9",
-      "owner": "packages/react-router",
-      "removalCondition": "Remove when eslint-plugin-jsx-a11y declares ESLint 10 support. The React Router playground exercises the adapter on ESLint 10."
     },
     {
       "kind": "incompatible",
