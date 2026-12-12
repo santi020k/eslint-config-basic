@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -48,14 +48,21 @@ test('shared compiler and lint inputs invalidate actual Turbo task hashes', cont
     return new Map(tasks.map(task => [task.taskId, task.hash]))
   }
 
-  const before = hashes()
-  const packageName = '@santi020k/eslint-config-core'
-
   const inputs = [
     ['tsconfig.base.json', ['build', 'typecheck']],
     ['tsconfig.docs.json', ['build', 'typecheck']],
     ['eslint.config.js', ['lint']],
   ]
+
+  const readme = join(directory, 'README.md')
+
+  // The fixture must still exercise these hash inputs when the working tree deletes one.
+  for (const file of [...inputs.map(([file]) => join(directory, file)), readme]) {
+    if (!existsSync(file)) writeFileSync(file, '')
+  }
+
+  const before = hashes()
+  const packageName = '@santi020k/eslint-config-core'
 
   for (const [file, tasks] of inputs) {
     const path = join(directory, file)
@@ -79,8 +86,6 @@ test('shared compiler and lint inputs invalidate actual Turbo task hashes', cont
   const changedRuntime = hashes({ QUALITY_TASK_RUNTIME: 'fixture-runtime-identity' })
 
   for (const identifier of before.keys()) assert.notEqual(changedRuntime.get(identifier), before.get(identifier))
-
-  const readme = join(directory, 'README.md')
 
   writeFileSync(readme, `${readFileSync(readme, 'utf8')}\nUnrelated documentation fixture.\n`)
 
