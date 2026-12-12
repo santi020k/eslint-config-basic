@@ -1,0 +1,31 @@
+name: Regenerate docs baselines
+
+on:
+  push:
+    branches: [codex/eslint-linux-visuals]
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585c
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm run build
+      - run: pnpm run docs:build
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: apps/docs
+      - run: pnpm exec playwright test tests/visual.spec.ts --project chromium --update-snapshots --reporter=dot
+        working-directory: apps/docs
+      - run: pnpm exec playwright test tests/visual.spec.ts --project chromium --reporter=dot
+        working-directory: apps/docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-visual-baselines-linux
+          retention-days: 1
+          path: apps/docs/tests/visual.spec.ts-snapshots/*-linux.png
