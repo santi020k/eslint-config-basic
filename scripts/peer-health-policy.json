@@ -27,6 +27,14 @@
     {
       "kind": "incompatible",
       "peer": "eslint",
+      "introducedBy": "@santi020k/eslint-config-tools",
+      "wantedRange": "^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9",
+      "owner": "packages/tools",
+      "removalCondition": "Remove when the Full consumer no longer resolves eslint-plugin-import under the Tools adapter with a peer range that excludes ESLint 10."
+    },
+    {
+      "kind": "incompatible",
+      "peer": "eslint",
       "introducedBy": "@santi020k/eslint-config-react-router",
       "wantedRange": "^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9",
       "owner": "packages/react-router",
