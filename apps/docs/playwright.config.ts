@@ -33,10 +33,12 @@ export default defineConfig({
     {
       name: 'webkit',
       testMatch: ['navigation-controls.spec.ts', 'design-system.spec.ts', 'sidebar.spec.ts'],
-      use: { ...devices['Desktop Safari'] }
+      use: { ...devices['Desktop Safari'] },
+      // Run WebKit checks one at a time in CI to reduce contention on hosted runners.
+      workers: isGithubCi ? 1 : undefined
     }
   ],
-  reporter: 'html',
+  reporter: isGithubCi ? [['list'], ['html', { open: 'never' }]] : 'html',
   retries: isGithubCi ? 2 : 0,
   testDir: './tests',
   timeout: 60_000,
