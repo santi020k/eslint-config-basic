@@ -25,10 +25,12 @@ export const updateCommands = [
     <p>Version 3.8.0 improves monorepo configuration, recognizes more CSS class names, and respects declared package managers. CLI safeguards protect customized configuration files and make missing agent instructions visible during checks.</p>
   </div>
   <div class="s2k-release-version">
-    <span>Release candidate</span>
+    <span>Current v3 version</span>
     <strong>v{siteMetrics.packageVersion}</strong>
   </div>
 </div>
+
+ESLint Config Basic enters maintenance mode with this release. I recommend [Pawl](https://pawl.santi020k.com/) for new projects. Existing projects can [preview a migration](https://pawl.santi020k.com/guide/migrate/) and keep ESLint as their lint engine.
 
 ## Highlights
 
@@ -45,6 +47,7 @@ export const updateCommands = [
   valid `packageManager` declaration. Existing lockfile precedence is preserved.
 - `generate-skill --check --create` reports a missing requested `AGENTS.md` as stale
   without writing files and includes `--create` in the recovery command.
+- Updated dependencies address workspace advisories, including WebSocket dependencies bundled with GraphQL linting in the Formats adapter.
 
 ## Migration notes for 3.8.0
 

@@ -32,6 +32,8 @@ should install and import the Basic package directly.
 > Deprecated in v3 and scheduled for removal in v4. Replace this package with
 > `@santi020k/eslint-config-basic`.
 
+> **Maintenance mode.** Use [Pawl](https://pawl.santi020k.com/) for new projects. For existing projects, see the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/).
+
 Package: `@santi020k/eslint-config-lite`.
 
 ## Recommended replacement

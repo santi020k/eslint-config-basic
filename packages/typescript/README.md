@@ -26,6 +26,8 @@ Type-aware rules, project-service usage, and virtual file behavior.
 
 **On this page:** [Installation](#installation) · [Direct usage](#direct-usage) · [Compatibility](#compatibility) · [Documentation](#documentation) · [License](#license)
 
+> **Maintenance mode.** Use [Pawl](https://pawl.santi020k.com/) for new projects. For existing projects, see the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/).
+
 Package: `@santi020k/eslint-config-typescript`.
 
 ## Installation

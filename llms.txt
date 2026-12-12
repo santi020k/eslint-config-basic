@@ -1,5 +1,7 @@
 # @santi020k/eslint-config-basic
 
+> ESLint Config Basic is in maintenance mode. Use [Pawl](https://pawl.santi020k.com/) for new projects and read the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/) for existing projects.
+
 > A comprehensive, composable ESLint 10+ Flat Config package for JavaScript, TypeScript, React, Next.js, Astro, Expo, Vue, Nuxt, Svelte, Solid, Angular, NestJS, Hono, Qwik, Remix, React Router, TanStack Start, Lit, Vite, and Slidev.
 
 

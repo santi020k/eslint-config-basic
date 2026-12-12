@@ -1,5 +1,11 @@
 # @santi020k/eslint-config-formats
 
+## 3.1.7
+
+### Patch Changes
+
+- Update the MDX plugin and bundle the patched WebSocket dependency for GraphQL linting.
+
 ## 3.1.6
 
 ### Patch Changes

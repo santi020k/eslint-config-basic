@@ -67,7 +67,7 @@ catalog:
   eslint-plugin-jsonc: ^3.4.2
   eslint-plugin-jsx-a11y: ^6.10.2
   eslint-plugin-lit: ^2.3.1
-  eslint-plugin-mdx: ^3.9.1
+  eslint-plugin-mdx: ^3.10.2
   eslint-plugin-n: ^18.5.0
   eslint-plugin-no-only-tests: ^3.4.0
   eslint-plugin-oxlint: ^1.90.0
@@ -186,6 +186,8 @@ minimumReleaseAgeExclude:
   - eslint-plugin-cypress@7.0.3
   - vite@8.3.6
   - vue@3.5.45
+  - eslint-mdx@3.10.2
+  - eslint-plugin-mdx@3.10.2
 
 overrides:
   braces: file:vendor/braces/santi020k-braces-depth-guard-3.0.3-santi.1.tgz
@@ -233,5 +235,16 @@ overrides:
   storybook@>=10.0.0 <10.6.3: 10.6.3
 
   # Security fixes for maintained tooling; packed consumers verify adapter behavior.
-  glob@>=9.0.0 <14.0.3: 14.0.3
+  glob@>=9.0.0 <14.0.6: 14.0.6
+  minimatch@>=11.0.0 <11.0.10: 11.0.10
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
+  # Keep the older WebSocket consumers on v7 without rewriting shared v8 peers.
+  '@react-native/dev-middleware>ws@>=7.0.0 <7.5.14': 7.5.14
+  'chrome-remote-interface>ws@>=7.0.0 <7.5.14': 7.5.14
+  'metro>ws@>=7.0.0 <7.5.14': 7.5.14
+  'react-devtools-core>ws@>=7.0.0 <7.5.14': 7.5.14
+  'react-native>ws@>=7.0.0 <7.5.14': 7.5.14
+  ws@>=8.0.0 <8.23.0: 8.23.0
+  terser@>=5.0.0 <5.51.3: 5.51.3
+  css-what@>=7.0.0 <8.1.0: 8.1.0
   minimatch@>=7.0.0 <11.0.0: file:vendor/minimatch/santi020k-minimatch-optimization-guard-10.2.6-santi.1.tgz
