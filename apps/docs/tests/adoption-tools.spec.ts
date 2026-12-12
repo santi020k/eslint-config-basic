@@ -181,7 +181,11 @@ test('homepage content remains visible with reduced motion', async ({ page }) =>
 
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 
-  await expect(page.getByRole('link', { name: 'Build your config', exact: true }).first()).toBeVisible()
+  const pawlLink = page.getByRole('link', { name: 'Get started with Pawl', exact: true })
+
+  await expect(pawlLink).toBeVisible()
+
+  await expect(pawlLink).toHaveAttribute('href', 'https://pawl.santi020k.com/')
 
   for (const section of await sections.all()) {
     await expect(section.getByRole('heading', { level: 2 })).toBeVisible()

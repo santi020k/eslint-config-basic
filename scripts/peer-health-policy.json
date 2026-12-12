@@ -1,6 +1,30 @@
 {
   "accepted": [
     {
+      "declaredBy": "eslint-plugin-import",
+      "kind": "incompatible",
+      "peer": "eslint",
+      "wantedRange": "^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9",
+      "owner": "packages/full",
+      "removalCondition": "Remove when eslint-plugin-import declares ESLint 10 support."
+    },
+    {
+      "declaredBy": "eslint-plugin-jsx-a11y",
+      "kind": "incompatible",
+      "peer": "eslint",
+      "wantedRange": "^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9",
+      "owner": "packages/full",
+      "removalCondition": "Remove when eslint-plugin-jsx-a11y declares ESLint 10 support. The React Router playground exercises the adapter on ESLint 10."
+    },
+    {
+      "declaredBy": "@tanstack/eslint-plugin-query",
+      "kind": "incompatible",
+      "peer": "typescript",
+      "wantedRange": "^5.6.0 || ^6.0.0 || ^7.0.0",
+      "owner": "packages/full",
+      "removalCondition": "Remove when the inactive TanStack Query plugin supports the full TypeScript >=5 <7 range or the documented floor changes."
+    },
+    {
       "kind": "incompatible",
       "peer": "eslint",
       "introducedBy": "@santi020k/eslint-config-extensions",

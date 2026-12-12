@@ -9,6 +9,10 @@
 
 <h1 align="center">@santi020k/eslint-config-basic</h1>
 
+> **Maintenance mode.** ESLint Config Basic remains available for existing projects. Active development has moved to [Pawl](https://pawl.santi020k.com/), the recommended starting point for new projects.
+>
+> Pawl runs a shared lint policy with Biome, Oxlint, or ESLint. It also coordinates formatting, tracks existing findings in a baseline, and reports findings in a format coding agents can use. If you already use ESLint Config Basic, start with the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/) and preview the changes from your project root with `npx @santi020k/pawl migrate --dry-run`. You can keep ESLint as your lint engine.
+
 <p align="center">
   <strong>A lean foundation for consistent JavaScript and TypeScript quality.</strong><br>
   Detect your stack. Add only what you need. Keep feedback useful.
@@ -299,3 +303,7 @@ Built by [Santiago Molina](https://santi020k.com), alongside
 ## License
 
 MIT © [santi020k](https://santi020k.com). See [LICENSE](LICENSE).
+
+## Repository validation rollout
+
+See [Quality v2 rollout](QUALITY-ROLLOUT.md) for impact planning, task caches and release validation boundaries.

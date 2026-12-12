@@ -192,7 +192,9 @@ ${generateBadges(packageName)}
 
 **On this page:** [${firstSection}](#${firstSection.toLowerCase().replaceAll(' ', '-')})${usageLink} · [Compatibility](#compatibility) · [Documentation](#documentation) · [License](#license)
 
-${notice}Package: \`${packageName}\`.
+${notice}> **Maintenance mode.** Use [Pawl](https://pawl.santi020k.com/) for new projects. For existing projects, see the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/).
+
+Package: \`${packageName}\`.
 
 ${installAndUsage}
 

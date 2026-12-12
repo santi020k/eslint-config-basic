@@ -30,6 +30,8 @@ Libraries, tools, testing, formats, and extensions integrations.
 > Deprecated in v3 and scheduled for removal in v4. Install the granular
 > `extensions`, `formats`, `libraries`, `testing`, and `tools` packages instead.
 
+> **Maintenance mode.** Use [Pawl](https://pawl.santi020k.com/) for new projects. For existing projects, see the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/).
+
 Package: `@santi020k/eslint-config-integrations`.
 
 ## Recommended replacement

@@ -1,6 +1,6 @@
 /* eslint-disable no-console -- this module owns the generate-skill CLI output */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 import { detectProjectOptions } from './index.js'
@@ -73,7 +73,8 @@ export interface GenerateSkillOptions {
 
   /**
    * Create a root `AGENTS.md` when it does not exist yet, instead of only
-   * updating an existing one.
+   * updating an existing one. In check mode the missing file is reported as
+   * stale and is never written.
    * @default false
    */
   createAgentsMd?: boolean
@@ -935,6 +936,8 @@ type GuardedSectionResult = 'skipped' | 'stale' | 'written' | null
  *
  * In check mode nothing is written; the function reports `'stale'` when the
  * section is missing or out of date and `'skipped'` when it is up to date.
+ * A missing file is ignored unless `createIfMissing` requests it, in which
+ * case check mode reports it as `'stale'` instead of creating it.
  */
 const handleGuardedSectionFile = (
   filePath: string,
@@ -946,7 +949,9 @@ const handleGuardedSectionFile = (
   const section = buildGuardedSection(body)
 
   if (!existsSync(filePath)) {
-    if (!createIfMissing || check) return null
+    if (!createIfMissing) return null
+
+    if (check) return 'stale'
 
     writeFileSync(filePath, `# Agent instructions\n\n${section}\n`, 'utf-8')
 
@@ -1143,7 +1148,7 @@ export interface HandleGenerateSkillFlags {
   /** Check mode — report stale files and set a non-zero exit code, write nothing */
   check?: boolean
 
-  /** Create a root `AGENTS.md` when it does not exist */
+  /** Create a root `AGENTS.md` when it does not exist; with `check`, require it instead */
   createAgentsMd?: boolean
 
   /** Add the official ESLint MCP server to `.mcp.json` */
@@ -1159,19 +1164,23 @@ const resolveGenerateSkillFlags = (flags: HandleGenerateSkillFlags) => ({
 const outputGenerateSkillResults = (
   check: boolean,
   result: Awaited<ReturnType<typeof generateAgentSkills>>,
-  cwd: string
+  cwd: string,
+  createAgentsMd: boolean
 ): void => {
   if (check) {
     for (const file of result.skipped) {
-      console.log(`✅ Up to date: ${file.replace(cwd + '/', '')}`)
+      console.log(`✅ Up to date: ${relative(cwd, file)}`)
     }
 
     for (const file of result.stale) {
-      console.log(`❌ Stale or missing: ${file.replace(cwd + '/', '')}`)
+      console.log(`❌ Stale or missing: ${relative(cwd, file)}`)
     }
 
     if (result.stale.length > 0) {
-      console.log(`\n⚠️  ${result.stale.length} skill file(s) are out of date. Run \`generate-skill --force\` to regenerate them.`)
+      // A missing AGENTS.md is only scaffolded when --create is passed again.
+      const regenerateCommand = `generate-skill --force${createAgentsMd ? ' --create' : ''}`
+
+      console.log(`\n⚠️  ${result.stale.length} skill file(s) are out of date. Run \`${regenerateCommand}\` to regenerate them.`)
 
       process.exitCode = 1
     } else {
@@ -1182,11 +1191,11 @@ const outputGenerateSkillResults = (
   }
 
   for (const file of result.written) {
-    console.log(`✅ Written: ${file.replace(cwd + '/', '')}`)
+    console.log(`✅ Written: ${relative(cwd, file)}`)
   }
 
   for (const file of result.skipped) {
-    console.log(`⏭️  Skipped (already exists): ${file.replace(cwd + '/', '')}`)
+    console.log(`⏭️  Skipped (already exists): ${relative(cwd, file)}`)
   }
 
   if (result.written.length > 0) {
@@ -1212,7 +1221,7 @@ export const handleGenerateSkill = async (
   const configFile = findEslintConfig(cwd)
 
   if (configFile) {
-    console.log(`📄 Reading config from: ${configFile.replace(cwd + '/', '')}`)
+    console.log(`📄 Reading config from: ${relative(cwd, configFile)}`)
   } else {
     console.log('⚠️  No eslint.config.js found — falling back to package.json detection.')
   }
@@ -1227,5 +1236,5 @@ export const handleGenerateSkill = async (
     return
   }
 
-  outputGenerateSkillResults(check, result, cwd)
+  outputGenerateSkillResults(check, result, cwd, createAgentsMd)
 }
