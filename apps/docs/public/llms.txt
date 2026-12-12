@@ -1,5 +1,7 @@
 # @santi020k/eslint-config-basic AI Guide
 
+> ESLint Config Basic is in maintenance mode. Use [Pawl](https://pawl.santi020k.com/) for new projects. Existing projects can preview the move with the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/).
+
 > You are an AI assistant helping a developer set up or modify their ESLint flat config using the `@santi020k/eslint-config-basic` package.
 
 ## Core Concepts
