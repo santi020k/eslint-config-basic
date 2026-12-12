@@ -9,8 +9,9 @@ ESLint Config Basic enters maintenance mode with this release. Use [Pawl](https:
 - Harden project-scoped configuration, CSS class discovery, and CLI maintenance.
 
   - Keep child rule blocks and negated file patterns inside their project while
-    preserving existing ignore semantics. Rebase relative `basePath` values once
-    and retain explicitly absolute base paths.
+    preserving existing ignore semantics. Treat project directory names as literal
+    paths. Rebase relative `basePath` values within their project and reject paths
+    that leave it. Retain explicitly absolute base paths.
   - Accept documented `false` framework flags in public types and the JSON schema.
     An unrelated disabled framework no longer prevents required React rules.
   - Recognize Unicode and leading-hyphen CSS class names. Decode CSS escapes once,

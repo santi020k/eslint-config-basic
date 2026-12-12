@@ -1164,13 +1164,14 @@ const auditPlugin = { rules: { marker: { create: () => ({}), meta: { schema: [] 
 type ProjectFileState = 'ignored' | 'marked' | 'unmarked'
 
 /**
- * Composes `block` as a custom framework config of the `apps/web` project and
+ * Composes `block` as a custom framework config of a project and
  * resolves each file through ESLint to see whether `audit/marker` reaches it.
  * Pass a function when the block needs the workspace root.
  */
 const resolveProjectBlock = async (
   block: ((root: string) => TSESLint.FlatConfig.Config) | TSESLint.FlatConfig.Config,
-  files: string[]
+  files: string[],
+  projectPath = 'apps/web'
 ): Promise<Record<string, ProjectFileState>> => {
   const root = mkdtempSync(join(tmpdir(), 'eslint-config-project-block-'))
 
@@ -1178,7 +1179,7 @@ const resolveProjectBlock = async (
     const config = await defineConfig({
       detection: false,
       projects: {
-        'apps/web': {
+        [projectPath]: {
           frameworks: { react: [typeof block === 'function' ? block(root) : block] },
           typescript: false
         }
@@ -1445,6 +1446,29 @@ describe('Monorepo project scoping', () => {
       'root.js': 'unmarked',
       'sub/apps/web/file.js': 'unmarked',
       'sub/file.js': 'unmarked'
+    })
+  })
+
+  test('rejects a relative basePath that leaves its project', async () => {
+    await expect(resolveProjectBlock({ basePath: '../api', files: ['**/*.js'] }, ['apps/api/file.js']))
+      .rejects.toThrow('Relative basePath "../api" leaves project "apps/web".')
+  })
+
+  test.each([
+    { ignores: ['excluded/**'] },
+    { files: [['**/*.js', '!**/excluded/**']] }
+  ] satisfies TSESLint.FlatConfig.Config[])('treats the project path as literal with %j', async block => {
+    const states = await resolveProjectBlock({
+      ...block,
+      name: 'audit/literal-project',
+      plugins: { audit: auditPlugin },
+      rules: { 'audit/marker': 'error' }
+    }, ['apps/web[1]/file.js', 'apps/web[1]/excluded/file.js', 'apps/web1/file.js'], 'apps/web[1]')
+
+    expect(states).toEqual({
+      'apps/web[1]/excluded/file.js': 'unmarked',
+      'apps/web[1]/file.js': 'marked',
+      'apps/web1/file.js': 'unmarked'
     })
   })
 

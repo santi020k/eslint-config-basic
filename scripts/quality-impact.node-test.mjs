@@ -67,6 +67,8 @@ test('published Quality plans package consumers and conservative fallbacks', () 
 
     for (const id of ['react', 'contracts', 'docs']) assert.ok(selected.includes(id))
 
+    let fallbackBase = git(['rev-parse', 'HEAD'])
+
     for (const path of ['pnpm-lock.yaml', 'unknown.txt']) {
       write(path, 'changed')
 
@@ -74,7 +76,9 @@ test('published Quality plans package consumers and conservative fallbacks', () 
 
       git(['commit', '-qm', 'fallback'])
 
-      assert.equal(plan(base).mode, 'full')
+      assert.equal(plan(fallbackBase).mode, 'full')
+
+      fallbackBase = git(['rev-parse', 'HEAD'])
     }
 
     assert.equal(plan('unavailable-baseline').mode, 'full')
