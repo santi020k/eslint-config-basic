@@ -377,8 +377,8 @@ catalogs:
       version: 77.0.0
   vite7:
     vite:
-      specifier: ^7.3.7
-      version: 7.3.7
+      specifier: ^7.3.8
+      version: 7.3.8
 
 overrides:
   braces: file:vendor/braces/santi020k-braces-depth-guard-3.0.3-santi.1.tgz
@@ -861,7 +861,7 @@ importers:
         version: 3.4.2(eslint@10.14.0(jiti@2.7.0))
       eslint-plugin-mdx:
         specifier: 'catalog:'
-        version: 3.9.5(@types/estree@1.0.10)(eslint@10.14.0(jiti@2.7.0))
+        version: 3.9.5(@types/estree@1.0.10)(eslint@10.14.0(jiti@2.7.0))(supports-color@8.1.1)
       eslint-plugin-package-json:
         specifier: 'catalog:'
         version: 0.91.2(@types/estree@1.0.10)(eslint@10.14.0(jiti@2.7.0))(jsonc-eslint-parser@3.3.0)
@@ -1734,7 +1734,7 @@ importers:
     dependencies:
       '@builder.io/qwik':
         specifier: ^1.20.3
-        version: 1.20.3(vite@7.3.7(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.3)(yaml@2.9.1))
+        version: 1.20.3(vite@7.3.8(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.3)(yaml@2.9.1))
       '@santi020k/eslint-config-basic':
         specifier: workspace:^
         version: link:../../basic
@@ -1747,7 +1747,7 @@ importers:
         version: '@typescript/typescript6@6.0.2'
       vite:
         specifier: catalog:vite7
-        version: 7.3.7(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.3)(yaml@2.9.1)
+        version: 7.3.8(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.3)(yaml@2.9.1)
 
   packages/playground/react:
     dependencies:
@@ -13238,8 +13238,8 @@ packages:
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
 
-  vite@7.3.7:
-    resolution: {integrity: sha512-AHEzTORMbi7/7aXp7w7KZ5+DCUdSeLsJz0grY8xHpc9DHdYb0vQu6DqJfm2tOw3gDExNgPgnJTXxM6syYFHaCA==}
+  vite@7.3.8:
+    resolution: {integrity: sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -14254,12 +14254,12 @@ snapshots:
   '@bruits/satteri-win32-x64-msvc@0.11.7':
     optional: true
 
-  '@builder.io/qwik@1.20.3(vite@7.3.7(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.3)(yaml@2.9.1))':
+  '@builder.io/qwik@1.20.3(vite@7.3.8(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.3)(yaml@2.9.1))':
     dependencies:
       csstype: 3.2.3
       launch-editor: 2.14.2
       rollup: 4.67.5
-      vite: 7.3.7(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.3)(yaml@2.9.1)
+      vite: 7.3.8(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.3)(yaml@2.9.1)
 
   '@cacheable/memory@2.2.0':
     dependencies:
@@ -19898,7 +19898,7 @@ snapshots:
       esquery: 1.7.0
       jsonc-eslint-parser: 3.3.0
 
-  eslint-mdx@3.10.1(@types/estree@1.0.10)(eslint@10.14.0(jiti@2.7.0)):
+  eslint-mdx@3.10.1(@types/estree@1.0.10)(eslint@10.14.0(jiti@2.7.0))(supports-color@8.1.1):
     dependencies:
       acorn: 8.19.0
       acorn-jsx: 5.3.2(acorn@8.19.0)
@@ -19914,7 +19914,7 @@ snapshots:
       remark-stringify: 11.0.0
       synckit: 0.12.3
       unified: 11.0.5
-      unified-engine: 11.2.2
+      unified-engine: 11.2.2(supports-color@8.1.1)
       unist-util-visit: 5.2.0
       unist-util-visit-parents: 6.1.0
       vfile: 6.0.3
@@ -20156,10 +20156,10 @@ snapshots:
       parse5: 8.1.0
       parse5-htmlparser2-tree-adapter: 8.0.1
 
-  eslint-plugin-mdx@3.9.5(@types/estree@1.0.10)(eslint@10.14.0(jiti@2.7.0)):
+  eslint-plugin-mdx@3.9.5(@types/estree@1.0.10)(eslint@10.14.0(jiti@2.7.0))(supports-color@8.1.1):
     dependencies:
       eslint: 10.14.0(jiti@2.7.0)
-      eslint-mdx: 3.10.1(@types/estree@1.0.10)(eslint@10.14.0(jiti@2.7.0))
+      eslint-mdx: 3.10.1(@types/estree@1.0.10)(eslint@10.14.0(jiti@2.7.0))(supports-color@8.1.1)
       mdast-util-mdx: 3.0.0
       prettier-linter-helpers: 1.0.1
       remark-mdx: 3.1.1
@@ -25641,7 +25641,7 @@ snapshots:
       pako: 0.2.9
       tiny-inflate: 1.0.3
 
-  unified-engine@11.2.2:
+  unified-engine@11.2.2(supports-color@8.1.1):
     dependencies:
       '@types/concat-stream': 2.0.3
       '@types/debug': 4.1.13
@@ -25896,7 +25896,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vite@7.3.7(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.3)(yaml@2.9.1):
+  vite@7.3.8(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.3)(yaml@2.9.1):
     dependencies:
       esbuild: 0.28.2
       fdir: 6.5.0(picomatch@4.0.7)
