@@ -82,6 +82,39 @@ release:
       args: [scripts/sync-docs-changelog.mjs]
   # The release workflow builds and validates the versioned packages before it publishes.
   before_publish: []
+# .github/workflows/docs.yml plans the docs deployment, builds and tests the site, deploys it to
+# GitHub Pages, verifies the live site, and then records the deployment for the next plan.
+deploy:
+  targets:
+    docs:
+      package: '@santi020k/eslint-config-docs'
+      # The docs follow published releases: package sources reach the API reference with the
+      # release that publishes them, which brings its changelog.
+      inputs:
+        - packages/*/README.md
+        - packages/basic/CHANGELOG.md
+        - scripts/check-live-docs.mjs
+        - scripts/docs-markdown-links.mjs
+        - scripts/docs-packages.mjs
+        - scripts/generate-api-docs.mjs
+        - scripts/generate-package-readmes.mjs
+        - scripts/prepare-starlight-docs.mjs
+        - scripts/readme-links.mjs
+        - scripts/resolve-docs-commit.mjs
+        - scripts/sync-docs-changelog.mjs
+        - .github/workflows/docs.yml
+      # The workflow builds and tests the site, and actions/deploy-pages publishes it, so Quality
+      # only plans and records this target. Quality needs a step, so this one says where to go.
+      build: false
+      steps:
+        - name: Deploy through the Deploy Docs workflow
+          command: node
+          args:
+            - -e
+            - console.error('GitHub Pages publishes the docs through actions/deploy-pages in .github/workflows/docs.yml.'); process.exit(1)
+      check:
+        urls: [https://eslint.santi020k.com/]
+        revision_url: https://eslint.santi020k.com/release-build.json
 hooks:
   commit-msg:
     steps:

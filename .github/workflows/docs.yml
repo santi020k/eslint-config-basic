@@ -6,15 +6,12 @@ on:
   workflow_run:
     workflows: ["Release"]
     types: [completed]
-  # Also deploy on doc-only commits that don't go through a release (e.g. typo fixes, new guides).
+  # Every main update runs the plan. `quality deploy` compares the docs with their last recorded
+  # deployment, so a push that no docs input uses builds nothing, and a docs change whose
+  # deployment failed stays pending until a run deploys it. Do not add path filters: the
+  # `deploy` section of quality.yml lists the docs inputs.
   push:
     branches: [main]
-    paths:
-      - 'apps/docs/**'
-      - 'packages/*/README.md'
-      - '.github/workflows/docs.yml'
-      - 'scripts/check-live-docs.mjs'
-      - 'scripts/resolve-docs-commit.*'
   # Run the complete deployment gates before docs changes can merge, without deploying the PR.
   pull_request:
     branches: [main]
@@ -45,9 +42,15 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read
+      pull-requests: read
     outputs:
       commit: ${{ steps.source.outputs.commit }}
       deploys-with-release: ${{ steps.source.outputs.deploys-with-release }}
+      # Pull requests always build the docs to validate them, and never deploy.
+      deploy: ${{ github.event_name == 'pull_request' || steps.deploy-plan.outputs.docs == 'true' }}
     # Skip when triggered by a failed/cancelled Release run.
     if: |
       github.event_name == 'push' ||
@@ -58,7 +61,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          sparse-checkout: scripts
+          # The last deployed commit can be many commits back. Quality reads older files with git.
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
 
       - name: Resolve documentation source
         id: source
@@ -93,13 +99,32 @@ jobs:
               pullRequests,
             }))
 
+      - name: Install the pinned Quality CLI
+        if: github.event_name != 'pull_request'
+        uses: ./.github/actions/setup-quality
+
+      # A finished Release and a manual run always deploy. A push deploys only when a docs
+      # input changed since the last recorded deployment.
+      - name: Find what changed since the last docs deployment
+        id: deploy-plan
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          args=(deploy plan --target docs --github-output)
+          if [[ "$EVENT_NAME" != push ]]; then
+            args+=(--force)
+          fi
+          quality "${args[@]}"
+
   build:
     needs: plan
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
     outputs:
       commit: ${{ needs.plan.outputs.commit }}
-    if: needs.plan.outputs.deploys-with-release != 'true'
+    if: needs.plan.outputs.deploys-with-release != 'true' && needs.plan.outputs.deploy == 'true'
 
     env:
       TURBO_TOKEN: ${{ github.event_name != 'pull_request' && secrets.TURBO_TOKEN || '' }}
@@ -181,9 +206,11 @@ jobs:
       - name: Run Lighthouse budgets
         run: pnpm --filter @santi020k/eslint-config-docs run lighthouse
 
+      # check-live-docs.mjs reads `commit`, and the `revision_url` check of the docs target in
+      # quality.yml reads `revision`.
       - name: Stamp deployment commit
         run: |
-          node --input-type=module -e "import { writeFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; writeFileSync('apps/docs/dist/release-build.json', JSON.stringify({ commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim() }))"
+          node --input-type=module -e "import { writeFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); writeFileSync('apps/docs/dist/release-build.json', JSON.stringify({ commit, revision: commit }))"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
@@ -246,6 +273,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      deployments: write
       issues: write
       pages: write
       id-token: write
@@ -273,6 +301,15 @@ jobs:
         env:
           DOCS_SMOKE_URL: ${{ steps.deployment.outputs.page_url }}
           DOCS_EXPECTED_COMMIT: ${{ needs.build.outputs.commit }}
+
+      - name: Install the pinned Quality CLI
+        uses: ./.github/actions/setup-quality
+
+      # The next plan compares the docs with this commit.
+      - name: Record the docs deployment
+        run: quality deploy record --target docs
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Open issue on deploy failure
         if: failure()
@@ -314,3 +351,15 @@ jobs:
                 labels: ['bug', 'documentation'],
               })
             }
+
+      # Inspects the social and search metadata of the live home page and the first pages of its
+      # sitemap. The deployment is already recorded, so a failure here reports the live site and
+      # does not hold the next deployment back.
+      - name: Inspect the live docs metadata
+        uses: santi020k/quality/actions/inspect-metadata@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
+        with:
+          urls: https://eslint.santi020k.com/
+          sitemap: true
+          # The OG version that apps/docs/package.json pins, on the Node.js already set up.
+          og-version: 2.0.1
+          node-version: ""
