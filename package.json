@@ -88,7 +88,7 @@
       "tilde check"
     ],
     "*.{js,jsx,ts,tsx,md,mdx,vue,svelte,astro}": [
-      "eslint --fix --no-warn-ignored --max-warnings=0 --config eslint.config.js"
+      "eslint --fix --no-warn-ignored --max-warnings=0"
     ]
   },
   "engines": {
