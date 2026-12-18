@@ -112,6 +112,8 @@ pnpm run typecheck    # TypeScript check across all packages
 pnpm run test         # Run Vitest suite (packages/tests)
 pnpm run lint         # Build + zero-warning ESLint across the monorepo
 pnpm run lint:fix     # Fix lint issues
+pnpm run lint:spell   # Check spelling with Tilde
+pnpm run hooks:install # Install the pre-commit, commit-msg and pre-push hooks from quality.yml
 pnpm run dev          # Watch mode
 pnpm run inspector    # Visual ESLint config inspector
 pnpm run changeset    # Create a change file (quality release add)
