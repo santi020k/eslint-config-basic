@@ -2716,7 +2716,7 @@ Defined in: [core/src/compose.ts:7](https://github.com/santi020k/eslint-config-b
 
 > **patchImportGroups**(`allConfigs`, `workspacePrefixes`): `ConfigArray`
 
-Defined in: [core/src/config-helpers.ts:497](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L497)
+Defined in: [core/src/config-helpers.ts:501](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L501)
 
 #### Parameters
 
@@ -2738,7 +2738,7 @@ Defined in: [core/src/config-helpers.ts:497](https://github.com/santi020k/eslint
 
 > **patchImportGroupsConfig**(`config`, `workspacePatterns`): `Config`
 
-Defined in: [core/src/config-helpers.ts:462](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L462)
+Defined in: [core/src/config-helpers.ts:466](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L466)
 
 #### Parameters
 
@@ -2852,7 +2852,7 @@ Defined in: [core/src/config-helpers.ts:340](https://github.com/santi020k/eslint
 
 > **scopeConfigToProject**(`config`, `projectPath`): `Config`
 
-Defined in: [core/src/config-helpers.ts:424](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L424)
+Defined in: [core/src/config-helpers.ts:437](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L437)
 
 #### Parameters
 

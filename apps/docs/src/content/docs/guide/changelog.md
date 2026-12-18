@@ -3,8 +3,6 @@ title: "Changelog"
 description: "Release history for @santi020k/eslint-config-basic."
 ---
 
-# Changelog
-
 ## 3.8.0
 
 ESLint Config Basic enters maintenance mode with this release. Use [Pawl](https://pawl.santi020k.com/) for new projects, or [preview a migration](https://pawl.santi020k.com/guide/migrate/) and keep ESLint as your lint engine.
