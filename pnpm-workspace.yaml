@@ -12,7 +12,8 @@ catalog:
   '@axe-core/playwright': ^4.14.0
   '@changesets/changelog-github': ^1.0.1
   '@changesets/cli': ^3.0.3
-  '@commitlint/config-conventional': ^21.2.4
+  # Commitprompt 2 pins the preset to the exact version of its bundled Commitlint engine.
+  '@commitlint/config-conventional': 21.3.0
   '@cspell/eslint-plugin': ^10.4.0
   '@darraghor/eslint-plugin-nestjs-typed': ^6.18.0
   '@eslint-react/eslint-plugin': ^5.28.8
@@ -30,7 +31,7 @@ catalog:
   '@nestjs/swagger': ^12.1.0
   '@nuxt/eslint-plugin': ^1.17.0
   '@playwright/test': ^1.64.1
-  '@santi020k/commitprompt': ^1.1.0
+  '@santi020k/commitprompt': 2.0.0
   '@santi020k/eslint-plugin-astro-doctor': 1.2.0
   '@santi020k/tilde': 1.1.0
   '@stencil/eslint-plugin': ^1.4.0
@@ -156,6 +157,7 @@ peerDependencyRules:
 
 minimumReleaseAgeExclude:
   # First-party developer tools, released together with this repository's tooling updates.
+  - '@santi020k/commitprompt'
   - '@santi020k/tilde'
   - '@santi020k/tilde-*'
   - '@santi020k/lumen'
