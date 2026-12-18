@@ -94,6 +94,14 @@ jobs:
           RELEASE_BUILD_ALL_IF_UNVERSIONED: "true"
           RELEASE_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
 
+      # quality release publish refuses a checkout whose tracked files changed, and the release
+      # gate's docs build can regenerate tracked pages. npm receives the ignored build output,
+      # so restore the tracked files to the merged commit that the gate validated.
+      - name: Restore tracked files to the release commit
+        run: |
+          git status --short --untracked-files=no
+          git checkout -- .
+
       - name: Install the pinned Quality CLI
         uses: ./.github/actions/setup-quality
 
