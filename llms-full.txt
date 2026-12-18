@@ -122,7 +122,7 @@ const config = defineConfig({ typescript: false, frameworks: { react: true } })
 
 ## Validation & CI
 
-- **Lint**: ESLint + CSpell + Knip (run from root only)
+- **Lint**: ESLint with this repository's own config, Tilde for spelling, and Knip (run from root only)
 - **Test**: Vitest integration tests in `packages/tests` (17 test files)
 - **Build**: `tsup` for ESM bundling per package
 - **CI**: GitHub Actions — build, lint, test, CodeQL, audit, dry-run publish on every PR

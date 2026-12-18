@@ -21,7 +21,7 @@
     "lint:repo:fix": "eslint . --cache --fix --no-warn-ignored --max-warnings=0",
     "lint:changed": "node scripts/lint-changed-files.mjs",
     "lint:changed:fix": "node scripts/lint-changed-files.mjs --fix",
-    "lint:spell": "cspell \"**\" --gitignore --cache --show-suggestions --show-context",
+    "lint:spell": "tilde check --cache",
     "lint:knip": "knip",
     "ok": "pnpm install --reporter=silent && TURBO_LOG_ORDER=grouped pnpm run build && pnpm run test:run && pnpm run lint:repo && TURBO_LOG_ORDER=grouped turbo run lint && TURBO_LOG_ORDER=grouped pnpm run typecheck",
     "inspector": "eslint-config-inspector",
@@ -70,9 +70,9 @@
     "@eslint/config-inspector": "catalog:",
     "@santi020k/commitprompt": "catalog:",
     "@santi020k/eslint-config-basic": "workspace:^",
+    "@santi020k/tilde": "catalog:",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",
-    "cspell": "catalog:",
     "eslint": "catalog:",
     "knip": "catalog:",
     "lint-staged": "catalog:",
@@ -87,7 +87,7 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,md,mdx,json,yaml,yml,toml,vue,svelte,astro}": [
-      "cspell --no-must-find-files"
+      "tilde check"
     ],
     "*.{js,jsx,ts,tsx,md,mdx,vue,svelte,astro}": [
       "eslint --fix --no-warn-ignored --max-warnings=0 --config eslint.config.js"

@@ -87,7 +87,9 @@ This is a monorepo containing multiple config packages.
 
 ```bash
 pnpm run build       # Build all packages with Turbo
-pnpm run lint        # Run ESLint + CSpell + Knip
+pnpm run lint        # Build, then lint the repository and every package with ESLint
+pnpm run lint:spell  # Check spelling with Tilde
+pnpm run lint:knip   # Find unused files, exports, and dependencies with Knip
 pnpm run test        # Run integration tests (+ coverage)
 pnpm run inspector   # Open ESLint config visualizer
 npx @santi020k/eslint-config-basic init # Initialize project configuration

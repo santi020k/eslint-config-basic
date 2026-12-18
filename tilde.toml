@@ -1,0 +1,73 @@
+# Spelling policy for Tilde, imported from the former CSpell configuration.
+# Accept a project word with `pnpm exec tilde ignore <word>`, or `tilde: ignore <word>` in one file.
+# `pnpm run lint:spell` checks the repository; existing `cspell:` comments keep working.
+languages = ["en"]
+require-accents = false
+min-word-length = 4
+ignore-patterns = ['GHSA-[\w-]+']
+words = [
+    "ACMR",
+    "agentchat",
+    "asyncgenerator",
+    "asynciterable",
+    "behaviour",
+    "bunfig",
+    "clinerules",
+    "commitprompt",
+    "commonmark",
+    "configfeature",
+    "darraghor",
+    "dsse",
+    "genai",
+    "graphqlrc",
+    "importscripts",
+    "kiro",
+    "langchain",
+    "llamaindex",
+    "mikro",
+    "modelcontextprotocol",
+    "msgpackr",
+    "multilines",
+    "nonconstructor",
+    "nonoctal",
+    "opengraph",
+    "proptypes",
+    "qwik",
+    "santi",
+    "seroval",
+    "Sigstore",
+    "slidev",
+    "stnl",
+    "stringly",
+    "styleguide",
+    "typedarrays",
+    "unidiff",
+    "unioned",
+    "urql",
+    "vdom",
+    "virtuals",
+    "weakref",
+]
+
+[files]
+exclude = [
+    "node_modules",
+    "dist",
+    "coverage",
+    ".turbo",
+    ".git",
+    ".changeset",
+    "pnpm-lock.yaml",
+    "*.log",
+    "docs",
+    ".agent",
+    "**/*.test.ts.snap",
+    "packages/playground/**",
+    "packages/tests/src/__snapshots__/**",
+    ".vscode",
+    "llms.txt",
+    "llms-full.txt",
+    ".pnpm-store",
+    ".pnpm-patches",
+]
+hidden = false

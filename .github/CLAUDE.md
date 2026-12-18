@@ -96,7 +96,9 @@ pnpm run ok           # All-in-one: install + build + test + lint + typecheck
 pnpm run build        # Build all packages via Turborepo
 pnpm run typecheck    # TypeScript check (100 packages including playgrounds)
 pnpm run test         # Vitest integration suite (packages/tests)
-pnpm run lint         # ESLint + CSpell + Knip across monorepo
+pnpm run lint         # ESLint across the monorepo, with this repository's own config
+pnpm run lint:spell   # Tilde spell check
+pnpm run lint:knip    # Knip unused code and dependencies
 pnpm -w run release:check  # Full pre-release gate
 ```
 

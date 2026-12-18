@@ -15,8 +15,6 @@ package-lock.json
 # ESLint cache
 .eslintcache
 
-# CSpell cache
-.cspellcache
 
 # pnpm store
 .pnpm-store
