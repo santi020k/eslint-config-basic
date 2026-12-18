@@ -53,8 +53,8 @@ tasks:
     parser: github-annotations
   # Audits the built docs site, so build it first: `pnpm run docs:build`, then
   # `quality check --only og-audit`. The report holds about 1.2 KB a page, so the
-  # 1 MiB output limit fits about 850 pages; past that, Quality 4.1 sets
-  # `max_output_bytes` on the task (4.0.1 only has the global `--max-output-bytes` flag).
+  # default 1 MiB output limit fits about 850 pages (the site has about 180). Past
+  # that, raise `max_output_bytes` on this task.
   og-audit:
     name: Social image and metadata audit
     command: pnpm

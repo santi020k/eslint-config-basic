@@ -24,6 +24,10 @@ jobs:
           fetch-depth: 0
       - name: Install the pinned Quality CLI
         uses: ./.github/actions/setup-quality
+      # Offline: it compares the repository with the santi020k tool versions that the pinned
+      # Quality recommends, so it changes only with this repository.
+      - name: Check santi020k tool versions
+        run: quality stack check
       - name: Test conservative policy and gate
         run: node --test scripts/quality-impact.node-test.mjs
       - name: Record source-only plan
@@ -104,7 +108,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
@@ -146,7 +150,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version: ${{ matrix.node-version }}
           node-version-file: ${{ matrix.node-version == '22.x' && '.nvmrc' || '' }}
@@ -207,7 +211,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
@@ -244,7 +248,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version: ${{ matrix.node-version }}
           node-version-file: ${{ matrix.node-version == '22.x' && '.nvmrc' || '' }}
@@ -281,7 +285,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
@@ -319,7 +323,7 @@ jobs:
       # it, so this job installs straight from the registry. The task cache is
       # keyed by operating system and only replays builds produced on Windows.
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version-file: .nvmrc
           cache: "false"
@@ -347,7 +351,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version: 24.x
           task-cache-path: .turbo/cache
