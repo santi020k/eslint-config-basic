@@ -298,7 +298,7 @@
     "guide--releases.webp": {
       "baseDirectory": "public/og",
       "digest": "ab1d0e5be222e6e7a3c34a8381321f67dae2323f084f212ad7251feabf17d5f7",
-      "fingerprint": "25ba487a119dbcc6eaee8406b627c2fdd107395134005396c7412781182640f7",
+      "fingerprint": "0170870bceef9ed9e1ea2630cf631b8b123f29f86b125e93d7d8026c8c55ea06",
       "output": "guide--releases.webp"
     },
     "guide--runtime.webp": {
