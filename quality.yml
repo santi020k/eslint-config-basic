@@ -1,5 +1,4 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
-# tilde: ignore actionlint knip
 # quality.yml — one code-quality workflow for this repository
 # This repository lints itself with the ESLint configuration it publishes, so the
 # repository script runs ESLint, Tilde, type checks, and tests. The adapters below
@@ -52,6 +51,17 @@ tasks:
       - astro.config.mjs
       - pnpm-lock.yaml
     parser: github-annotations
+  # Audits the built docs site, so build it first: `pnpm run docs:build`, then
+  # `quality check --only og-audit`. The report holds about 1.2 KB a page, so the
+  # 1 MiB output limit fits about 850 pages; past that, Quality 4.1 sets
+  # `max_output_bytes` on the task (4.0.1 only has the global `--max-output-bytes` flag).
+  og-audit:
+    name: Social image and metadata audit
+    command: pnpm
+    args: [--silent, exec, santi-og, audit, --config, og.audit.config.mjs, --json, --fail-on-warnings]
+    working_directory: apps/docs
+    required: true
+    parser: santi-og-json
 hooks:
   commit-msg:
     steps:

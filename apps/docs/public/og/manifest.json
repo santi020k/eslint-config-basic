@@ -1,5 +1,5 @@
 {
-  "generatorVersion": "1.1.1",
+  "generatorVersion": "2.0.1",
   "routes": {
     "/api/": {
       "images": [

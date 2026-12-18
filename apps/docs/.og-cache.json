@@ -1,1063 +1,1063 @@
 {
-  "cacheKey": "preset-v4",
+  "cacheKey": "preset-v8",
   "entries": {
     "api.webp": {
       "baseDirectory": "public/og",
-      "digest": "00182bd615d37a4141e5d21e637b97aaccfb00b48abca76dbcb138303d2df27b",
-      "fingerprint": "20fc6ed3e876737fabad82395d823959e37d9fe07e143a08b79bf3cbfb76456e",
+      "digest": "f273e3a0aa10e927a84e57bdaf047a017fe4a01f7939230653a246c03c7e2e99",
+      "fingerprint": "cc922f3814ca9c2a591336bcc2c636dca28754c0ce059d1e082a98c8ab0b785c",
       "output": "api.webp"
     },
     "api--reference--astro--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "3f136c01034357c6e4fe4026ce3c6ee8b55c96b6725dc61aa622a083bee0b194",
-      "fingerprint": "6156f1e27ab000d474ff4b0e0df64a87fcfdd2aa7903c96806d4369fd0c86235",
+      "digest": "e185f0be5617d50dfb20ab7d4b4e080376c24b002ac56dfd8be59b9344f5c08e",
+      "fingerprint": "2528b2ce356cb6dd4182f662f11ce19e19e3d22a28acc8313de9066f07f0e674",
       "output": "api--reference--astro--src.webp"
     },
     "api--reference--basic--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "925d8e5a031e8ccc3c6ab1f3e238be45dac26a4c7add7342a9faaed31e90f1c4",
-      "fingerprint": "f2ed2b43f208dc1d0ee6ebe9956df695f7ae1883d23ae6c004822b0ffe24bf79",
+      "digest": "917f964db1656dbbd1de80fd5fe17c8679ca385e008515b0db2953ba9fd133c2",
+      "fingerprint": "c8f858e2933e13d6af08795fb189f1e1f7c3d85cd9d00c399a3f6189061fe895",
       "output": "api--reference--basic--src.webp"
     },
     "api--reference--core--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "c250f301ad4b053f619f402466e40020dd1bf43ddb39b09bbe8d29d0c9983dad",
-      "fingerprint": "471584411065d1b763116085a64670c5acb3f8f7ed1b1fdd61a631817368007f",
+      "digest": "f2e374449609a3f4e60ec18f43ecfb6f15e320b5bc7eae31e2e07458d7d29c93",
+      "fingerprint": "f158bac5ce5058f5771951094f72cd9ad239385c871fca1c6e1e90a09c7b18e3",
       "output": "api--reference--core--src.webp"
     },
     "api--reference--expo--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "a0b263d65447dae77a85adaa66b72145cad819f3886b8de4c8e769f0c90580e8",
-      "fingerprint": "48f292fca27c1346017111b403d09ba7f8eede31d0cc2cd1dc7f89c398dff394",
+      "digest": "543209ff08e6167273de84d0d9132ac818ffb133f83b5b8de58d406e294876ab",
+      "fingerprint": "02b625008c08cca9cb5d15c852d47157f22c06623ce44bc03e05499247471c50",
       "output": "api--reference--expo--src.webp"
     },
     "api--reference.webp": {
       "baseDirectory": "public/og",
-      "digest": "55fe3cd5b246438aef4d0d4c59a3f63cc4a0501c81aeb7fdc788c7770d79acbb",
-      "fingerprint": "cff93c82bd173b30c94f1b7f3cd06ee87049f8de55eee7494d34545f0076b49a",
+      "digest": "3f54adcb76227b50a1d77573d8311662ace8b68375c63c2976b882eb8fe41537",
+      "fingerprint": "b2f2971e5368c08b473fd4c2548938c480fd2ccb0b0dd51bfeb497247e1748f0",
       "output": "api--reference.webp"
     },
     "api--reference--integrations--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "11c787ac2de7103d4bfa84d263a9f7a779d73fd8980dce3fa0366ab0548bd786",
-      "fingerprint": "981843ba0126b34558f558239aee93e8a8357eb524d99ecd423ae0f6571521c8",
+      "digest": "ef5e2539c12cc2992997f6862bb12dc8838b5b88d1a039c27c954d0a3571d513",
+      "fingerprint": "cb7a4e94143874c7c4c8d218826caf09dd09629839bcf3969e7126d12c2dc8d0",
       "output": "api--reference--integrations--src.webp"
     },
     "api--reference--nest--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "17394a032c96d06141efe39e831e693388a9bb6b2b017ec073ef4e6950b25769",
-      "fingerprint": "221b3098e396b339c9601c187564cd4224eb1ddf989ff4c229a0a2c79c26786f",
+      "digest": "64ae471c1e22268b9f900ba0dd7597f9006666aa2ddc9af95ea42425e72fc039",
+      "fingerprint": "6d89f51b591186e00ca6ae419c394c7fe745f9d0cccb4a990219e92ea8bfb733",
       "output": "api--reference--nest--src.webp"
     },
     "api--reference--next--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "5629b4deccc06c484a96e16f7ba3eb8472476c6814c07805d258f19526b8026e",
-      "fingerprint": "9395302e8a92754f530c5988f35a54fcac39ef04863453b30fc5a5a2968ce8bb",
+      "digest": "a28435a98307b1113602e5b2fb1e21d29436cade7a0b30836e02a2d20fcc9b62",
+      "fingerprint": "4b195a5a833c532cd5be11c60b2ef1f0e6706d823343e627ffdecf4505349433",
       "output": "api--reference--next--src.webp"
     },
     "api--reference--react--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "1f1e76b4a50595abeb9a9ffbe842a2a619964092f376b30f03464dbc45c0fc13",
-      "fingerprint": "513a7ba68c196d669b76f8a1d900c005da7a3405f1afeebf892633259d9aa3a9",
+      "digest": "1b73552dc2078d878d6fc24f1b8569c0d41adb6b77c37f84730fbc78c82dc05a",
+      "fingerprint": "de783b597132513c84283fb5e39743f4795da068348905a77fc6a5a942f6ebc9",
       "output": "api--reference--react--src.webp"
     },
     "api--reference--typescript--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "79b683ec23871d8a255efe64fbfc6989049f183aa174b624ada41cbaf38a042f",
-      "fingerprint": "a4635cea9e5f92203ddbe5e4ddf45cd1992672f7eb65af458f7007a023e0834e",
+      "digest": "317e9d77cc823a519edae98a2d4f931ccfee71febfde42234deb4d5dd416138c",
+      "fingerprint": "3198b2ff20f94bc67d63913d06d18cdf879a1b3cfa3ab07785d1ea6571e9c12b",
       "output": "api--reference--typescript--src.webp"
     },
     "frameworks--angular.webp": {
       "baseDirectory": "public/og",
-      "digest": "a23b33afdad356e2259f88c84be40ea82db9bff11a3094cee1c5cf3d9ec8850c",
-      "fingerprint": "42dff18dc770622d126fa6cba5d262314ebb98e0fd0c88873128eef475cc32e7",
+      "digest": "14e93cdfdfa94375dddd2d1d19b993cde9997aee57800e12dfbf1627edb42283",
+      "fingerprint": "236823e2638c34f4150e9eb567263b18bba42021dbf58209b00879bfc312eeb7",
       "output": "frameworks--angular.webp"
     },
     "frameworks--astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "c77ee7a6ee1becd0fd62c28b6efb6deabffd752b4e2cd19b90976fd3d1c881e9",
-      "fingerprint": "bdd72c0ddf4d0353818833aa0fe4d120fc21df25a19a0eaac53aeb608e17f49e",
+      "digest": "9c7ed1d12ade45dab25e33d5e620117e96ff6273fbf87d21c3b7c5372f3037a0",
+      "fingerprint": "b4f4b2c590aad68956ab25578a7e8bfcc929207e27973e88f05aa6cd5bbdbd12",
       "output": "frameworks--astro.webp"
     },
     "frameworks--expo.webp": {
       "baseDirectory": "public/og",
-      "digest": "f7634f9c0051d6c5eac7ae38ac7292f10d058b1fe1377db052df651e42fad91f",
-      "fingerprint": "dbe427b6731c61162feab9874e4ef3f3e5a9d1fadc301552251fb5d6d517af11",
+      "digest": "6895448463b4f7519693a826bb1da025ed208a8015c92128ef9ef585f051fe80",
+      "fingerprint": "6f388744070d5c868e6d11d47bd3b3e11b23a794ec0a839c48f4f1a0b0ad6f80",
       "output": "frameworks--expo.webp"
     },
     "frameworks--hono.webp": {
       "baseDirectory": "public/og",
-      "digest": "7fed9e5338fcdad82289842c295556d094383b6d1d828094887aef27e22b2590",
-      "fingerprint": "77d328da1b3406c559717acfc0bd4089a8449b98155fefe2b57cee7e788300cc",
+      "digest": "96bf6e4664fb6c2066ce2e1575669c68f462e26ac20d8cffe9e1294e450ae9b9",
+      "fingerprint": "72c71c6bd6e480e5a1c33dbb4d0f79fa5334fb4a478b9677295ac0d1ff201752",
       "output": "frameworks--hono.webp"
     },
     "frameworks--lit.webp": {
       "baseDirectory": "public/og",
-      "digest": "4da47bbb1de1c8e354c328d91c7ae79a82965e35115d503c61c18f42387039b4",
-      "fingerprint": "d7ae05038db436b2eba212dd8ff231e0ad7af96eeee0539a961fee54b9afdbb0",
+      "digest": "9b2344d3037e3c0cd6edf9fdc8c10061304a3980d894b0d73231f3b9054bba32",
+      "fingerprint": "f9936e79a0d660e014258752db28db82ad30d925537b7176183c0c162c1fbd57",
       "output": "frameworks--lit.webp"
     },
     "frameworks--nest.webp": {
       "baseDirectory": "public/og",
-      "digest": "1f447db07a16dd5aab087aa2ded573da27e8f828d4e6f06f41a99fe80f0d6610",
-      "fingerprint": "969deda6822efbf9522671d5703131e262e65d81fba2eac6df8115b974d68b2a",
+      "digest": "2204744e974b1e98fa871f32e22740057627737aee26f1d0258af5aac4ac2f46",
+      "fingerprint": "53f6e4120f623458d3d70eb735d2dc92872880e02f150cdb6886045b9b4fc4ed",
       "output": "frameworks--nest.webp"
     },
     "frameworks--next.webp": {
       "baseDirectory": "public/og",
-      "digest": "04b76b805b53a666d4f9b287a3e2ce599fbe90c40f089ad811608dfef56a6527",
-      "fingerprint": "fc958c20d97bfc3cd7dfc8014cbf7fdc8d3c48b9a948a407ccaace9de34eb8c6",
+      "digest": "881f82036367350a115c2305cdac3e7d85f15cecc63f2e7205467c2af27d5625",
+      "fingerprint": "c015dc37f5414b3759370639faddbdba5368c7d4a32e6756eb89500e4667ad70",
       "output": "frameworks--next.webp"
     },
     "frameworks--nuxt.webp": {
       "baseDirectory": "public/og",
-      "digest": "8b42978f4aea5394a9971febe5f4ee5df0cf0f16bf9f1ecea3c5ffe077e13763",
-      "fingerprint": "979224edaa284d4bf624604bbd82828b745b95f07ef89bf1e3853c000eff0d6d",
+      "digest": "53ba82ad7d30a1a916e4631f2e0a541e14e22e46943ee3a0776c204441388f84",
+      "fingerprint": "bf1c8632a154618684ba24107a0436359885b21380c7589297a681ec218b9e80",
       "output": "frameworks--nuxt.webp"
     },
     "frameworks--preact.webp": {
       "baseDirectory": "public/og",
-      "digest": "f6e3e331869bdceb09bba2b614f0f526caa6293c9161c2ebeba92b87a714d786",
-      "fingerprint": "67c960abfc6ae4f25a4a7d75c3c9b5e6e9f6aeaf73823e66706dcd7c96f88145",
+      "digest": "516388d0086f659c9a655325afbda544e7a9971f7eaca8a30c12d82e74c4371b",
+      "fingerprint": "e3e506ab7ec4d00aeb92ad24bac6ceaec5644f48ce0a77a946ddbffd3a1ec073",
       "output": "frameworks--preact.webp"
     },
     "frameworks--qwik.webp": {
       "baseDirectory": "public/og",
-      "digest": "e3c266ff0c4e17136abd0d23242f539bbbc6a6805202ee420fe277380cf088a7",
-      "fingerprint": "b581698a5e07421551b461f84085e123912061838a43594b646996a483ba8643",
+      "digest": "166e89a1e076ef4bdb91801c8d4c342202bdf3e02a6e8d3b15d8bb8d6e772fc5",
+      "fingerprint": "92c51da94c6a27c6f5f1b8e6d9b522d49e592b47d2cab4bad45feb75c93ff289",
       "output": "frameworks--qwik.webp"
     },
     "frameworks--react-router.webp": {
       "baseDirectory": "public/og",
-      "digest": "0de5184966d553b047cd1e44bd1959cc4cfb22738bfffcc2af5495b529150728",
-      "fingerprint": "fe5f1a41f32a2d2eb2e63485a59548c04957d5aae259090e8f158f8caeab6020",
+      "digest": "51316db2450ce9287e9b9e42195bf6b04666ba0d9f40664cfe0d4480758f0bcc",
+      "fingerprint": "6c677f18ca75a21f995d5255c0f6150a37d6976b27948ca4cc5474da3053f74f",
       "output": "frameworks--react-router.webp"
     },
     "frameworks--react.webp": {
       "baseDirectory": "public/og",
-      "digest": "4a8aec571ccd656a1a8c8d385c7aebb2b6f84339c4adb1ac09ea2d1ef39f807b",
-      "fingerprint": "9c51aedb153fe018eed0779bf665f3776503492943e908a1e575a5aea12222a9",
+      "digest": "b2ec0cdc372d807d734a2e5527ce8b006cbdf59e6b0dfc038ccdd317533f71dc",
+      "fingerprint": "5d17a8050aa86a3542aa11803606d2118b23a53fbfb3724b9a691b7b53c0184c",
       "output": "frameworks--react.webp"
     },
     "frameworks--remix.webp": {
       "baseDirectory": "public/og",
-      "digest": "ce18b89b07cc5e27597b75f0e84c42bb37bd2b1e9e25501e3db544da2a6a8498",
-      "fingerprint": "5c1a8026059fe4b6aa75ac0b5956a21669bddca5c52042546f5cc776d6682890",
+      "digest": "da3dd54a19939e9a36c59deef9c940c93f1c17eeaabcb43fa9e46a67e865bfae",
+      "fingerprint": "9e03db53831d4ee3cbb14f9d4237dd6d4076d90dc3293d00a761dc4768ee9230",
       "output": "frameworks--remix.webp"
     },
     "frameworks--slidev.webp": {
       "baseDirectory": "public/og",
-      "digest": "3dfd6a10be7a3193a09d5ecb3b75f5196ae50be180833607766bed23b4a63696",
-      "fingerprint": "e23aebdf6f49a51efa55e27fb5448518bbaf15e1af0f9079182d5912fdefbafc",
+      "digest": "cd1682958b2ea5287b07580af778265346c7701060ea29bd58c9b7193355823b",
+      "fingerprint": "8e453cb0e54dd18aaa2e9445166c565f93d4717ae01b3d32b511993c94f442db",
       "output": "frameworks--slidev.webp"
     },
     "frameworks--solid.webp": {
       "baseDirectory": "public/og",
-      "digest": "a7725c641100ad7514777c25ce94b5d8d7a49c57d4714e4add64d5fee5aed712",
-      "fingerprint": "d6a7c0322093231ed353991393a43af5a450031b0c97ab577f481139d7cfc51b",
+      "digest": "e0864f55e3f26f4180d6196e629e98ffc16e4c3bdaae9bae0790e765139d1a33",
+      "fingerprint": "d6989269adf14afaed03021338d7b6e4c6c0d79fdd38888d396a8ff79299c640",
       "output": "frameworks--solid.webp"
     },
     "frameworks--svelte.webp": {
       "baseDirectory": "public/og",
-      "digest": "27b098f2d435202b5c9dae2cdfb11f27acbf6ed2158d39212ad8e9c4c25a554c",
-      "fingerprint": "ea8d8d244e0da0eb40258a7c4925d44e171587010e5b9c9059008d94a7a6d4f3",
+      "digest": "263fb66e61e969a5bd95dc6ca7ab362f9e224d615ee9da4f422d6c155f52443a",
+      "fingerprint": "347f5c2f6381119e1de5a4d8df9bf4bf2ca528b56f1785159c7ddcba8144a9f4",
       "output": "frameworks--svelte.webp"
     },
     "frameworks--tanstack-start.webp": {
       "baseDirectory": "public/og",
-      "digest": "52f19a5d4ec8a76542c7511e94c8b903f4078d7144c85cac5fb3c3bb25800d19",
-      "fingerprint": "1199a12d939bd117fd621699fac74b48d9efb51601c8930bbdb1c5228534b480",
+      "digest": "4e70c49aac049a35275141739c72e42820336b7c9c5fcef57b037254b9ccedf6",
+      "fingerprint": "6e197077797cb925764af0a689dd58252ba104761f12b853f6ca9c96e89b5482",
       "output": "frameworks--tanstack-start.webp"
     },
     "frameworks--typescript.webp": {
       "baseDirectory": "public/og",
-      "digest": "ac228720b1127c9bf1ae10c8abf0bb9d2f6dff610119ba295b8b243227b86371",
-      "fingerprint": "39ddd8505746c24f1ef780e02ebaa0e84246acc1c05f96dfb6460980ec8bb294",
+      "digest": "c42113faf500fbb2fe93cda2f93b8a145fee046d1d49c5aada34faf051e7b019",
+      "fingerprint": "3079fa5cf43d4003d91dcd4e58f8c9070555e6ac1bba18822626af8102a19ee8",
       "output": "frameworks--typescript.webp"
     },
     "frameworks--vite.webp": {
       "baseDirectory": "public/og",
-      "digest": "bbd8e76a6042efab76a9d123aac39f9e1f569b78195aff047f85318c7cc24c25",
-      "fingerprint": "1547d1beefd64a3d48518379677e96e59cf1c7ad9e40ac9181f693bc85a7fae6",
+      "digest": "09893b93f910fefbe232a9334c5f97592e9f6311bf0abf2e35ca0f3a766d3f5e",
+      "fingerprint": "642fd055858f009eedfa8c9e92155f5d4633a9bdb6a9d2c5821b524bac0f7a30",
       "output": "frameworks--vite.webp"
     },
     "frameworks--vue.webp": {
       "baseDirectory": "public/og",
-      "digest": "1ce80896450c6651ec03545720531d75e449fe8e5a7e4ab5df1f59855b0aba06",
-      "fingerprint": "d5d512b7fa68a3f103e77a24c1ff414c9806d660e9c3eb07a9f7fceecf4d5c1f",
+      "digest": "4a2e122be7a8d69071216f6e819ee4b331e956c76cc497793e389da63c73ee81",
+      "fingerprint": "befaedb47143b4f0ec5bc1dfdfbdb930ad9075a77399ba294406d5645b9e2fc5",
       "output": "frameworks--vue.webp"
     },
     "guide--acknowledgements.webp": {
       "baseDirectory": "public/og",
-      "digest": "7675536fa2abbff9f7cc3955cfeddf1a77da9aaab186a001d7c4f00ae9f535e2",
-      "fingerprint": "77261990ffd46b87be619931e8f59468a2269f592180a636bcfa508d24430ac6",
+      "digest": "8b5454325a089d43aea6e85be05926a7e5af11657a563f7528284b195ba6734f",
+      "fingerprint": "459afe51d624e329e9b4cfaed5612ed4b1c55f36c6bcff7f192853a7973113f2",
       "output": "guide--acknowledgements.webp"
     },
     "guide--ai-agents.webp": {
       "baseDirectory": "public/og",
-      "digest": "f15e77aeb4e1bb0bbcb8e309b83a46478a86c31ddbcc92c6002a54108ed94baa",
-      "fingerprint": "d65b42ff6f6199a89ef1d13dbfed3aa0752536bb833eac92e646c1d36078ce53",
+      "digest": "a99ef0e987a9ab5e6871a0e4216409188cda06248c698850844b65124c5b7062",
+      "fingerprint": "5b1002125e27689cb11255666899c4ebaa82cd9b44b23de98ab3a8870b057aaf",
       "output": "guide--ai-agents.webp"
     },
     "guide--architecture.webp": {
       "baseDirectory": "public/og",
-      "digest": "ef0c5d330417af3e2700f1bdb08cccaeaf796e2c5a358785ed82643aa058410a",
-      "fingerprint": "f9649b30596579a1e83b6ace2de602e9735abbb5aaf31cf408440ba5aa373a67",
+      "digest": "6212155f8d05f3b60f7af5b0fcf5d4f2aabc42f1c117a724f4602a9350c825dd",
+      "fingerprint": "4d5dbe846148ef926fa8cbd2571770221ed43a3fc95ec0dbf103cc33f71226a8",
       "output": "guide--architecture.webp"
     },
     "guide--changelog.webp": {
       "baseDirectory": "public/og",
-      "digest": "4e307153a1e15412f5f94d24e46ab7636f9866979ce798080975e190cf87c34a",
-      "fingerprint": "88c90129534357b94cc58f33014717c13c3288c8307c4a3820690a9186f33e29",
+      "digest": "5bac4b200383846bf49ff43f1b85360de964d00b1299130b99b92b9b8734db80",
+      "fingerprint": "cb891b99c1d682eab12bb4ee514b8854036a7f5192476dfee752f5d210b4b973",
       "output": "guide--changelog.webp"
     },
     "guide--cli.webp": {
       "baseDirectory": "public/og",
-      "digest": "b0d1f43f58de8790399cf32c2715cae9617bbeb00ae9d36297d912102fdd08cf",
-      "fingerprint": "66b76ee646d17f7affc460b8859268bc8bfe7c19a3f199efc520806fb6f620ee",
+      "digest": "498ea09608c7467834cc088b1ca5cb06643832d841a97f0e70ba0e344f44764d",
+      "fingerprint": "ee4890bf9f72632bb8399163530844ed024af2a780f7a5d66de5ddb192f93957",
       "output": "guide--cli.webp"
     },
     "guide--config-builder.webp": {
       "baseDirectory": "public/og",
-      "digest": "56b6fe4712aee4ff7a9d9c0a02bd2aec97a54e010621ceb59ca0e6968d4ef0b7",
-      "fingerprint": "1b522ec5ef52f8e51cf627083a448fea018641921b15ec2b0c2dd5aab8e23f26",
+      "digest": "1c59e103709e0de95ea2e4cbb80f0e1440d123cad86cefd3ab81d83289d322b8",
+      "fingerprint": "830015073dc936484e6cc6f021557328c63df8a14ee9e0a6be5d0940a89e93f0",
       "output": "guide--config-builder.webp"
     },
     "guide--configuration.webp": {
       "baseDirectory": "public/og",
-      "digest": "aca5ece6041d33791172b89649855bfad51d44460f4c8cbaed57502afa6bc575",
-      "fingerprint": "bc12a61cb28f8067735e4b908cd3d3322d0bf13e9ce6ff51ca338e5e3d1f473a",
+      "digest": "6c41d100e80764bdcd38f926ddfad4a30ff09624dbe876f457db5c080e9b2335",
+      "fingerprint": "8ac85f7b89b647ce5e1145fc3bc985b87554767406bf30947519784297f22302",
       "output": "guide--configuration.webp"
     },
     "guide--development.webp": {
       "baseDirectory": "public/og",
-      "digest": "588f90244287d39c2f05bbbc8f760207de195edada0ea1e7f7040b2b781b8471",
-      "fingerprint": "8785500956cf03a32442381a90b2a293122838e2656cedb332b71a9789c2c219",
+      "digest": "0600d7e0058204ec6466e12f3b2cb588d0f34ac85afa9de3b6717e0c0cebbfbd",
+      "fingerprint": "178393d18f5a0fcc695e49c663072a3b4a372d661331e060ed5264932a60d157",
       "output": "guide--development.webp"
     },
     "guide--doctor-report.webp": {
       "baseDirectory": "public/og",
-      "digest": "88ead9b96c8cb0d2844ca944b4c94decd7d7b39b1b6e341e2228f9ff0d99b876",
-      "fingerprint": "5bb97df216fba17cee223814fd2e92f3e6da6238d2e46b7892665c463d3846a7",
+      "digest": "0c76ec9e1df1090864f98c5af5fbf8f11553dcedf09cc8977589a2ad34383bda",
+      "fingerprint": "4411a4809fb535a876b10bfc37bff70c2f0084cc47772f47986250d9c528a32d",
       "output": "guide--doctor-report.webp"
     },
     "guide--getting-started.webp": {
       "baseDirectory": "public/og",
-      "digest": "da66409f0b158344a53437c6c4f8d66e8feec32b6ad3305b061b543547e5c9df",
-      "fingerprint": "a7c87959a5ab5894ae62ef9b20301909f4f42870fb5fa5580ef8a62fc3fd5159",
+      "digest": "3b4667367690d0cf4355c63fffa0dac54e9053724ab8281cada754e420d07230",
+      "fingerprint": "d3278516621821ea9c4e1f9ecd04dd130cb98b77ed6c9f352ab3246c3d58229d",
       "output": "guide--getting-started.webp"
     },
     "guide--inspector.webp": {
       "baseDirectory": "public/og",
-      "digest": "5e5a2c7cd61bc5b154af1ca5022ae57d3264e1bc5d569f255f2590ccab7c56e6",
-      "fingerprint": "98a9d221dbe3cbece69dccf0f4e697944586ca86df3ee27fb2ff74e32a484e16",
+      "digest": "7005ee1986239a77574ba8165f1c456ed91ea32a2cc416f355d5c63d0f541850",
+      "fingerprint": "dea8e2b217c32522c6f3ff74f85615194d8664d44f93e61012648758e794f8f1",
       "output": "guide--inspector.webp"
     },
     "guide--installation.webp": {
       "baseDirectory": "public/og",
-      "digest": "1be986020871eaf032040712d05ce3595aade4118f3e93046067938c92e4e20a",
-      "fingerprint": "b01cf2fe29ac8848322b08b01563ce1d4133f4323c4b31b1ebfaf345f0e8f384",
+      "digest": "956339c97d7e38ab69f6248f3b35e99f84f15960bcb1f9397133fd504a2334c6",
+      "fingerprint": "430c33d18fb64cf3806ba048be121c037267b267f275f8a49d605f9a30cc525d",
       "output": "guide--installation.webp"
     },
     "guide--lite-migration.webp": {
       "baseDirectory": "public/og",
-      "digest": "87bd8fdaa92aaba89dff675442054602aa9222a58d0855973658fe310ed7a657",
-      "fingerprint": "b5d383db77af3868bcc9cccd53d6db5730bce578a5682a609caf00075a7792dc",
+      "digest": "dfeb6600dba8b257563f1e45c25b66a37a9f1a08b76c1829fa2d1de4856c018a",
+      "fingerprint": "24d0acbe36d55273dfefe329bf93eaabfc1bdc2a196ead89c0df391b5a010189",
       "output": "guide--lite-migration.webp"
     },
     "guide--migration-v1-to-v2.webp": {
       "baseDirectory": "public/og",
-      "digest": "722ab34decd27e9a345ddb50fdef0bd920c164207edf5d2f8547188c8aa24dc7",
-      "fingerprint": "e8a2e8ac8285ca99185be1c479f47d8f9ad11b657aa0c5fc8026c63962a746b9",
+      "digest": "28267154554ed542bac1381fbb6a7faed236c7fc83c675c795601cfab900e4dd",
+      "fingerprint": "801b51a40fcbd1f716bf1cd864784c1d1964dc8e6f1fe92969adcd357d7e7c6d",
       "output": "guide--migration-v1-to-v2.webp"
     },
     "guide--migration-v2-to-v3.webp": {
       "baseDirectory": "public/og",
-      "digest": "800d6868c999daf261ca78fdb92a3ba0f7b10ccac464dbcefbf259a7b4e304e8",
-      "fingerprint": "bf9df1ad999bf09ad441a7b890b41a73cdeda8042e08f082ed86d1240c8d0779",
+      "digest": "b233c89e110f62e0b0c0c41f0c232bfb28119e5942e0b33892b3258f70991929",
+      "fingerprint": "62b40d87d20049cdb5203fb73c267eaeb0bd808f0a3da28abc925160195be87e",
       "output": "guide--migration-v2-to-v3.webp"
     },
     "guide--monorepo.webp": {
       "baseDirectory": "public/og",
-      "digest": "a5aab261edcdec3187c0166b950929d5aa3eadd252acad670893ebe86c048705",
-      "fingerprint": "35dfbb0a8562930d9b6d4de29c9c5f1bd2eb518df438db15728616a58faff9e7",
+      "digest": "4b9a44d05c1defaaf3a60ab8c6def8099c265984b036b4372359884782c4d6e3",
+      "fingerprint": "3ef01192bb8334bf9fcd1dc82d5fa88ae86ad544af40522c563a31ba01ab42ca",
       "output": "guide--monorepo.webp"
     },
     "guide--playgrounds.webp": {
       "baseDirectory": "public/og",
-      "digest": "83176959f838497d1e7c78f647845b7fabed66d42524b151c6835e8870544e96",
-      "fingerprint": "8b85d008bae5e4ed2d162b5adb3388fcc4e1fccc5b4669d4ff70dfceaf5dbc34",
+      "digest": "70b004e151737d2a48226388e054c63be4396509c4abed1892880e36d118e4e2",
+      "fingerprint": "74cdf0397de0692dfebe22f1ebb2c6b45674efedb6a7b35f293cb89f6c091993",
       "output": "guide--playgrounds.webp"
     },
     "guide--presets.webp": {
       "baseDirectory": "public/og",
-      "digest": "eb8eaee3ad41220c6ba958ec1c06f69de66c7e7738a20cdddf2a418238f79741",
-      "fingerprint": "851e26a1a1770206d7160906c21d4448a2342475dfd7b6484b60e6884c827af9",
+      "digest": "911dd9c54e7494d16df7be482330725859952be7ccb729fe19dfbc013c77ded6",
+      "fingerprint": "463e5605cf7390df67be27567633fef9739eee5d4aa4c001b2a145fe94e2bec4",
       "output": "guide--presets.webp"
     },
     "guide--releases.webp": {
       "baseDirectory": "public/og",
-      "digest": "6ace80465265cd9a3cbafd20355e32e75aee0b501cbf17c3002dd272f5b1941f",
-      "fingerprint": "ede07f0df70453d2fa225ffc22df02986a3ba72d07fc6675af95a71c1bc15026",
+      "digest": "ab1d0e5be222e6e7a3c34a8381321f67dae2323f084f212ad7251feabf17d5f7",
+      "fingerprint": "25ba487a119dbcc6eaee8406b627c2fdd107395134005396c7412781182640f7",
       "output": "guide--releases.webp"
     },
     "guide--runtime.webp": {
       "baseDirectory": "public/og",
-      "digest": "1cb074086f25eb33b18f9688bcd3ca480420c04cfe8681715bfd09e4358ea5d2",
-      "fingerprint": "178c0d302410e393b1aeff32a7b22dae8d35b09df295c4018468c9048daa4d55",
+      "digest": "995b0da1e66921efe5ef74ff22c3347faef34df857b5000f80afb49ae53bbdbc",
+      "fingerprint": "af683b6a9169526e4897cb5c94e84e4ef2962de098031f1d2879d74bc0272fe2",
       "output": "guide--runtime.webp"
     },
     "guide--troubleshooting.webp": {
       "baseDirectory": "public/og",
-      "digest": "948d4055175616c636b1a83a72b91562cf1b965f14203a8ee0e52bf091aa991b",
-      "fingerprint": "60eba4e56bc3031f898d6d02c57288c99a1bd6b4440885268e2c405cd4c54a5c",
+      "digest": "68ad45f058352fcb25f9a3c2f7cdcb69c7edbdbaed980da14b1cd6da514ca591",
+      "fingerprint": "58f3678e6148165a4631fb141583b1af1ad3316b6a501cab3bf13b1a86b49ce6",
       "output": "guide--troubleshooting.webp"
     },
     "guide--v4-removals.webp": {
       "baseDirectory": "public/og",
-      "digest": "5b6e157b5ad450d7a048b7372b5b494f8e9ea6d9c5905a1e806d9cda9d8ea52b",
-      "fingerprint": "e8ccdac61eab85643250739c23fb4640815dc40b6c4f2eaf0dc276accc26852a",
+      "digest": "b3dc21cddc3279cc8f41ec5348ad30b740b616d7b1d3f432d601c35f9e749b67",
+      "fingerprint": "01e6261dbb7f1c0553a4fee8cfda7167303ef643537b86b4ea26caaa1a94410a",
       "output": "guide--v4-removals.webp"
     },
     "index.webp": {
       "baseDirectory": "public/og",
-      "digest": "571a57cea3e28a5dbf2c30ee0abf3353ba17f65926c3bb3ebc2831a6735ff6a5",
-      "fingerprint": "beb5395100ff5d945bb9ac87458a34f164b22daae732a0323568895752479d14",
+      "digest": "5c55b2169d81b52ccfc10d9ce6e39936c254588d26388674d4f4f3af907a908d",
+      "fingerprint": "f0e23923e35b5eb5fbe53f46ae1df09a1b51576b1203627063f3a013bb3fa0fa",
       "output": "index.webp"
     },
     "packages--basic.webp": {
       "baseDirectory": "public/og",
-      "digest": "870a42e6f55e251e69368b52d9a1078d815577696f97d650c2c18d8485903d9d",
-      "fingerprint": "ac9bb33cd38f2f86f0ef7579208a0f749a55e02fb3970babb9c2142af29bc84e",
+      "digest": "dccba3807a382cb6663e45bcf4758fd7387f503e7f80c19fdadb698a9c1c2ad8",
+      "fingerprint": "3b16379e28d33c2c7a6815bb8d6984b88a0ada84049a9e4da03552329a265190",
       "output": "packages--basic.webp"
     },
     "packages--core.webp": {
       "baseDirectory": "public/og",
-      "digest": "448ed2f6447111672515147e87cc2e579e606e80b8d3c2dd7d36938155e6aa61",
-      "fingerprint": "aa08e70fffbb18a2efe7a807872d7e911ea001e2d4bdc2d82f97f550a6a1075b",
+      "digest": "94e8df64685f4026934c8b2f25cf9504e2305d71d76284780183e2f7b76f7521",
+      "fingerprint": "164747f789d6fb5e9950eca6d0b3c53d6f5bcb3b50f87e7dfc91b2c6c2eb3329",
       "output": "packages--core.webp"
     },
     "packages--full.webp": {
       "baseDirectory": "public/og",
-      "digest": "c9db254e944670119483693fa77f28c9b9dd9a518c13c4838996505374015b8c",
-      "fingerprint": "d65c01ad130a045aa8c946b5466416e1e03b27ffce113628b298019a72a2da74",
+      "digest": "9e7691089d52c729f3dc600674d133ef73c6dd54eb0842adb62216ac84628764",
+      "fingerprint": "d663840daf057b4a8edc3d9113a49183bd8d2924e3ba5ba925e8c69009788c02",
       "output": "packages--full.webp"
     },
     "packages--integrations.webp": {
       "baseDirectory": "public/og",
-      "digest": "dea52c09f2e2caf13b6d00dc34163c1bc1e01cd70c7cd236420e536dec2db11a",
-      "fingerprint": "cfe3f754c9f864d76ada6b126822d51a2beedab7f36263e85ff2264be86ab748",
+      "digest": "942d2e462be820f327be8cb3d9d15d2a712a61c80cd72db18209616d7dd7e4ae",
+      "fingerprint": "e8503181c0ffb3fa7cb25b9d24b8a4a07fe73aa5a96628c691922f032c2a7851",
       "output": "packages--integrations.webp"
     },
     "packages--lite.webp": {
       "baseDirectory": "public/og",
-      "digest": "e528bd236f102980f0df7a8ce7c767174fff157d14dfe32aed899ecfd00a04ec",
-      "fingerprint": "afd2a4b3eb4694335821be2d0751483006173573ee6dea89b3cac50888d169a8",
+      "digest": "c21910f40451b4f09a4c14f18f93f17ed9d6833a21e948e4bf8ba2b03ec999be",
+      "fingerprint": "a94e6512bda0a5604a7e4b3bad3ce99163b7745a505817898f10403ea352f8c0",
       "output": "packages--lite.webp"
     },
     "packages--playground.webp": {
       "baseDirectory": "public/og",
-      "digest": "86ad96ac968394f27c49f7637a086f01996c723bc562ec0e5e643593dde5b231",
-      "fingerprint": "703b131298d2f25764d59a0b2272f57134fc48bd3742c902fd56d88c06f901ab",
+      "digest": "0bcfc1e8a5b92e90915446c9fd3820e5c2a468ecef2053c081d49b2392c38874",
+      "fingerprint": "1bbd6b2227b0c5c5dea2ed6c5e34d5988563e2904ef2e696c4543ee871575579",
       "output": "packages--playground.webp"
     },
     "packages--tests.webp": {
       "baseDirectory": "public/og",
-      "digest": "ed40b7b614d9bd6962be413e581c72cd229a759c561bdb670364ce762459ac59",
-      "fingerprint": "25ad329bab12000cf33b1abb8f319787b318a358744c73092fe5cdc0fe3a6d24",
+      "digest": "392f08b869b9d1fa88e0f5bc5e8d2182685def205f886c44504b075215a2e7cb",
+      "fingerprint": "4ff4fe396b38ff8f7ca7a06c44d0bab6b3ca0d66f9c3696efc618926371e7732",
       "output": "packages--tests.webp"
     },
     "tooling--extensions.webp": {
       "baseDirectory": "public/og",
-      "digest": "ecf3e99e62f49c8d905b84dbab56624225ddd76e72bd1c1036fc2d77f6c32dea",
-      "fingerprint": "97bb62a4d582d15c8c864795a37188dea960eeea6eab8630aa685f0cf409c511",
+      "digest": "7b3e4edd11efaf82e7d17565d173442943d3fc9a003eab63b267b437880a447d",
+      "fingerprint": "b55c29571aa0ad956beb989227dce62f64dfd408abcc91efdbe68c10e3d4ba5f",
       "output": "tooling--extensions.webp"
     },
     "tooling--formats.webp": {
       "baseDirectory": "public/og",
-      "digest": "0eb6f1c845a22b9ba50fe58c404429223dbc26a77291b735388b7159173be5ad",
-      "fingerprint": "bef04c38f657527bbd9e2ece19710a33e024fcc7f9ab1f4105d7a012b4bd92f5",
+      "digest": "27cb9d8ff404df39fb0375d8d88e7cf01caab44ec274fcb1b0ca32cbd1c49358",
+      "fingerprint": "0a346422f880c27bedbce017052b399553b69ba470433bb7b060e5473db438d5",
       "output": "tooling--formats.webp"
     },
     "tooling--libraries.webp": {
       "baseDirectory": "public/og",
-      "digest": "5414d01c4f18bc6c8e6e81b4f6abd7618375a4c6fc85ba0486456f021470c7e8",
-      "fingerprint": "6365c50123266cb059a2e5d38344940e8ba8eccf388e05d36624b4dd170a66be",
+      "digest": "c1f66897588e79c9d5e378f5f0732f46a6d48ebda7114a1746cb3f891b7a7bd2",
+      "fingerprint": "4ea92b03dadbca0f03a10eb3a129748bc37b4fdc6692313457fb1b0a5117b1d0",
       "output": "tooling--libraries.webp"
     },
     "tooling--overview.webp": {
       "baseDirectory": "public/og",
-      "digest": "48b109422cd22a7ffa60aa505c1efb636114614a264d5003f2653c52bcf2954b",
-      "fingerprint": "b4015d6efeee7b2ca9777728450bceb6e2507ff49cee1b2da62441cc7839fa68",
+      "digest": "ab6cbac0bc4cfd505610d00bc4e7b9da1b56b64efc8338f29abfc3c6ffa3055d",
+      "fingerprint": "f4ad879254d7a830c35fa18e1c6abaa4519b1afd0295e0e951601faf70d9daa6",
       "output": "tooling--overview.webp"
     },
     "tooling--testing.webp": {
       "baseDirectory": "public/og",
-      "digest": "780064ee5300cdc7bdc58c791c3c365ed7f6cd4ce30343aa0797230c7885b665",
-      "fingerprint": "cbec08ad224653e65c38d50ddb043d7a6532cf2554968d75cc9c943285532c58",
+      "digest": "e3003f3faa48c82591fb1ffce0ec4925f13a29e49d3b873a895c486cb1256c14",
+      "fingerprint": "ea20f35b10cf1aaae09f847d4fc04856fd9aebc7fbfa751abd07fedf957b0ebf",
       "output": "tooling--testing.webp"
     },
     "tooling--tools.webp": {
       "baseDirectory": "public/og",
-      "digest": "5992fb6b70f872167645cf9999b3902e4845872da823f04851bb46fa71dd07ab",
-      "fingerprint": "b97bcb8ada349f741224f9321f07757588cae2a55cc2dac33a1a5d9a66fb26c6",
+      "digest": "800fecacf286849bbe7afb84626f16075a97de5c566200772214c6770c784ba3",
+      "fingerprint": "118b31b1083a9972fbf60fadc4551fe64976c13183ea66b5a2b69d321cc8c25c",
       "output": "tooling--tools.webp"
     },
     "v1--changelog.webp": {
       "baseDirectory": "public/og",
-      "digest": "7319be515bd635cf581f2e7ac505fefa93c2144226add724ef3b366929b711e4",
-      "fingerprint": "586ee02999d32aeea1554b2661023d15f92cbb145bbbfa1c03756b8dd7b25748",
+      "digest": "5321d5c1f6243ebed95ab2d3d4b00aa93a48a7497571c64b2f6266cfc231633d",
+      "fingerprint": "cf60ba04bede4390d24b7811dfe96345a5e5c90979a0dce3203644f735479575",
       "output": "v1--changelog.webp"
     },
     "v1--readme.webp": {
       "baseDirectory": "public/og",
-      "digest": "2f54ab52defb9de98f4b435fec7086af54672f357265f302e75517434c613bed",
-      "fingerprint": "08db25991fa7c5b9e914cb4b453fc779b3395ec1a4b5aedc66a11d04ca60d746",
+      "digest": "83ef0b03ef3ed551e17de24c06f09cbb1c976cac9eb16569c9c7036e983c6dd0",
+      "fingerprint": "786651d1145fff04241a28b4a11b7f375fcf3fc43371f70b1a3d7666dc527db8",
       "output": "v1--readme.webp"
     },
     "v1--api.webp": {
       "baseDirectory": "public/og",
-      "digest": "5b3fe73a83eb655447cd8059a087140a78b0dbae89f0a32cd024b6091b300f74",
-      "fingerprint": "9e6e82254ccc6174ffbe277b0411fedafe2c979fd22089dca32aa40b3eca837a",
+      "digest": "c802fb18c0a5d3c7d46874f328c223ecaaa0d3c6a6864ab2acf2a47d17a080eb",
+      "fingerprint": "9559ffb1bd4f746af03145fc3f54b995c457fb5445e91f6dac3a85185f32fc52",
       "output": "v1--api.webp"
     },
     "v1--api--reference--astro--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "e14f738927c829cb97b4f5d7b0c1293d933fdae08f57e5dbba7d3f902f036eb2",
-      "fingerprint": "cd2763d1e78cb06c13fd75d30c5dbc7ebacb2d917dbac713bf6acac47897d274",
+      "digest": "dfab641c09ca51760033a958c75ace22c5e903925870ae460da0f90fc7d8bca7",
+      "fingerprint": "43910e8d7fd920c824c8a61bd7eaf0d4aa788d649de3c01c0bcd939b9e823dda",
       "output": "v1--api--reference--astro--src.webp"
     },
     "v1--api--reference--basic--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "d35a4781f906913e53a58952161fb4bfc30cfc237f7219149d2e67975aaa84b6",
-      "fingerprint": "0d670540066f1cf1761c295c333169b35562cbccf37f3e8c9cbeb215afbdd2dd",
+      "digest": "839539104dcfe08dd86716a97e89cf2a79c62148b941493cf31a093d37343941",
+      "fingerprint": "de0c138a91079119b061e8b276b2d888bfb9fe8374ec763bd45bf26067820f42",
       "output": "v1--api--reference--basic--src.webp"
     },
     "v1--api--reference--core--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "7d67a9445a6dd36d7ce6cf0ac9a1d9fbd3a17c7ecf6aa95361e13b6c6a61c742",
-      "fingerprint": "5bdb6c9f792302131441b410426f826ed9878c7fd436de6accab763b3f448484",
+      "digest": "916522aa653a181e1d211877635bbe67f5b90728c30d979262e91592d179e539",
+      "fingerprint": "1b538a360ae01c642c4d7b210d200070f2f29ae499ec9659d71a65392930fa99",
       "output": "v1--api--reference--core--src.webp"
     },
     "v1--api--reference--expo--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "52b58b745e92dcb067c4bd06f3bb4fe420b05bd2b55c49d6908a337cb5641b6a",
-      "fingerprint": "cca80085f37f820b322a7d02602c5796b6d75473b584bf10933f9dba12ed3ce5",
+      "digest": "b7fef1e2bec15dd747386cec013aec4a49567866e8aa649a18a1189d944662d4",
+      "fingerprint": "992fff41ffa389007b92daf977a06d81002174ebd07fbb60a2bf0e3e1d10cccf",
       "output": "v1--api--reference--expo--src.webp"
     },
     "v1--api--reference.webp": {
       "baseDirectory": "public/og",
-      "digest": "d6a8a02b53c9927889a3e8b8202a775a6889ab8d6dd7423aad6fc2fd7d07a376",
-      "fingerprint": "13a3aa53a8ed98287d6e32f04995d2dd8552fc1bbf9a20113875d5b6f71b09ab",
+      "digest": "51a5c5842d075f5a8ba94eb41741aa58e2e9cbd7a94bda15c49a7ba7859bbe42",
+      "fingerprint": "674d8b7c8cbd24346adf37ee2b552eb96eb6bfafc5288ee8ad6614a7ac5e8782",
       "output": "v1--api--reference.webp"
     },
     "v1--api--reference--nest--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "4cfa468489fde5b8e3a88f6b36209ee29defe8f74887c627ab6451e3bbe17d32",
-      "fingerprint": "5bd93cc82b5f0c332ad76cff50a75d6726b4b63d62c1d25cc6cf6f7689a7f903",
+      "digest": "afdc8a461315c24ce36dbf0e68444d6705f51c2358cd3d4d1da17bac9f52a1e0",
+      "fingerprint": "bfc2a746f800d3e699fd9ae0b7aef240bf6e58768a9f9005d4a9818df094c328",
       "output": "v1--api--reference--nest--src.webp"
     },
     "v1--api--reference--next--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "8890821da69cb1005d26e7ca179728172c6cb7c9579ef4ffc29361bbaec54755",
-      "fingerprint": "c4319299dd5b5ebc3fa839d5b4b4f424f7e852c2451328f1763cfada3b99facf",
+      "digest": "24ad092ca618a35da81e001f217654e4c7da31197e6ea064ef4a53e0b01d7636",
+      "fingerprint": "72d6c2c26ffe7e8371fb5559807fb93884465f4c50d9ab8b1e9cb72cc634b688",
       "output": "v1--api--reference--next--src.webp"
     },
     "v1--api--reference--optionals--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "17fe81c7b9689847aabc8a8d7a53134bafa4f1f1c7c6ca2bac7c887fca982830",
-      "fingerprint": "da27fa06ff81615f62241ab049692c4307ad873fa9fe3dfd17a3d05275efe11c",
+      "digest": "8f2dd7b5a7b41898581503adcd2407541733536efbca35f029c06b4f9455156e",
+      "fingerprint": "cf192a743a783ddd2351b3905d8262c37142551ca3cfb568ad999fdc00d94761",
       "output": "v1--api--reference--optionals--src.webp"
     },
     "v1--api--reference--react--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "67c7b396f22c2f6532117d6d1a69eedc33d8d3de266a7f7edadf62a3afee58eb",
-      "fingerprint": "a4056fdb67d3c38699bc48ed3846bd8454db993ec1cb665ae15e110837576e79",
+      "digest": "2de21a3a0ffbcdcbf86368b64a40e2345894cd7d4995548c65370986dede384d",
+      "fingerprint": "04a74d76ba07334da84c68fab49d7f1fc3bad058a4964157abe25267b6d58ff3",
       "output": "v1--api--reference--react--src.webp"
     },
     "v1--api--reference--typescript--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "38d246f2bfe312eb2dcb2affd8f9a734b89f2cc0254cb9e0768649456b2bfad1",
-      "fingerprint": "d0a4fdb1c29880b05f3d2420c2b0af074182b466f7035e517c3d52b6d69122e7",
+      "digest": "5e43a4a6627d917b46a267385242c63826992d1877e6245ccd0821f92e2895e6",
+      "fingerprint": "0fe6920791cbd10f84d0adbf722267e4ec69b44f6a2aae610cacff938f403eb3",
       "output": "v1--api--reference--typescript--src.webp"
     },
     "v1--frameworks--angular.webp": {
       "baseDirectory": "public/og",
-      "digest": "1370c90b33722733978c3d8abec9470d972d86c3ad0b9a7d808b5a22366d6b22",
-      "fingerprint": "86e8f4fe2447de21338c598d4900dcef0375abfb2735130c5ffeffb5c6151dec",
+      "digest": "b7d14fafeae10b41b3c98e6163055eaddfb961993d14cb78cb8bbf93b44b07a4",
+      "fingerprint": "d6ce637a80d4858450a97e942c8b7b302d23f0e15214e457bcdec3d3dbfb0988",
       "output": "v1--frameworks--angular.webp"
     },
     "v1--frameworks--astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "98b7db9e976619a4939d41db52ea4ac6be3e68e55c960b7ec4a65127946e1f61",
-      "fingerprint": "afae2fa385e35e7ba0fb60d23243b34cb058fa580b02f01c38ef67717df87d82",
+      "digest": "dcad398c7a6917dcda8c79fc4b47b1d32ef30ce7f9fba03e5fc8b3017d7316bd",
+      "fingerprint": "750d932e570013e4e452bd17afa3db282da7a93ff88332509ca87669d0b49249",
       "output": "v1--frameworks--astro.webp"
     },
     "v1--frameworks--expo.webp": {
       "baseDirectory": "public/og",
-      "digest": "8c512a9e16dea5197e578956345f13349b8f648e42db01529b16f11c239ca414",
-      "fingerprint": "fa0649592d8677dbaba0d7db9b6d6f2579c102affa0dac044fcb6ec82a0f4dff",
+      "digest": "cedc91b94e275647c89e331c9f765a61e689595465fac0aacff60606ffbf5fc1",
+      "fingerprint": "3cd5bd21fbcaeef65cccdc9df72004f7ce3858d9480edd6ea404ebad5d24f3dd",
       "output": "v1--frameworks--expo.webp"
     },
     "v1--frameworks--hono.webp": {
       "baseDirectory": "public/og",
-      "digest": "236b57d2188c604c9622e7f57c426fe1bd48901d1e15fa1979157530302b96a3",
-      "fingerprint": "10a93616833ebe7ceafd1e41565bb85799fc8ea8887d156d7bc40768cc7b78b0",
+      "digest": "4204cceb3343a0b2e52d36d4fd47efb6ac2946f15256a6459a50ee4090d73812",
+      "fingerprint": "5f9fb7f17a7e214e3460ccd321002a9fae326ec21624b9023c57e492aea90b3b",
       "output": "v1--frameworks--hono.webp"
     },
     "v1--frameworks--nest.webp": {
       "baseDirectory": "public/og",
-      "digest": "0534a5baa9f870ded37ae6b37fdbcd0da10cef6d713087a4721d0cda3f965f76",
-      "fingerprint": "77134a8081a07f8f2a62bbd04133c1f7e57bab77979790949c1d35ec1043de64",
+      "digest": "7fba2ce6681d3211e91cf8f1d82f379780f89b94148f40744222b727eeb37ee2",
+      "fingerprint": "f265b332fad94da669b9e8a000f7835fe670a1b1c1766d16d04a8b76aae8cfd4",
       "output": "v1--frameworks--nest.webp"
     },
     "v1--frameworks--next.webp": {
       "baseDirectory": "public/og",
-      "digest": "a100dab2cca7a23d17c3ec83e319555748463c1dad90ee435bff8c888a3286ac",
-      "fingerprint": "b8e244cd81342f245ff3272a772dceab68659a89f472e6c7a90866d9aab1ae80",
+      "digest": "f7cb9ece8d89e504b0be62c2d91751c7d554a61645a6cac8add29f8dd7bc3024",
+      "fingerprint": "fa354bfe063f100db16835f92c909c5b1f64a0d4e7503be6a2922b512ac89543",
       "output": "v1--frameworks--next.webp"
     },
     "v1--frameworks--qwik.webp": {
       "baseDirectory": "public/og",
-      "digest": "87728d3d76bd41afe93d9e4d0d6374f71d04eca6ac3179ee6c1464d4facdf30b",
-      "fingerprint": "75bbfec3c52ce67dc137151f29bb43411c5d61b9ccbbcc752ba6be372f1b2d90",
+      "digest": "361ac4c8b9de646958b3ea9873978e78198922d05e683956afc2d2342ebd251b",
+      "fingerprint": "492660dbcb2e9fae4fd288071926cd671cd3241b6684fa635a06a35f8a40e0e9",
       "output": "v1--frameworks--qwik.webp"
     },
     "v1--frameworks--react.webp": {
       "baseDirectory": "public/og",
-      "digest": "476212d754f2f7156479f8866772cc7cd9621b6980ae164b307d3e84c341b8ba",
-      "fingerprint": "de981be1259e9923ce86bf3b811b7bc5d0e9489d30c4a7b529a5ffa0d88e422b",
+      "digest": "875c5f3e5053c39732c7a18c4cc6dcb29b87fe4cef31ab3d58fd26a67bfe573f",
+      "fingerprint": "f80f67d9e9ce3ef2ffed690c735deb3f0f6479f79b04435ee537aa95543130ba",
       "output": "v1--frameworks--react.webp"
     },
     "v1--frameworks--remix.webp": {
       "baseDirectory": "public/og",
-      "digest": "ac630d8b8cb0f854f5cce5a60e782d9e1f9d5021dddfaa8f9a15e632ac195f87",
-      "fingerprint": "263769050298004aa66941cc4bbab3be01ee729f6231daff63c983da131cfcf1",
+      "digest": "7f547609b1aa45738f7ea39d764048dceb200e982c995c16873b1586fe271ef0",
+      "fingerprint": "cc1a17ac2055fb90301b79bb590d6e06598e825b2389862ee27a05680767b92c",
       "output": "v1--frameworks--remix.webp"
     },
     "v1--frameworks--solid.webp": {
       "baseDirectory": "public/og",
-      "digest": "a9bf7f31cb56cc6f8f3935e8b426eef302de412a20d35011b61660116b5e99d4",
-      "fingerprint": "ce77f21a8fa9d85ef9bed7485668548eb8648712d5d401cfaa68b5701a5264b4",
+      "digest": "c7260d487540c965d0c794d455f1bdc3554736f4f44fef39c30674fd895ec217",
+      "fingerprint": "b4b3dce65d92bbcd3be1694793cbe402d97879063945fd0d075545a1d6b11d7d",
       "output": "v1--frameworks--solid.webp"
     },
     "v1--frameworks--svelte.webp": {
       "baseDirectory": "public/og",
-      "digest": "04529b81cf6255acb5b9900257df90a009e966e729c575e9b7b433c3bf6c4e21",
-      "fingerprint": "c808c4bded4ff10c4954c1d4729a7acde93bf6bc895d3a40eb56f123c4a36628",
+      "digest": "30db8a7f82d5305622d1fda1bef012b74e6b00069ca97a7f81fdba26c2eafe93",
+      "fingerprint": "cd91a6f048f803a43a5e175836848f88098bc0e51c096c36e94cb99842c26830",
       "output": "v1--frameworks--svelte.webp"
     },
     "v1--frameworks--typescript.webp": {
       "baseDirectory": "public/og",
-      "digest": "6ebb9303cb71ef8b919a9088f94c725ec0bfec0e0a8e0c5ccdfb8a340a16a265",
-      "fingerprint": "f743d3fedf4e557cb5928708494e22dab8c5d37a2d6efc78c80a0635c1208908",
+      "digest": "eca66fadf40b032676ac6b7f836566a0f9a1a289c3f25248db1201205b130118",
+      "fingerprint": "c25777522621a0a809c4b9a6b8984621a6b6696edca45684cb126c6a3051f15c",
       "output": "v1--frameworks--typescript.webp"
     },
     "v1--frameworks--vue.webp": {
       "baseDirectory": "public/og",
-      "digest": "462875852ad28a8cd14dbf092e6e75d2d31932710215e4c86f3cfc28dcc2fd54",
-      "fingerprint": "26f4ccd082e6c2d1b0b7c9d90750f13b8aa10418812c16f81d78d549dcc3dd76",
+      "digest": "8085f2e9a489073d016770bf39605e87b09b61079b4eef6a837b45cf2fbd0242",
+      "fingerprint": "f7a659a325c258b16bd645d65b0bb7cd5cf5875b395e70ad240c69c5ec3ed6c8",
       "output": "v1--frameworks--vue.webp"
     },
     "v1--guide--changelog.webp": {
       "baseDirectory": "public/og",
-      "digest": "f50fe3f868db91ecfc7b538a5ac630845bf9eeff057bb589524b6d78e91fb106",
-      "fingerprint": "aac401de32e81ddc78be70510a7ac1f85bb51c9e97ee6f7ac036c6bc98050430",
+      "digest": "1ff446d808184e2e420333726c4c4717e97ca7ede8b04a3755fa4e178b6086de",
+      "fingerprint": "53c5b4cbb782b4cbfeacb4f2e6945eeea30e2cb7c9197af20661ee3cc837070d",
       "output": "v1--guide--changelog.webp"
     },
     "v1--guide--cli.webp": {
       "baseDirectory": "public/og",
-      "digest": "57c85070721324cbeb0225a243e50f762bb119f9c0640149679f6c7146d5cfd3",
-      "fingerprint": "bbef13896c9d873360ee0c48b7023011497793f8411ebcbbe70403d9b690c985",
+      "digest": "90daf1973a1c34f1033be6fca82f4c906d0fb61e67cf2a804567e34c06b79e71",
+      "fingerprint": "d1efa9839a3ffe4d19b860ccc036e5d90b2b992d2dddf7012bd766e918cad9c3",
       "output": "v1--guide--cli.webp"
     },
     "v1--guide--configuration.webp": {
       "baseDirectory": "public/og",
-      "digest": "74383cef2bf657649814fa2c1cfd2bcebf3b0a0158bdf94122e6687e1328ef35",
-      "fingerprint": "b991e6a0c11a092f66f9a178f94fadf113e7460daa6e5e93ea2013fe969020eb",
+      "digest": "47fa8a38a436133e8328d14726124bbc75ea81f01cf05c2ff621d8601d2ab38a",
+      "fingerprint": "7cafcb7ff3f1d8a7eeeb19562bb8cd7672c1af35e92b5f67520a0e16ca896104",
       "output": "v1--guide--configuration.webp"
     },
     "v1--guide--getting-started.webp": {
       "baseDirectory": "public/og",
-      "digest": "2f1a06e57a217a9620fed33676d0b9f3ed5766c23bef5714fbc36a82229aa8c4",
-      "fingerprint": "3a53c7c4c28c487f0f35e2bdbf444f8a3f1f7470f0f94a011341b62261ea892d",
+      "digest": "5e3f218474399277237dde607a34329b05ef48c5899dc301dd2488a645ef0a11",
+      "fingerprint": "b093dc471d257b3f8e6b54788f75773026f9e3b3a42fb1a12fb02d03791a96de",
       "output": "v1--guide--getting-started.webp"
     },
     "v1--guide--inspector.webp": {
       "baseDirectory": "public/og",
-      "digest": "41cbe37fa82043c990e12e214b2bac57f7e8a016e70b0829f2a544342d7c8b4e",
-      "fingerprint": "2f1ddbcb90afa51cc204e6639475e1b73fa83db25c137ba63496bfcd24855541",
+      "digest": "3e7096ba66ff9e3afca5fdf2a048f94a4df80bd58459d68e3b009678e55fbac7",
+      "fingerprint": "73e38fcf6022f1bac1082c4d88a0b6da1acddcf4c7f70d8641a1092f6490c1d7",
       "output": "v1--guide--inspector.webp"
     },
     "v1--guide--installation.webp": {
       "baseDirectory": "public/og",
-      "digest": "603562d69c043db75fd170749edf77d926e3890788e531d8c0488f7ec97b7908",
-      "fingerprint": "9fea99eff2347941af7dd377de5578695986a5ec5bde15d0d2bfa86521ff63b3",
+      "digest": "da53741e4366e01bccbdf55fc58594dd65c20b59ddc9e4865240295966962c2b",
+      "fingerprint": "9a9b90fac561451641654db257e6c1c91667850d5da322fd391c18b28eb9c339",
       "output": "v1--guide--installation.webp"
     },
     "v1--guide--playgrounds.webp": {
       "baseDirectory": "public/og",
-      "digest": "a850e99f7213315e58d84f524876e8cf3f41cfff5941ce233eb0779a963d3d4a",
-      "fingerprint": "30616ff1cdac375ff8e37fda51b5646ef0e6b6f5ff2574b7e632de6d790a2397",
+      "digest": "fa332d21db189941fc66a6a44f5ecc6989dd13b46c4b28b6e51a69fd834200bb",
+      "fingerprint": "4e4871f8ef44a5fc80de90bd5fa3b5dc442c9778a5f7ccb70a7eef0459e1496d",
       "output": "v1--guide--playgrounds.webp"
     },
     "v1.webp": {
       "baseDirectory": "public/og",
-      "digest": "ffcba63df76f3a790e78704f33eacd2e5592cfc1f0dd3c2255acf506ee406931",
-      "fingerprint": "2aa2b632aeee9d95a7475f5e3d7c55d284f5f4b4bfc5e5f811a63d7c11a70080",
+      "digest": "76ae5d6cc7fc21297e41f23f5832ea19a2d19902dee0828a0262fcac9d1fef19",
+      "fingerprint": "89c5221c82a45aa49f152c6842ea106abf70999c18e4a46bf8a5e92436429da5",
       "output": "v1.webp"
     },
     "v1--packages--basic.webp": {
       "baseDirectory": "public/og",
-      "digest": "16e7155fdf58b8589fb491abeda49d83946c83712d581f1e86cc7face00d716d",
-      "fingerprint": "80345b0c4e4a0a8c2fa4613d61eca6936418d5e49f577b91200745d21f44ac3c",
+      "digest": "dbfc4f49fddd4bb3c44af24a12bbf925b06832f18a3081c6c3285798e8c34cc8",
+      "fingerprint": "b182605cac051d2392d8d6ac641f0fc82adfe15303c2570ff5d41782a3ba5dd4",
       "output": "v1--packages--basic.webp"
     },
     "v1--packages--core.webp": {
       "baseDirectory": "public/og",
-      "digest": "0d6661c16d53bf8421d9613addd8ca8b9855f5a84fddce2f853d8641515c75b0",
-      "fingerprint": "acc3b1bbd13c6920f084dd05b4c96953aac657fbf5b251c8e7ac22dda5488cb7",
+      "digest": "905c796d72028f6c8d366a1de2fabd63241844c2d88807e96cea3aa5317557ce",
+      "fingerprint": "dc10bb52dd6950725c415d80374c6ce8a6d99b7a002796f3a26651d835feb011",
       "output": "v1--packages--core.webp"
     },
     "v1--packages--integrations.webp": {
       "baseDirectory": "public/og",
-      "digest": "0eb81f16118e5bd264331495636b598670f8c7d3c92e961e2e64076b9f92b4eb",
-      "fingerprint": "58a19943de77d1826a3f0af8226dc36bc17ea539e556b1469621963459803583",
+      "digest": "2b7ca1126d857ecf31ac9f38e86845468d61f32dfd20102925b0410bd9201366",
+      "fingerprint": "660ada2dcc7489fc6f04537f943a988e726ab9726ead521ddabe83fc979c877f",
       "output": "v1--packages--integrations.webp"
     },
     "v1--packages--playground.webp": {
       "baseDirectory": "public/og",
-      "digest": "21bf9adb9e2dd862775401cb247060a78aa34d81928b746780391483388d4544",
-      "fingerprint": "0bb1c8c7361221817c2578635f626092a3f17629c32361ae578d7d3adc162e5d",
+      "digest": "7836d5ab702cd2ae0a0d9ca2afda6bee1ea8057c94ab0080f98eb27de1e9e012",
+      "fingerprint": "ddd41e419cdf2bc2fdc15e1fab9dbf5af9427b32085c71d3770d46b9d062872b",
       "output": "v1--packages--playground.webp"
     },
     "v1--packages--tests.webp": {
       "baseDirectory": "public/og",
-      "digest": "7f762665404dc7fcfe0ba299de30fce15367eb68b77485e76fbdf7e7f824d8ba",
-      "fingerprint": "14ce269b915397a3566414ccb3cb085a653380b8984c13d85df21362bc50b975",
+      "digest": "6a3ab6c53be0260e9b4112512c21b910920f37bf9a0cec76f791e80cebd89b9f",
+      "fingerprint": "5b45806118c4a8f67720d56efe9f9a7a62070b04627624778ef931d5db16b50d",
       "output": "v1--packages--tests.webp"
     },
     "v1--tooling--extensions.webp": {
       "baseDirectory": "public/og",
-      "digest": "2dc637cae2c2216df16f35b05dd1fd90222c73418a4e2f924f129bfa2e50dcf1",
-      "fingerprint": "19d7b3d2bb1f34fddf8b7ae73f910a05a83a5d30fb98e69c63ac4ffce1970963",
+      "digest": "8bff2d0208976089bb84b66dea488e4f9ba284184bc497ca6f3bb1a71e893350",
+      "fingerprint": "a54676c82f890712f6f6cc52c6a8977b413d9cd73f6ed3a4ee1883e881df4f91",
       "output": "v1--tooling--extensions.webp"
     },
     "v1--tooling--formats.webp": {
       "baseDirectory": "public/og",
-      "digest": "3f67d716cc300f837b3420746f977e86fb92a49104a6d78d021bb6d5cf98e82f",
-      "fingerprint": "31618127cbca3cd5e22095f59beaecd1d68c4c05b1f179461ccf99495c55b173",
+      "digest": "c0610da5b78932588303dcd7fdbcea82b3be8e1246403c68f80e788c14ec376a",
+      "fingerprint": "35599a33284998adcb6797a72d6527e7e16b8d0431a29169f164dd8806e9d25e",
       "output": "v1--tooling--formats.webp"
     },
     "v1--tooling--libraries.webp": {
       "baseDirectory": "public/og",
-      "digest": "1d3f8ee866bb568adcbf0e0fd645a8bb2963664af5f350ff813b638f34516ae4",
-      "fingerprint": "d23572de8c8796b4a280ce5d23fcf0f00587868c5795c026510a7853f9a759a3",
+      "digest": "9589b7b137c8e6a65ad11eef43c63d60a20044608daf3bad4913888930108ded",
+      "fingerprint": "ee6ffc9718eb75ae6fb4d12672f814bd945a365bae575cd88e47fb06f1945344",
       "output": "v1--tooling--libraries.webp"
     },
     "v1--tooling--overview.webp": {
       "baseDirectory": "public/og",
-      "digest": "3561b6d9240f3a7d41f425a240258867ed2ee1b363901575f0f85d743746f0b5",
-      "fingerprint": "fe36764aa94f6c5c73a99c4a07bf328790e56b2d17c477d3cf87c4a8c4af3704",
+      "digest": "1820e4d2a30fd2556cc82e7802af5d8bf90075a1254e431fd8eee12eabca5bf3",
+      "fingerprint": "5dc26d34d931cbfbc77139953f5b36b73ffea3fee64a666d6ae842ebec37b1de",
       "output": "v1--tooling--overview.webp"
     },
     "v1--tooling--testing.webp": {
       "baseDirectory": "public/og",
-      "digest": "ceb55f0a8d8c34980ff8d1691dc14362e3eca661bfe600bb3325896400700aac",
-      "fingerprint": "3e5b98c4ed873aba0ea50138972ba22ebfda9f27f2761debb3e8e6ef016ec01e",
+      "digest": "ca38f089d844f5a219047b84234bbb6d4f88c489cd0db8427d5c71731aa05b77",
+      "fingerprint": "73c2ded1a56fefe277c2e486ead01acf07365ead4764f59d8fbe594e5cbd694f",
       "output": "v1--tooling--testing.webp"
     },
     "v1--tooling--tools.webp": {
       "baseDirectory": "public/og",
-      "digest": "7330c9e5ec96c56becf03c69169c225318206fde6001d555d704a8ed161b5725",
-      "fingerprint": "e72284ae7cd5a61546168bae85f851ea575636223a8695bc5bf03d4bf0a1c63c",
+      "digest": "ae2d875b306411a442d836da36df36955cd668e496bc973c1846b07d3b035ff5",
+      "fingerprint": "ea7a5c92fb1ee94e7eb84da0eca9cd913f8f8516b58acb3d014d01e4d7bbcc24",
       "output": "v1--tooling--tools.webp"
     },
     "v2--api.webp": {
       "baseDirectory": "public/og",
-      "digest": "2178ddd9f4e86c360fb8a870f69a446729f81b39fdb425c64b80885a74251718",
-      "fingerprint": "88ff30174fbd18d81a086896b9651a1cea825ba657082a2cbb39129cdacf2bfe",
+      "digest": "559127d0585feb72f7350d1cb4052d6d7df301503b1e596fc006d99b9fdf8e3c",
+      "fingerprint": "0f69c7e1a2c9b60715cd8e14fc4997cb42e63411787c8aa75f896aba79255181",
       "output": "v2--api.webp"
     },
     "v2--api--reference--astro--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "4b41bcea8d309a0abb9ace0eac37fbe5265e5221ddb221d751b6d60823a55a15",
-      "fingerprint": "908e8b52df3f5c2f0371f19d25fa9622cbbd90a5ede935ce607bef6dd190e476",
+      "digest": "072111dac1057e02416971e2f329c14fc1d6e496c202b0cbd86bafb02448723b",
+      "fingerprint": "3faac6f65ce8020729888d2043a3767b92760c7f165f281ddb66ae93f1bcb084",
       "output": "v2--api--reference--astro--src.webp"
     },
     "v2--api--reference--basic--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "6e9328f467c4ba0bad651fe1b971d9c20a07361a05a5e88ad85840985d7dce64",
-      "fingerprint": "3a4fb7beb33301c97a356b78e5846b7d487d6c8c30295be2312b68e01f4a772b",
+      "digest": "4e36bbe682cc3493b6f5b0c196b503302b44df26695b0807c62560006586db33",
+      "fingerprint": "8244b603c5f54652e0a81192163a475c7ca7a7b397d78d2273ae1407d36477c3",
       "output": "v2--api--reference--basic--src.webp"
     },
     "v2--api--reference--core--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "d5682f787caa9cb56bf4bb722e9ff73b194162a98d2f36550791e90792f6d013",
-      "fingerprint": "ecc2d78bea86b59abb84937b5a3878321495a17c86e250d6834802555b44f958",
+      "digest": "0bb6291549e2f2114cb2fc1cf73e727c670d30086b80fd6aa38dada616c319e6",
+      "fingerprint": "b1b14f64a116061c071f6d88338ac9673826cd26ce9fafa689e044b60393c918",
       "output": "v2--api--reference--core--src.webp"
     },
     "v2--api--reference--expo--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "e96a65e3c236f84be2d17b36a4b8efac9705b5d7a608985538a743d847d2a2bb",
-      "fingerprint": "73ab6153ad4d5092a955b43552b52955e0312723ffc09285e47b1fe063f7b21a",
+      "digest": "5716b6d5aff6ee7f3ee58b4d4d719b5113379b5d2c130224c6b0f2c671986912",
+      "fingerprint": "e96463c6ad0b68940bac611aa7146bbcc1565afe43edb905adb8202816de7f27",
       "output": "v2--api--reference--expo--src.webp"
     },
     "v2--api--reference.webp": {
       "baseDirectory": "public/og",
-      "digest": "4a2de6c7047fa7b82a299d7ed2384f74a9db978740b098cc8bdb32368a852eca",
-      "fingerprint": "d21a785f13d664f87195f33789a50e150b065fbd460b8cbb9ddcc769bc9ab1e5",
+      "digest": "c488ae4778264ef45b6c3eb8af131d0610faf677c5b8dffc0baaa0773b46070c",
+      "fingerprint": "5c6485b4c8c5de8a0cc56fd74236a3705836dcfa3e04e93658c0c571a593029d",
       "output": "v2--api--reference.webp"
     },
     "v2--api--reference--integrations--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "c4827df08739a0b36fe2afa77bf2ff7fd2e3a9554bdea079bd62255e45d8cabc",
-      "fingerprint": "223ed2ca78840d05aa73f19bd431adaed8d9fee69c9bf57fa8f65138c2296828",
+      "digest": "dfbf1186a91dcad9373e4b1260085ceff775630ecb49377ea8e1a9d8af4de145",
+      "fingerprint": "c9e9774a1fa4773c3b8ccc38ad025671c84e0e2f1f667ea4fcbf54f9cdd7bf6f",
       "output": "v2--api--reference--integrations--src.webp"
     },
     "v2--api--reference--nest--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "8de78d9c071b9b230ab81cbbbbf3c4f3c8f03f7d05520a3be3bc0406b4164b1d",
-      "fingerprint": "732f3fcd4191a340329072a67546f704c8d1eb69cc7bfaa201a62064dbf3287e",
+      "digest": "09d3d4c8851bc5aa639579d2c218712bf00779687116cf1a6779162cd517447f",
+      "fingerprint": "f8db3f14da1a84854aabe9b9a1f437918896bc87856bf917a499c08d0c09f507",
       "output": "v2--api--reference--nest--src.webp"
     },
     "v2--api--reference--next--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "deb58c0b3db0ac278701cd59219b4aa4cb88737ef00a8c64239f71ee5e503ed0",
-      "fingerprint": "222ae4683c6fb165817c41fb1ceea7983d4a810db2c52d46e36f37eadcd4750c",
+      "digest": "e36ae2ee32cbe4040dcc773858bf987e25ae41920a7daf94ed9e1b4f4213d9ed",
+      "fingerprint": "d6de83c5317a975ab742d6dc3862cb8b385ae3bfa7fe45361e78930ba89be641",
       "output": "v2--api--reference--next--src.webp"
     },
     "v2--api--reference--react--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "f0a0df0305a9a2b63230e76955c476bdc8a4cdc7dfc24b877a9bce050d1c459c",
-      "fingerprint": "3a2552411f5ca82ecc3029c2cadf0f4685f372e18c90c07279fbf3cbe9b7d2a0",
+      "digest": "7b4b0379a5fe7b01964dd15274c7ec06632e106ec207f0a4fc01b15589e8b565",
+      "fingerprint": "c16fb1692ebbe7c9b8f158ce64057a3120a9d34b8402726cc56c67925cb17a3b",
       "output": "v2--api--reference--react--src.webp"
     },
     "v2--api--reference--typescript--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "0b5a53b04f548c8c3340d91efc9ba53c06bd12bf2eabc440d6709ed032f14de2",
-      "fingerprint": "a776074b0eecf548710f75966225c77b3a581ef2d8f6cc1d18fc19109e8921fb",
+      "digest": "39c0036f91a4da6ac75a53751333171c4ea948823a70c37a5610823509245ef2",
+      "fingerprint": "b48f42c9b6919e219b7438d7fa2b53ef8da72e1c5f0f0744a95b10476aa2796c",
       "output": "v2--api--reference--typescript--src.webp"
     },
     "v2--frameworks--angular.webp": {
       "baseDirectory": "public/og",
-      "digest": "1484ecc0c6b8f0b3df71df7c63b81313e1750ce276ebc98156a7886fe88c734b",
-      "fingerprint": "90f2293c1a1f2ebb167fb3fe0424dfc2187783125ded5a1e27037cd4a9030c60",
+      "digest": "96980c9792b4a82d5e3f2e2253186f14212e6ca6ea0c51991209c114d43d12bb",
+      "fingerprint": "975fc3c5d5865411d7152403c0e085fed937fb5714b28f925d5f319c95719e4d",
       "output": "v2--frameworks--angular.webp"
     },
     "v2--frameworks--astro.webp": {
       "baseDirectory": "public/og",
-      "digest": "2dc75685313146ed5dd35a6561f2454b65cbe7b5190d6af2daba5d6cae245685",
-      "fingerprint": "d5440263a985c6c2a343aee09a7d85433684b62c29de637f7896819e3d6a7753",
+      "digest": "a1ec88c8a35d6bba26339aa2c191d29a9c7e5b7b9e3c65cc9e568ed6446f8227",
+      "fingerprint": "40cb984fb0b39e021768728fffd7c2128cb70374a0f82a98c4fcd4bc2803f6f8",
       "output": "v2--frameworks--astro.webp"
     },
     "v2--frameworks--expo.webp": {
       "baseDirectory": "public/og",
-      "digest": "eda7ff31b7acff91ab7efeb59931a0d79e113b7641831d3232c20dae16340373",
-      "fingerprint": "498a081ed7630329af5938ae9ee115e2c0f69842d3e0f6d23f3990beae6e67ed",
+      "digest": "6e85f726bc79be5f00edac9040c70fe6db4175315e1e806a12b7483d5571b7f6",
+      "fingerprint": "542239736540c4a176faaf0552257cf9299da4676c1ca5283eeeb5b15495c03e",
       "output": "v2--frameworks--expo.webp"
     },
     "v2--frameworks--hono.webp": {
       "baseDirectory": "public/og",
-      "digest": "d879d1e747169ac538d1d40141c9e7d27e65614540c4977dfb8140479b8f1cbe",
-      "fingerprint": "de045c1a974718574498fdd3fad04916beef264818babdc334394164a2f92074",
+      "digest": "f9e0997939f92fe5bdf0b78482168e574e16125bcbcffa3dc42c72ae789b6b9d",
+      "fingerprint": "e5950a46ee0b44dab2664982e233c1ea772a9febd55b632c349953d7dd51acda",
       "output": "v2--frameworks--hono.webp"
     },
     "v2--frameworks--lit.webp": {
       "baseDirectory": "public/og",
-      "digest": "405b17b4bf39ef6285215148c4a8475867611bfdf788aa1f404fcaee17f41da6",
-      "fingerprint": "9f8126f9d6bee3ed1ece54e965ff024347faebb87491a444c4b5c50110eaa9b5",
+      "digest": "1bfecc104b8694d20e57d2ab759e6168976a69017bc8b2285d60c80c06a16141",
+      "fingerprint": "a71d7286bd304258b690a93a1e16d2359b3330c66ff1190f2bb1c2fbdca997a9",
       "output": "v2--frameworks--lit.webp"
     },
     "v2--frameworks--nest.webp": {
       "baseDirectory": "public/og",
-      "digest": "185d9e73f9e5758535348c38df746f54cb1573b4731d90f410201781f765d94a",
-      "fingerprint": "41e6e99f25070e3bd7ca82a17f88a58dbe1817fe9018ac687be3cb32a0ff2323",
+      "digest": "9f506e6b511cb27d27e7967aef9c77a6630eb01bad38e2fc67fcb4b523d3e77b",
+      "fingerprint": "6941c8746df31d9f3e05cc97e01a008fafcb811fe140c2bfd553ed58bd1ea323",
       "output": "v2--frameworks--nest.webp"
     },
     "v2--frameworks--next.webp": {
       "baseDirectory": "public/og",
-      "digest": "553322db2b849f4a2a0b66f973a067cbdee33fd27f7054a060e09bde5edcc14d",
-      "fingerprint": "ed25bfb4e1e83e0244f6b260016362f3504a9c0e20d5f9a428a6c74836f02e35",
+      "digest": "07c0dea4267c82dff6a3c59aa90fea99cde51b81692ef7859f1efa7c52ba8cca",
+      "fingerprint": "846a8a025b3d140f897261043effa9171798086d3d5a80a377861c8aa5394b61",
       "output": "v2--frameworks--next.webp"
     },
     "v2--frameworks--nuxt.webp": {
       "baseDirectory": "public/og",
-      "digest": "38b51140a967355d9a6c725df3813ed4623c876f30d79842c087e09a6f440320",
-      "fingerprint": "3e4d18309027a069aae9c7c27d655a839cf2fff003b3c8379e7f5427683f3207",
+      "digest": "eb95563f0872afcfa6378ac457dfa50cecb759c0c88f742de7ed1099fdc13c0d",
+      "fingerprint": "38b7eeb3e946f00dfbe4ab488b1f44d8dd5d50280321929dc4b9a658a90a9926",
       "output": "v2--frameworks--nuxt.webp"
     },
     "v2--frameworks--preact.webp": {
       "baseDirectory": "public/og",
-      "digest": "d5d5aa737305a2f07242686a4d2919fe3957e9886b1951c6e0f7eca19ab9a9ae",
-      "fingerprint": "876334902da6ba697141f60c93345d9369883e0662346f48785011162d82f201",
+      "digest": "ea35d394b67c1760a9c4be50f906a2155a732685ef994cb9f020a48c8630f4ef",
+      "fingerprint": "226b5fe47181ca0af50953357e9a8ef052d0fc0ae9818b22f70dba9a5fce9741",
       "output": "v2--frameworks--preact.webp"
     },
     "v2--frameworks--qwik.webp": {
       "baseDirectory": "public/og",
-      "digest": "6cf44044188fa81d33a4a0018a54ee0274efc949a1c5d49a9ca4f5b08e1c83f5",
-      "fingerprint": "eb3132d90442c1ef4bca0ba4363dd30ce781b6ec9ac0d098329595760231bb3d",
+      "digest": "427eda857cf47347eabf76d425f71114bec40b892764cdefe0d0744a4c0f30bb",
+      "fingerprint": "0942961d4bd039111626f95cefe652463fbac48a6a93bfbcee0969f580f62e7c",
       "output": "v2--frameworks--qwik.webp"
     },
     "v2--frameworks--react-router.webp": {
       "baseDirectory": "public/og",
-      "digest": "5d8360b1eef6b998b73035a69db84cf473a8c6c9c3590fb12de3c4fa21c52bb9",
-      "fingerprint": "fced1511b0b0bc1aa31293c6936234bffde142fde2864ae975963dc916719952",
+      "digest": "d350717e33934e7c9720b6d0ade26b8c5f981cb14ee9ec31a449919385b9d136",
+      "fingerprint": "4addd6d4faa08bdfae76495f61aa52a70aa5bf5df5407dadf3e2b1b3671d535c",
       "output": "v2--frameworks--react-router.webp"
     },
     "v2--frameworks--react.webp": {
       "baseDirectory": "public/og",
-      "digest": "aa335f551fce4d2742af63f2ac6ea3c1e0ebc7008cbfa463720fcd750ca1c687",
-      "fingerprint": "2a830e751d98cfcd65822cee5a224a51f08d7696a2c48dc25f629b8025d289d3",
+      "digest": "06b8cfccfd93ae7724751cec9ff153194e58b764ee53f9d80b75cc4654b5a711",
+      "fingerprint": "31b012e7addb221c6fb3279cc984ced8787f90eacc862a33513d06dfaa607fbc",
       "output": "v2--frameworks--react.webp"
     },
     "v2--frameworks--remix.webp": {
       "baseDirectory": "public/og",
-      "digest": "751e6c53d914d17e55292d6e515e74b21ed9617ba70b26136f0c92227ad41e52",
-      "fingerprint": "def87150c74f24470635b65c59df1727bee6c9e1bb80979e38473df4b6c1e78a",
+      "digest": "664cdcdd833289cbb26c051e7e55e81847555967352217dc90665e41953b3ac0",
+      "fingerprint": "dc6bff4dbe71db2dbf14315130410012fc7405e06a95cdae4edb3fd57804b71e",
       "output": "v2--frameworks--remix.webp"
     },
     "v2--frameworks--slidev.webp": {
       "baseDirectory": "public/og",
-      "digest": "196f81563f3aba1e1d8e05b14c0c88fd9731868f80f19f0d141c07818b1e785a",
-      "fingerprint": "5cfb0207d1be9fd0f668f7614a6c6b7439655f942c52c4d3780cf056dd1f8768",
+      "digest": "79ff412047dea1b34ecc8b1a076735f8103d3925e01726a3ed8b5791c30c5415",
+      "fingerprint": "7fa8d38c7677c1a33d543346379a975dcb315d2fe5683803ee8ac3716ac9de52",
       "output": "v2--frameworks--slidev.webp"
     },
     "v2--frameworks--solid.webp": {
       "baseDirectory": "public/og",
-      "digest": "4be70ae4e6b2108c29df68721222d9d9586255431d855f6ecb854a53c81854e0",
-      "fingerprint": "34bd0c0d2d4628fba396a411358aaa34c166a3df75b8fc55e8286720a8ac4dd1",
+      "digest": "a87ff09b83384812f6ea273dee572d1c654e43378503c69dded487e9a7a75a67",
+      "fingerprint": "c7c42d43ec779d78680a5630281420924499e6ddf2257d0eeecb848e357c5fca",
       "output": "v2--frameworks--solid.webp"
     },
     "v2--frameworks--svelte.webp": {
       "baseDirectory": "public/og",
-      "digest": "6c9a2ca5ec4ae290a1f9d5992953fc550ee5642a0d7aeb44337931722a7c8ff9",
-      "fingerprint": "0d81cda8b7f82e190e41355e1d43151d7784f0d4707d1b69494ec27eafe82070",
+      "digest": "4d3c536dafdcc45fd8037f532d1e81ef9f8ea1a691ab2aecb90d7afa247a4aba",
+      "fingerprint": "6e62b43255ea7340fde067f0d612678da7ff476c4a586781fe7eec630b9a13f6",
       "output": "v2--frameworks--svelte.webp"
     },
     "v2--frameworks--tanstack-start.webp": {
       "baseDirectory": "public/og",
-      "digest": "5d1a66d489af563dd0cf58c5403754900ac8515d7d01401a22046f225a6d7770",
-      "fingerprint": "2e587dc9c41c47e1935a4fc0b927a35d1fab7f2e5cbde8eb908e4b7838a97486",
+      "digest": "4ea2fad6eedfc889c15126d36b5d1d5860b6e015bfed9af2eee0788aef985cbd",
+      "fingerprint": "cbd0edd06af050ce453c48a9f105c6e5c1197e500b5f476934d0c41f4fbb35ff",
       "output": "v2--frameworks--tanstack-start.webp"
     },
     "v2--frameworks--typescript.webp": {
       "baseDirectory": "public/og",
-      "digest": "e15ef3781dc961112792097dae9834c5e81256ea23031f83879674f50ea0e9fd",
-      "fingerprint": "40fc3f0040afaab441446864058f6b4e40fb4bdb5c9b7d38cb5cfef7005239d5",
+      "digest": "2536f15f01ae6423df9046d51c1a7ecffa4b9e605931801abfe72573f38cf026",
+      "fingerprint": "e7f8e21c661a1b9fe937faee0086e0973e37c99128074f983e3c2b0e8523232c",
       "output": "v2--frameworks--typescript.webp"
     },
     "v2--frameworks--vite.webp": {
       "baseDirectory": "public/og",
-      "digest": "072ce9ee4d698661ee5c0e73d4d99d2cfe1d92a22acb97acb7c23b9cecf20c07",
-      "fingerprint": "540b626e06d1426f2c1e88f86b9b62ae001db4030c21d77da5101a9c5cdf6253",
+      "digest": "6a37a88141ed902a60241c95c2dee68fb6b6de66cac53c150f5bbb58ac0a9a5c",
+      "fingerprint": "091d3391a2c51bdeb5de0eda72991573fd560d1cac39001f6603563dd47c2f4a",
       "output": "v2--frameworks--vite.webp"
     },
     "v2--frameworks--vue.webp": {
       "baseDirectory": "public/og",
-      "digest": "83d1ae7ff6c4c48e6f6af00d3d78f4451208af3f0b4befcfa62514ec51ea094f",
-      "fingerprint": "65fb9e6fc964d972d0a9aace17648631344ec21273a9854cb51450028dff52e6",
+      "digest": "8379d5da43aca44d553162ec1f88d67620db93c80c6a7ebe648fef2f0d94b072",
+      "fingerprint": "3121a3ff4f66f4d2d5f061860454f1e2bb9b45737bd881f6ded9f3feb8dd9d18",
       "output": "v2--frameworks--vue.webp"
     },
     "v2--guide--acknowledgements.webp": {
       "baseDirectory": "public/og",
-      "digest": "216a2594d73f084a0e89f01c86ea533f27998a1b27c22680edc79f5945d194a9",
-      "fingerprint": "d41e1bee408aba149477dd2d6e8c9d901b8f2e44484b2f71d59a20ffca941e06",
+      "digest": "5b4c4469a302d421321a302381672c5131953abd3cacb4fd565e57dc87aaba72",
+      "fingerprint": "1c353ab2f3c825fc9bd0dfc781e66f9b8cd9f9f20926398cc4a3d0d218f6016e",
       "output": "v2--guide--acknowledgements.webp"
     },
     "v2--guide--ai-agents.webp": {
       "baseDirectory": "public/og",
-      "digest": "d1a854509e14a796b7f502e80262dedc3bfaa9c6ac20caeb25631b1979449651",
-      "fingerprint": "6eb78219e93122fc83f7f353e3f236ea4464bcf84109a800710fdb40e5d01960",
+      "digest": "e1048975563e2e2a8362d5cc2203aafb05734aebd0663e831b1bcdff1081f656",
+      "fingerprint": "9bed499d422ea001cc27e59fb9dc42d682af646fe2436a261da578ccf97b0922",
       "output": "v2--guide--ai-agents.webp"
     },
     "v2--guide--architecture.webp": {
       "baseDirectory": "public/og",
-      "digest": "26ff3d063b412050f3176c2822ef9dc9e2ab71962b3d5ff9a829f1b5a0960f83",
-      "fingerprint": "c7d8da51e4d9d14637952945ccf522473cf9a9bb6cc2181b73c4427d55cd6fc1",
+      "digest": "b0343d36ca61bb9c6873429c7c3a1fa2d457f316377e17f39e956975e34ea829",
+      "fingerprint": "df5fd0077c267eb6dc66ccb164b18a4277f8118b02c3c3b457e8afc7a6f8bf28",
       "output": "v2--guide--architecture.webp"
     },
     "v2--guide--changelog.webp": {
       "baseDirectory": "public/og",
-      "digest": "042e0e52184609d5664992bac57e457616fea3fd04525f85a3c9d19c90bb6b26",
-      "fingerprint": "ef765f7d9ea64d6d28991691cbf23b3551b4eff55fee4dcfdfa70184d536ee3c",
+      "digest": "b28f9eac2e5e8e4e52c8571dbae2bc1b47136571400454a45912cfbbc07d9a40",
+      "fingerprint": "fd438cdd9234a71065671a1a2ba8dba7b1e8d2fb36888ea18b187715b8dbeec1",
       "output": "v2--guide--changelog.webp"
     },
     "v2--guide--cli.webp": {
       "baseDirectory": "public/og",
-      "digest": "d74bfe9ca87ae66b54e9c802d92515ba0c9015c0f4048426fa53a324a082df26",
-      "fingerprint": "f505ef0e88554a0acce768f1d9586b1d5eda91c4b9a62042d7d2798abd4121ec",
+      "digest": "909c83697fd96be2b4a9d4de12a82675376d23a09dd606a4be68cddec7d8699d",
+      "fingerprint": "2c7a06bb7763c84c11cc8c1295ba795bc7eb577054026e92414fd5ec44ba49b8",
       "output": "v2--guide--cli.webp"
     },
     "v2--guide--config-builder.webp": {
       "baseDirectory": "public/og",
-      "digest": "19aea7043492ee358f9ef51853d29a4ac7da01f967219dd376d756a422b06b51",
-      "fingerprint": "5fe55cbd87d3f348ef1cd9daa6fdf1dc40d0bf03c5d5f1d756a53f3bb2919df0",
+      "digest": "918675d9392815a8c3545300986799c41179d0ee85a4309c7a9fd036fec42548",
+      "fingerprint": "21c198582fd3a14a69e04c99d45c06749ec4854e9941b2952961365f1137e198",
       "output": "v2--guide--config-builder.webp"
     },
     "v2--guide--configuration.webp": {
       "baseDirectory": "public/og",
-      "digest": "19f65c75f581a92608a30372e7d6da6da5e101861c2e0c9b7cfdc70d0d43e16d",
-      "fingerprint": "ad1218758ba50880aa3a7558940d0305eefee3984605a417c57456b3fe367900",
+      "digest": "f3938183f5cfb4d64372e02bdad63ac9a72ea3330f99624db60194438839ef8c",
+      "fingerprint": "45475db092ad5c83789a3d946fa6419c1b6c002600589877e06cba98385af88a",
       "output": "v2--guide--configuration.webp"
     },
     "v2--guide--development.webp": {
       "baseDirectory": "public/og",
-      "digest": "436c7c2d78c08688e5ef54bedc5a917b0b97d4aed22ef4dfe79edda503ffa3a2",
-      "fingerprint": "33d7b13b6e327362f7ef680743f74b1653f9c15e800067c8cf1984055435d594",
+      "digest": "d309bf4eb817a03103cd4e3900bcdffd3f951c677416cfbba4cd92260c191c23",
+      "fingerprint": "07304e77b683195e2a55fc4272223b922afcd0412e9c5a9d4d4ea484c4c4314f",
       "output": "v2--guide--development.webp"
     },
     "v2--guide--doctor-report.webp": {
       "baseDirectory": "public/og",
-      "digest": "d3ebaef1d800c4f2b672059025c30d0ce5766b2177f9fd63843b009f520318b9",
-      "fingerprint": "6009b8d199a8796fb70b7c0302744f67d48e9abe19004a69f93094ef757511c8",
+      "digest": "55fef90c4590c4f066808d67fcafe7fb38c3038c8e01019d77c0493134f3840d",
+      "fingerprint": "6bd12bd7ea064c602b527e72e36eab8fe98c39df0509619447ed0d03e006334b",
       "output": "v2--guide--doctor-report.webp"
     },
     "v2--guide--getting-started.webp": {
       "baseDirectory": "public/og",
-      "digest": "a1dfaf4606b9ca17f5be4fc62eddc274d88412366fb28d90188859333a4ba6e6",
-      "fingerprint": "df8b6ff45c4d1ce7774f7856e669987bfafc4c5c5bbefd6f96c1d20ca6f24b84",
+      "digest": "820334a437a0d2c69236b1bac89179f602abf2feb2da0d510d4b797c7fccf00b",
+      "fingerprint": "5119a7543d7d3713a6f3a685f35ecc783ba5e738be1e8035738bf8839611ec72",
       "output": "v2--guide--getting-started.webp"
     },
     "v2--guide--inspector.webp": {
       "baseDirectory": "public/og",
-      "digest": "ec2f9ef7e0fd9eb446c4c396f47ab03bc7202ea6f81de67c493e9b6b48b19dde",
-      "fingerprint": "9cf73d7aeb296df017064c23be35425ac2cc30f79fce91b8b1003220b2d4d79b",
+      "digest": "c7362303039fc93e8ef561b8c51628b4940c34dc745ffc0e54dbc018f25c3cff",
+      "fingerprint": "71d703dea1f0d3ff4984eb884af1021f5b4dcd507cbea6a346e25c6b343beaf8",
       "output": "v2--guide--inspector.webp"
     },
     "v2--guide--installation.webp": {
       "baseDirectory": "public/og",
-      "digest": "2bdfe0088b885c38a55cbab00bd8963a8ddd98f004c9b4ffd8b18d22a9ffead9",
-      "fingerprint": "cea4ed4f49f3b96bbfdef7655007a3d76b7840178539c280b9db2f9e67a47160",
+      "digest": "4af7b2142b1ab8f74c622456c30142e21eb14ea26058874f996ae6e3a9c6c487",
+      "fingerprint": "1b4978104dad98930b53eba05b89074c5fb22d32b67f4cfd00a7396ce4cdaedf",
       "output": "v2--guide--installation.webp"
     },
     "v2--guide--lite-migration.webp": {
       "baseDirectory": "public/og",
-      "digest": "a34f5465c9c351b17633411707a4dc829ce24409a1ff5c0acfd9b9409457aa25",
-      "fingerprint": "49738be3af0fe04af9abaff8fab0ea9fcd98eed7536bddd5cfdf909536a509ad",
+      "digest": "5d02005c9123924d91810be03c98288d305cb690f10ba5793a6709cffb907ecd",
+      "fingerprint": "ed432e02e481333694f7aba3db04e8e95e01446b5314cecf968b1b360e4c9053",
       "output": "v2--guide--lite-migration.webp"
     },
     "v2--guide--migration-v1-to-v2.webp": {
       "baseDirectory": "public/og",
-      "digest": "143bd51ffd0d7aa7e17ad35ab9fdc35e6d91c70b5849d4f9156c4abc5e292893",
-      "fingerprint": "e28bebe013245e7cba1952b271f044d8c421b56e466767e74d3b61e67d492a99",
+      "digest": "45cd5669f1185052174679437b5a8985db5e9c88d6e6318b409fc7ccaf36e766",
+      "fingerprint": "88be44e0ef17573c9ed5f1db7a27d6c840d52b3a4571d6cc0b11ade7a54000be",
       "output": "v2--guide--migration-v1-to-v2.webp"
     },
     "v2--guide--monorepo.webp": {
       "baseDirectory": "public/og",
-      "digest": "c70168cedae4ef0a6fae65817a481886ae81219302fb4c6bc4474109cf801c19",
-      "fingerprint": "a49c009754f071e63d0762f27a0ddcbbd2bb03da73be78745b9d8f00b34b0019",
+      "digest": "34b11626c5e30c2e7ad79980c825f4db6b349e0106cbf7980a80f79760cae2db",
+      "fingerprint": "6d72c600c55635f94f7c4fa4887644c2d1d3d3e004e57b16384dd23aeed25afe",
       "output": "v2--guide--monorepo.webp"
     },
     "v2--guide--playgrounds.webp": {
       "baseDirectory": "public/og",
-      "digest": "7b798cb0e0c2f563f681f0a95be4e55c0c0911deeed9ab1c068e781990fe9350",
-      "fingerprint": "091a4ffda568ef5b8f5b8f2faed957a58adc3779d20f77869ac6908acc98ec9d",
+      "digest": "e2691b8a25a9088723d703991148c0b61d43da5f291b5cfd548cb6b67d3aea6b",
+      "fingerprint": "0bc5058075b4f45430ec1aa4acb9fc6c370fc0fd2f324a3a86101e6c29c5c805",
       "output": "v2--guide--playgrounds.webp"
     },
     "v2--guide--presets.webp": {
       "baseDirectory": "public/og",
-      "digest": "492978a2945144ce1f45a1bbe4e684dc0748e561d9b50b05e2faf9a687ed8042",
-      "fingerprint": "836cbd7c054b5f98b1a8b173de0d298d31370241176034e77d06d793fa5e2d51",
+      "digest": "b13a2f427da0ffcae4f042b6ece1a77ffa1f2f5bc3d971d95dd9c20113189d00",
+      "fingerprint": "f44571d1d9235f45ed1990ff3ab4d5a7a8f1ccfe03b5103c58b4f8a09a10ddf6",
       "output": "v2--guide--presets.webp"
     },
     "v2--guide--releases.webp": {
       "baseDirectory": "public/og",
-      "digest": "a1bee65c02b85c608f209ea25905beda3e703468db902793f504bb247d64ee07",
-      "fingerprint": "c6289c316648c89f2bdbdd9ba4c5bfce171a44f069e172a7d7f145757e857876",
+      "digest": "c58c7febfa34b8ed0f47eedb74a78933a3bdd7d726d0b4a3791338c9bf74e7b9",
+      "fingerprint": "9bab57ca29360a5244ae007a1f466eb95d2945f3db106d3928258b9a06ab60ac",
       "output": "v2--guide--releases.webp"
     },
     "v2--guide--runtime.webp": {
       "baseDirectory": "public/og",
-      "digest": "17a34e230f10eb9931f888744445a89efbb5470e3c760ff2d8b839b5733df6d1",
-      "fingerprint": "97f19f2957b21ca18b6468ae74e89d1c8c51fd3fc824e472bc9f982a073c6d90",
+      "digest": "27aeb8740ef1e313bc9148e5204c0bbcae8911784e4e95894d668288e8881ad9",
+      "fingerprint": "9527a3119e467fef0f12881742792a94f93fa1c4dfb9875c088e1754db508f57",
       "output": "v2--guide--runtime.webp"
     },
     "v2--guide--troubleshooting.webp": {
       "baseDirectory": "public/og",
-      "digest": "494d707ac41236feb3f73ed7c82cfe5ec5d4d5827151ece19b6129a57b09d9e0",
-      "fingerprint": "33c3a8fac8d90b20e941413f778b7de2363b552bec2322cb87d7be85d44c1ee9",
+      "digest": "8d84db325a96c2a3648b789a2a547b5fe155c3e84a33b373636ae24d6a515526",
+      "fingerprint": "359c2affc06bb97ee8a424096525956310cdfab28d5bb431c6eb6f81adf7f9bb",
       "output": "v2--guide--troubleshooting.webp"
     },
     "v2.webp": {
       "baseDirectory": "public/og",
-      "digest": "3308e190d7aa500443ade1292eeef42ccccbb8f2c322893de2b47dbbb8f036bd",
-      "fingerprint": "79562d1aaf44560602774e338a5110ac90b6dc1f0e7ede804b335f71d1d02c42",
+      "digest": "0f2d7a1ea3165fb4fbf6b52377803de28bf9f5b63ccdcbd06bdcf66b3fb9016e",
+      "fingerprint": "e23bbc6af1eb0aef99a898be7544340f11395c378184cf3294baebdcab1e89c1",
       "output": "v2.webp"
     },
     "v2--packages--basic.webp": {
       "baseDirectory": "public/og",
-      "digest": "9ed770427d2924d7c0886302d673838e10cf553cd7dc075ca046b5560d83bc21",
-      "fingerprint": "3fdd5d0daebafc20b6a046e2b795326a031495c1b20efa13642ec35f64efc7b1",
+      "digest": "3b27d637a08d70e45b0d948a7190b8e5163f7016730eca98971fc3110b019da4",
+      "fingerprint": "3219eb72454087aae324749e280b16e3127188450c4d0eea5baee2d20bb13b99",
       "output": "v2--packages--basic.webp"
     },
     "v2--packages--core.webp": {
       "baseDirectory": "public/og",
-      "digest": "a76cba23e07b3c36e6f4a83598bed8446ae970788e72cb921df5efffd642672a",
-      "fingerprint": "84840faef8b82612ef0242563eb0aa42058da477e8f06add6a28c47c1f0fc9c7",
+      "digest": "4500f6d0868367a68c612d80bd5a49822df600be5c97d2b2deadf8e0ffbc7dba",
+      "fingerprint": "b58494602663c89750b6e818f457c28544e4eef0a5abbfb3f4b4f3c9e03b3d55",
       "output": "v2--packages--core.webp"
     },
     "v2--packages--integrations.webp": {
       "baseDirectory": "public/og",
-      "digest": "8252a3c0264b815302741bfbd6f47687e82c7cd49b0c1ddba41142318b4efa81",
-      "fingerprint": "9eed0bbfcfaa99a022f5951e7741f18e0c39334971b79315ea74ed2778316758",
+      "digest": "2a3ce56149af2582593d2169174d0ee82947ec4742d41e59803a2914b3d2342a",
+      "fingerprint": "8915b2c77ffb9eca76670b30a64c7c36b7722ee9401127b3317ff9c19e8cce46",
       "output": "v2--packages--integrations.webp"
     },
     "v2--packages--lite.webp": {
       "baseDirectory": "public/og",
-      "digest": "ecf07db5a0a42451a32bac44949fe41981b30c5c7d5a8f2f7a04b93361be57f8",
-      "fingerprint": "24122ec8294333832e931b191a5cad2dfcbb9413f7ec206cd5057e3b759ab044",
+      "digest": "3609082ae0a8a131a9b68c4e06ee5890f19cd2fa8f3d3e9fa59fdd546301192a",
+      "fingerprint": "318ce81588491e0414c6742e7813db4c48a707ae632612783d1357f71671b08f",
       "output": "v2--packages--lite.webp"
     },
     "v2--packages--playground.webp": {
       "baseDirectory": "public/og",
-      "digest": "f1e5e79b0277db0e64d5a611a0c7227fe799ecae486c3d17a42a796821827711",
-      "fingerprint": "df2d6fc27bba6e115c87cd89ceb5f300e7123ae0c1d18476014a6ec896cb2242",
+      "digest": "f7a6c6d6d89542dff818b6a6fad885532c219e5596f3d0f17028392a82af29e9",
+      "fingerprint": "cde31a22ed24c773c0efeaf58dd4f0e31f2ebc8d6f1bd0d6f3af65e3394e2f5f",
       "output": "v2--packages--playground.webp"
     },
     "v2--packages--tests.webp": {
       "baseDirectory": "public/og",
-      "digest": "d2d0641fcc31827bbea3eef9c8ff2d76801ace2fef0955f99182e2302761eb5a",
-      "fingerprint": "aee2057e6fc314a529b8132f6813e54c6119e733d38b36220ac68ff8591bff42",
+      "digest": "f6c6fac3a9aff9e6d3b1a6f15b2988106e966b1d37ad94b2ce9917ae8d1a47bf",
+      "fingerprint": "c4a701850e831859ca67cb1062654ae4c057f4086023da514d3ab33b473083a8",
       "output": "v2--packages--tests.webp"
     },
     "v2--tooling--extensions.webp": {
       "baseDirectory": "public/og",
-      "digest": "4d4e72ba1064a073b44b9a086a19f0185e635e66a5cdea18c1f679e5c3864b6f",
-      "fingerprint": "8e17b25dc1f1e273281333fe2ff17173d07cb2c01532c4fdbb62839dfc22a658",
+      "digest": "dc174c963378b634b909d61a639930dff319fd5b8b8bb4fe9cf268dfe61481f0",
+      "fingerprint": "25bd2f8a8cb7a0833a4c86745fd058d63634aae28bb767b254a52ca30f4cb827",
       "output": "v2--tooling--extensions.webp"
     },
     "v2--tooling--formats.webp": {
       "baseDirectory": "public/og",
-      "digest": "d56a0259266478e5712e401f7ac17e97d088e45a9b0ae969280b8c72eabb36c0",
-      "fingerprint": "8a7672d8589dec0ca3a2610ce6b61a1cd9d7e15305dfcbb04e3165ad6d6666b3",
+      "digest": "30f6d5c672f9a20739c1be9a97cf255430343a963c9528bc2ff5df9eb0d15865",
+      "fingerprint": "3e6a2734d97c967ac8b4090b97951d51989dd7e248591026fbe1f2e3c9a86c4a",
       "output": "v2--tooling--formats.webp"
     },
     "v2--tooling--libraries.webp": {
       "baseDirectory": "public/og",
-      "digest": "a7b24cb00e3b05bb06aed462cb1f62cdc46fd8d3ded203a426f1ed9567c5434d",
-      "fingerprint": "ac14694bc9cd2953b4a9cf5bc2893ba407ca21c78e5b250946280b8e4cb2513b",
+      "digest": "10c866709fb0719f9272be0b3b55124a78fc96d0854a0c34a52fd06832e683d7",
+      "fingerprint": "ea436b0ef4be7453fc539bea1431e67f506afe1c186fea3ceb4c70775bc12eb4",
       "output": "v2--tooling--libraries.webp"
     },
     "v2--tooling--overview.webp": {
       "baseDirectory": "public/og",
-      "digest": "08436d3c92ff11cef3ae686f963d11a1e40bde93a26fab1acd0b80d9f2031f85",
-      "fingerprint": "704a751e6b25b0795e7d8188ab859773ccad630075d485caa2b3ec5627210881",
+      "digest": "7c146678c6856efffece4338a7ca66057671516537f6899baf415b6b3d004cd4",
+      "fingerprint": "b0917cc9b8c34998756cc75160fad5ba04c5715ea762836cae3973ad4150d357",
       "output": "v2--tooling--overview.webp"
     },
     "v2--tooling--testing.webp": {
       "baseDirectory": "public/og",
-      "digest": "f980a5e2d92294ff2fbebb34fbf184808079dac1823e75d4c9f219c839275582",
-      "fingerprint": "2293cc596b9d4510df5481132222a83e6e2809a27a4b7b54a6f11d77eeaef6f7",
+      "digest": "17a14eddd39e26a91c8c66ac9c4233972af593ec45863b5216471a719ef01151",
+      "fingerprint": "e947ab153300b1a6b974958ec68d255e911ee083a2183a6ac7a4cf562a391a72",
       "output": "v2--tooling--testing.webp"
     },
     "v2--tooling--tools.webp": {
       "baseDirectory": "public/og",
-      "digest": "14eabc42107fa8bc14b94597b178389e0708cc9ad4c3a073f54abce1d51d0364",
-      "fingerprint": "c9fafa7a90e6e13e538897e44590ec9747a31bdc6e0aa23fc00a335f2c0d1307",
+      "digest": "f112c4f96abb2b7f9596e6a1d219bbf076f7db3e52e1f902a7cf24a09af0c570",
+      "fingerprint": "4629a1bb364f316bcf519a9ad433472a850887a7cc3f32700dc07ca8082587cf",
       "output": "v2--tooling--tools.webp"
     }
   },
-  "generatorVersion": "1.1.1",
+  "generatorVersion": "2.0.1",
   "version": 3
 }
