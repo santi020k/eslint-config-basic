@@ -306,4 +306,4 @@ MIT © [santi020k](https://santi020k.com). See [LICENSE](https://github.com/sant
 
 ## Repository validation rollout
 
-See [Quality v2 rollout](https://github.com/santi020k/eslint-config-basic/blob/main/QUALITY-ROLLOUT.md) for impact planning, task caches and release validation boundaries.
+See [Quality rollout](https://github.com/santi020k/eslint-config-basic/blob/main/QUALITY-ROLLOUT.md) for the checks, hooks, impact planning, task caches, releases and docs deployments.
