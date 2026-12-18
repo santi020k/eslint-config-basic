@@ -31,7 +31,7 @@ catalog:
   '@playwright/test': ^1.64.1
   '@santi020k/astro-doctor': 2.0.0
   '@santi020k/commitprompt': 2.0.0
-  '@santi020k/eslint-plugin-astro-doctor': 1.2.0
+  '@santi020k/eslint-plugin-astro-doctor': 2.0.0
   '@santi020k/tilde': 1.1.0
   '@stencil/eslint-plugin': ^1.4.0
   '@stylistic/eslint-plugin': ^5.10.0
