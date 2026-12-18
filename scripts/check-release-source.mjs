@@ -41,8 +41,9 @@ export const validateReleaseSource = ({ eventName, ref, pullRequest, repository,
     throw new Error('Publishing requires a merged release pull request from this repository into main.')
   }
 
-  // Independent Changesets releases may bump only another package.
-  if (pullRequest.head.ref === 'changeset-release/main') return
+  // The release pull request that `quality release pr` keeps on release/next may bump
+  // only another package.
+  if (pullRequest.head.ref === 'release/next') return
 
   validateVersionedBranch(pullRequest.head.ref, version, previousVersion)
 }

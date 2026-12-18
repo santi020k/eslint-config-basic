@@ -31,7 +31,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_REF: ${{ github.head_ref }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$BASE_SHA" && "$HEAD_REF" != release/* && "$HEAD_REF" != changeset-release/* ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$BASE_SHA" && "$HEAD_REF" != release/* ]]; then
             quality impact plan --base "$BASE_SHA" --head HEAD --format json > "$RUNNER_TEMP/quality-impact.json"
           else
             quality impact plan --full --format json > "$RUNNER_TEMP/quality-impact.json"
@@ -62,7 +62,7 @@ jobs:
         run: |
           required=true
 
-          if [[ "${GITHUB_EVENT_NAME}" == 'pull_request' && "${HEAD_REF}" != 'changeset-release/main' && "${HEAD_REF}" != release/v* ]]; then
+          if [[ "${GITHUB_EVENT_NAME}" == 'pull_request' && "${HEAD_REF}" != 'release/next' && "${HEAD_REF}" != release/v* ]]; then
             if files=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PULL_REQUEST}/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)') \
               && [[ -n "${files}" && "${CHANGED_FILES}" -lt 3000 ]]; then
               required=false
@@ -87,7 +87,7 @@ jobs:
 
   contracts:
     name: Affected integration
-    if: github.event_name != 'pull_request' || (github.head_ref != 'changeset-release/main' && !startsWith(github.head_ref, 'release/v'))
+    if: github.event_name != 'pull_request' || (github.head_ref != 'release/next' && !startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -119,7 +119,7 @@ jobs:
         run: pnpm run test:affected
 
   build:
-    if: github.event_name != 'pull_request' || (github.head_ref != 'changeset-release/main' && !startsWith(github.head_ref, 'release/v'))
+    if: github.event_name != 'pull_request' || (github.head_ref != 'release/next' && !startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -190,7 +190,7 @@ jobs:
 
   package-validation:
     name: Affected package artifacts (Node 22.x)
-    if: github.event_name != 'pull_request' || (github.head_ref != 'changeset-release/main' && !startsWith(github.head_ref, 'release/v'))
+    if: github.event_name != 'pull_request' || (github.head_ref != 'release/next' && !startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -267,7 +267,7 @@ jobs:
 
   release-candidate:
     name: Full release candidate
-    if: github.event_name == 'pull_request' && (github.head_ref == 'changeset-release/main' || startsWith(github.head_ref, 'release/v'))
+    if: github.event_name == 'pull_request' && (github.head_ref == 'release/next' || startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 40
 
@@ -336,7 +336,7 @@ jobs:
 
   release-node24:
     name: Release compatibility (Node 24.x)
-    if: github.event_name == 'pull_request' && (github.head_ref == 'changeset-release/main' || startsWith(github.head_ref, 'release/v'))
+    if: github.event_name == 'pull_request' && (github.head_ref == 'release/next' || startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
 

@@ -26,7 +26,7 @@ const fromBranch = (branch: string): ReleaseSource => ({
 })
 
 describe('release source authorization', () => {
-  test.each(['release/v3.6.0', 'changeset-release/main'])('accepts merged versioned release from %s', branch => {
+  test.each(['release/v3.6.0', 'release/next'])('accepts merged versioned release from %s', branch => {
     expect(() => {
       validateReleaseSource(fromBranch(branch))
     }).not.toThrow()
@@ -38,9 +38,9 @@ describe('release source authorization', () => {
     }).toThrow('must match the stable Basic package version')
   })
 
-  test('preserves independent package releases on the generated Changesets branch', () => {
+  test('preserves independent package releases on the release/next branch', () => {
     expect(() => {
-      validateReleaseSource({ ...fromBranch('changeset-release/main'), previousVersion: '3.6.0' })
+      validateReleaseSource({ ...fromBranch('release/next'), previousVersion: '3.6.0' })
     }).not.toThrow()
   })
 

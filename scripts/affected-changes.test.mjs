@@ -13,7 +13,7 @@ test('uncertain history and full-validation events never become an empty selecti
     { GITHUB_EVENT_NAME: 'push' },
     { GITHUB_EVENT_NAME: 'workflow_dispatch' },
     { GITHUB_HEAD_REF: 'release/v3.6.2' },
-    { GITHUB_HEAD_REF: 'changeset-release/main' }
+    { GITHUB_HEAD_REF: 'release/next' }
   ]) assert.equal(readChangedFiles({ base: 'HEAD', env }), null)
 
   assert.equal(readChangedFiles({ base: 'missing-revision', env: {} }), null)

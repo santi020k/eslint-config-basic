@@ -52,7 +52,7 @@ describe('documentation deployment source', () => {
 describe('documentation deployment deduplication', () => {
   const push = { commit: merged, eventName: 'push', pullRequests: [pullRequest], repository }
 
-  test.each(['release/v3.6.0', 'changeset-release/main'])('leaves the merge of %s to the Release workflow', ref => {
+  test.each(['release/v3.6.0', 'release/next'])('leaves the merge of %s to the Release workflow', ref => {
     const pullRequests = [{ ...pullRequest, head: { ...pullRequest.head, ref } }]
 
     expect(isReleaseMergePush({ ...push, pullRequests })).toBe(true)

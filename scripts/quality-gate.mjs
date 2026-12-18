@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 const requiresWindows = (eventName, release, windows) => eventName !== 'pull_request' || release || windows === 'true'
 
 export const verifyGate = (results, eventName, headRef) => {
-  const release = eventName === 'pull_request' && /^(release\/v|changeset-release\/main$)/u.test(headRef)
+  const release = eventName === 'pull_request' && /^(release\/v|release\/next$)/u.test(headRef)
   const windows = results.scope?.outputs?.windows
 
   assert.ok(['true', 'false'].includes(windows), 'Windows selection must be explicit')

@@ -86,7 +86,7 @@ Keep these under 100 words. Developers read package descriptions to confirm they
 
 ### In CHANGELOG.md
 
-Changesets generates these. When writing the changeset summary (`.changeset/*.md`), use present-tense imperative:
+`quality release version` generates these. When writing the change file summary (`.changeset/*.md`), use present-tense imperative:
 
 ```
 Add Hono framework support with runtime-aware rules

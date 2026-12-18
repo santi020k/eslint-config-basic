@@ -114,7 +114,7 @@ pnpm run lint         # Build + zero-warning ESLint across the monorepo
 pnpm run lint:fix     # Fix lint issues
 pnpm run dev          # Watch mode
 pnpm run inspector    # Visual ESLint config inspector
-pnpm run changeset    # Create a changeset for your changes
+pnpm run changeset    # Create a change file (quality release add)
 ```
 
 ## Affected pull-request checks
@@ -214,7 +214,7 @@ pnpm run commit
     ```
 
 3. Write clear, descriptive commit messages following conventional commits.
-4. **Create a changeset** if your change affects published packages: `pnpm run changeset`. The changeset bot will flag missing changesets on your PR.
+4. **Create a change file** if your change affects published packages: `pnpm run changeset`, which runs `quality release add`. The Changeset Check workflow fails when a published package changed without one, and its summary shows what merging would release.
 5. Update documentation whenever you add or change public framework packages, optional integrations, or user-facing setup flows. This includes the relevant pages in `apps/docs/`, the root `README.md`, and package-level `README.md` files when applicable.
 6. Follow `apps/docs/DOCS_GOVERNANCE.md` for current docs vs `v1` archive policy when docs are touched.
 7. Follow the **TDD workflow**: write tests before implementation. See `.claude/skills/testing/SKILL.md`.

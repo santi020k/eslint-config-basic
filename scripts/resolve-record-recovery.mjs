@@ -7,7 +7,7 @@ export const resolveRecordRecoverySource = ({ repository, pullRequest }) => {
   const version = recoveryVersion(branch)
   const commit = pullRequest?.merge_commit_sha
 
-  if (!trusted || (!version && branch !== 'changeset-release/main') || !/^[\da-f]{40}$/.test(commit || '')) {
+  if (!trusted || (!version && branch !== 'release/next') || !/^[\da-f]{40}$/.test(commit || '')) {
     throw new Error('Recovery requires a trusted merged release PR.')
   }
 

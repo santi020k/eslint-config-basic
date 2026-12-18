@@ -1,6 +1,6 @@
 ---
 name: release
-description: Prepare Changesets release branches and follow the GitHub publishing and recovery workflow for @santi020k/eslint-config-basic.
+description: Prepare release branches with quality release and follow the GitHub publishing and recovery workflow for @santi020k/eslint-config-basic.
 ---
 
 # Release preparation and recovery
@@ -15,17 +15,18 @@ detailed publishing, recovery, provenance, and post-release verification process
 - Select the intended `release/v<stable-semver>` before branching. Inspect current
   refs and worktree ownership; reuse the intended active release or prepare a new
   one from up-to-date local `main`. Ask if the target version is ambiguous.
-- Add a Changeset for each meaningful public-package change with
-  `pnpm run changeset`. Public packages share a compatibility major but release
+- Add a change file for each meaningful public-package change with
+  `pnpm run changeset`, which runs `quality release add`. Public packages share a compatibility major but release
   minor and patch versions independently. Preserve `workspace:^` production
   references and valid dependency/peer ranges; coordinate affected packages for
   breaking family-wide changes.
-- Review `pnpm exec changeset status` and run `pnpm run check:full-release`
-  before consuming changesets. Include a Full patch whenever one of its direct
+- Review `quality release status` and run `pnpm run check:full-release`
+  before consuming change files. Include a Full patch whenever one of its direct
   dependencies is released so Full consumers receive the update.
 - On the selected release branch, consume the reviewed version plan with
-  `pnpm run version-packages`, refresh the lockfile with the declared pnpm version,
-  and run `pnpm run docs:sync-readmes`. Regenerate other affected documentation or
+  `pnpm run version-packages` (`quality release version`), which also refreshes the
+  lockfile, normalizes the changelogs, and syncs the docs changelog through the
+  `after_version` commands in `quality.yml`. Then run `pnpm run docs:sync-readmes`. Regenerate other affected documentation or
   schemas with their existing scripts. Never hand-edit generated changelogs.
 - The release branch version must equal Basic's prepared package version. Inspect
   and commit the focused implementation, versions, generated changelogs, lockfile,
@@ -71,6 +72,6 @@ If automation fails, follow the recovery guide: rerun the failed workflow at its
 original merged commit, or use the documented dispatch only when that commit is
 still `main` HEAD. Use **Recover release records** for missing historical records
 under its documented conditions. Do not fall back to local `pnpm run release` or
-`changeset publish`. Verify published artifacts, provenance, tag commits, consumer
+`quality release publish`. Verify published artifacts, provenance, tag commits, consumer
 behavior, and live documentation before declaring success or retiring release
 branches; remote cleanup also requires authorization.

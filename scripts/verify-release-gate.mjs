@@ -2,7 +2,7 @@ import { appendFileSync, readFileSync } from 'node:fs'
 import process from 'node:process'
 
 const isCommit = value => typeof value === 'string' && /^[a-f\d]{40}$/u.test(value)
-const isReleaseBranch = ref => ref === 'changeset-release/main' || (typeof ref === 'string' && ref.startsWith('release/v'))
+const isReleaseBranch = ref => ref === 'release/next' || (typeof ref === 'string' && ref.startsWith('release/v'))
 const unverified = reason => ({ verified: false, reason })
 
 const isSameRepositoryRelease = ({ base, head }, repository) => base?.ref === 'main' &&

@@ -62,6 +62,26 @@ tasks:
     working_directory: apps/docs
     required: true
     parser: santi-og-json
+# .github/workflows/prepare-release.yml keeps the release pull request on release/next up to date,
+# and .github/workflows/release.yml publishes it after the merge.
+release:
+  repository: santi020k/eslint-config-basic
+  workspace:
+    ignore:
+      - '@santi020k/eslint-config-tests'
+      - '@santi020k/playground'
+      - '@playground/*'
+  # Every package keeps its `{name}@{version}` tag. The release workflow adds Basic's umbrella
+  # v{version} release and moves the v3 tag that the GitHub Action follows.
+  after_version:
+    - command: pnpm
+      args: [install, --lockfile-only]
+    - command: node
+      args: [scripts/format-changelogs.mjs]
+    - command: node
+      args: [scripts/sync-docs-changelog.mjs]
+  # The release workflow builds and validates the versioned packages before it publishes.
+  before_publish: []
 hooks:
   commit-msg:
     steps:

@@ -16,8 +16,8 @@ describe('release record recovery source', () => {
     expect(resolveRecordRecoverySource({ repository, pullRequest })).toEqual({ commit: pullRequest.merge_commit_sha, version: '3.6.0' })
   })
 
-  test('supports independent Changesets releases without a Basic bump', () => {
-    expect(resolveRecordRecoverySource({ repository, pullRequest: { ...pullRequest, head: { ...pullRequest.head, ref: 'changeset-release/main' } } })).toEqual({ commit: pullRequest.merge_commit_sha, version: '' })
+  test('supports independent releases from release/next without a Basic bump', () => {
+    expect(resolveRecordRecoverySource({ repository, pullRequest: { ...pullRequest, head: { ...pullRequest.head, ref: 'release/next' } } })).toEqual({ commit: pullRequest.merge_commit_sha, version: '' })
   })
 
   test.each([

@@ -1,10 +1,12 @@
 # Release preparation and recovery
 
 Prepare releases on `release/v<stable-semver>` from current `main`, consume the
-Changesets version plan, and commit package versions, changelogs, lockfile updates,
-and migration notes together. The branch version must equal the Basic package
-version (for example, `release/v3.6.0` with Basic `3.6.0`). Existing
-`changeset-release/main` pull requests remain supported.
+pending change files with `pnpm run version-packages` (`quality release version`),
+and commit package versions, changelogs, lockfile updates, and migration notes
+together. The branch version must equal the Basic package version (for example,
+`release/v3.6.0` with Basic `3.6.0`). The `release/next` pull request that
+`quality release pr` keeps up to date after each merge to `main` remains supported;
+it waits while another `release/*` pull request is open.
 
 Before pushing, independently review the complete release diff and resolve each
 finding. Open the release pull request into `main` with validation results,
@@ -30,8 +32,10 @@ rerun the original run so recovery retains the intended SHA. Do not manually
 publish packages, recreate or move version tags, or roll versions backward.
 Fix an unrecoverable artifact with a new commit and version.
 
-If npm artifacts and immutable package tags exist but a package GitHub Release
-is missing, Changesets does not recreate it on retry. Run **Recover release
+A rerun of `quality release publish` at the original merged commit creates a
+missing tag or package GitHub Release and skips npm versions that are already
+published. If npm artifacts and immutable package tags exist but a package GitHub
+Release is missing for a release that Changesets published, run **Recover release
 records** on main with the original merged release PR number. It validates the
 trusted source, all npm provenance and package tags, and registry consumer
 behavior before creating only missing release records from the original
