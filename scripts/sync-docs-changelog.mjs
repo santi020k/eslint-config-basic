@@ -8,8 +8,10 @@ const targetPath = join(rootDir, 'apps/docs/src/content/docs/guide/changelog.md'
 try {
   const content = readFileSync(sourcePath, 'utf8')
 
+  // Starlight renders the frontmatter title as the page heading, and the docs build removes
+  // a repeated one, so the synchronized page carries none and both paths write the same file.
   const modifiedContent = content.replace(
-    /^# @santi020k\/eslint-config-basic/, '---\ntitle: "Changelog"\ndescription: "Release history for @santi020k/eslint-config-basic."\n---\n\n# Changelog'
+    /^# @santi020k\/eslint-config-basic/, '---\ntitle: "Changelog"\ndescription: "Release history for @santi020k/eslint-config-basic."\n---'
   )
 
   writeFileSync(targetPath, modifiedContent, 'utf8')
