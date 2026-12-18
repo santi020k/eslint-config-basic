@@ -1,8 +1,10 @@
 name: Regenerate docs baselines
 
+# The docs build job runs on Ubuntu ARM, so its screenshot baselines must come from that
+# runner. Run this on a branch after an intended visual change, download the artifact, and
+# commit the *-linux.png files it holds next to the macOS ones.
 on:
-  push:
-    branches: [codex/eslint-linux-visuals]
+  workflow_dispatch: {}
 
 permissions:
   contents: read
@@ -13,6 +15,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: santi020k/quality/actions/setup-pnpm@c3a3c411e08ff7610af1a2b8974611afa66183a3 # v4.0.1
         with:
           node-version-file: .nvmrc
@@ -27,5 +31,5 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: docs-visual-baselines-linux
-          retention-days: 1
+          retention-days: 7
           path: apps/docs/tests/visual.spec.ts-snapshots/*-linux.png
