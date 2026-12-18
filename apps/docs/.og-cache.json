@@ -322,7 +322,7 @@
     "index.webp": {
       "baseDirectory": "public/og",
       "digest": "5c55b2169d81b52ccfc10d9ce6e39936c254588d26388674d4f4f3af907a908d",
-      "fingerprint": "f0e23923e35b5eb5fbe53f46ae1df09a1b51576b1203627063f3a013bb3fa0fa",
+      "fingerprint": "fc3f41c49b18fa8a456145810ae682eeb25046d91dac1ce4e3899b8b03db65de",
       "output": "index.webp"
     },
     "packages--basic.webp": {
@@ -982,7 +982,7 @@
     "v2.webp": {
       "baseDirectory": "public/og",
       "digest": "0f2d7a1ea3165fb4fbf6b52377803de28bf9f5b63ccdcbd06bdcf66b3fb9016e",
-      "fingerprint": "e23bbc6af1eb0aef99a898be7544340f11395c378184cf3294baebdcab1e89c1",
+      "fingerprint": "fb3f91156a59ceb1718cb2091e1d1de26af15bf1edfe93619e3a99b98a12dfff",
       "output": "v2.webp"
     },
     "v2--packages--basic.webp": {

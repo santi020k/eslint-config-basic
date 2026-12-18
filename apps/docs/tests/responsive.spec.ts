@@ -124,7 +124,8 @@ test.describe('Responsive page health', () => {
 
     await expect(visiblePanel.locator('pre')).toHaveCSS('margin-top', '0px')
 
-    expect((await copyButton.boundingBox())?.width).toBeLessThan(32)
+    // Lumen 6 sizes the copy button to its 2rem minimum target; Starlight content must not widen it.
+    expect((await copyButton.boundingBox())?.width).toBeLessThanOrEqual(32)
 
     await expect(copyButton.locator('.ui-code__copy-icon')).toBeVisible()
 

@@ -75,6 +75,8 @@
 :root[data-theme='dark'] {
   /* Lumen uses accent as foreground text on selected brand-soft surfaces. */
   --accent: 264 90% 76%;
+  /* Lumen 6 pairs its light graphite dark-mode actions with dark text; the brand stays violet here. */
+  --on-brand: 0 0% 100%;
   --s2k-link: var(--accent);
   --s2k-shadow: 260 40% 4%;
   --ui-shadow-sm: 0 1px 2px hsl(var(--s2k-shadow) / 0.18);

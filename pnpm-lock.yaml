@@ -493,8 +493,8 @@ importers:
   apps/docs:
     dependencies:
       '@santi020k/lumen-astro':
-        specifier: 4.1.0
-        version: 4.1.0(astro@7.4.12(@astrojs/markdown-remark@7.3.5)(@types/node@26.6.6)(aws4fetch@1.0.20)(db0@0.3.4(@electric-sql/pglite@0.4.3)(@libsql/client@0.17.4)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261104.1)(@electric-sql/pglite@0.4.3)(@libsql/client@0.17.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(@typescript/typescript6@6.0.2)(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(magicast@0.5.5)(react-dom@19.3.0(react@19.3.1))(react@19.3.1)))(@types/pg@8.6.1)(mysql2@3.24.4(@types/node@26.6.6))(postgres@3.4.7)(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(magicast@0.5.5)(react-dom@19.3.0(react@19.3.1))(react@19.3.1)))(mysql2@3.24.4(@types/node@26.6.6)))(esbuild@0.28.2)(ioredis@5.11.1)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(react@19.3.1)
+        specifier: 6.1.0
+        version: 6.1.0(astro@7.4.12(@astrojs/markdown-remark@7.3.5)(@types/node@26.6.6)(aws4fetch@1.0.20)(db0@0.3.4(@electric-sql/pglite@0.4.3)(@libsql/client@0.17.4)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261104.1)(@electric-sql/pglite@0.4.3)(@libsql/client@0.17.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(@typescript/typescript6@6.0.2)(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(magicast@0.5.5)(react-dom@19.3.0(react@19.3.1))(react@19.3.1)))(@types/pg@8.6.1)(mysql2@3.24.4(@types/node@26.6.6))(postgres@3.4.7)(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(magicast@0.5.5)(react-dom@19.3.0(react@19.3.1))(react@19.3.1)))(mysql2@3.24.4(@types/node@26.6.6)))(esbuild@0.28.2)(ioredis@5.11.1)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))
       '@santi020k/theme':
         specifier: 2.0.1
         version: 2.0.1
@@ -4521,8 +4521,8 @@ packages:
   '@loaderkit/resolve@1.0.6':
     resolution: {integrity: sha512-G8FdIoF5CypfwmD9rl8BXod5HDn8JqB0CCNBXDTaRZ+yRYhARrrSToX1zg1zy9jX3zLqigsELwhT4gNtkdQAUg==}
 
-  '@lucide/icons@1.68.0':
-    resolution: {integrity: sha512-I9ah5MVsL5ma91LRJQVQQFONRtMccyi/A/N7BFp3m6klWgJR3xXduOk2IKsE9KRYR7Zq1O5cdI49B+AS+GXMqA==}
+  '@lucide/icons@1.94.0':
+    resolution: {integrity: sha512-/WwuKuKFuzygV0fozlnOh7cpGu0+hV9yiEGrBtuEHnf+Cy8zVfJqMwIYyBIOnyFO3cMvQ/ZDuDJY0a4f97ZtAA==}
 
   '@lukeed/csprng@1.1.0':
     resolution: {integrity: sha512-Z7C/xXCiGWsg0KuKsHTKJxbWhpI3Vs5GwLfOean7MGyVFGqdRgBbAjOCh6u4bbjPc/8MJ2pZmK/0DLdCbivLDA==}
@@ -6131,30 +6131,19 @@ packages:
     peerDependencies:
       eslint: ^10.0.0
 
-  '@santi020k/lumen-astro@4.1.0':
-    resolution: {integrity: sha512-UCJhutjl8rmxSofNIJcNfUz4dA40PzVtSd/YPZ8ZhJkzPi8Eap2HEqFU2xxIRLyHwZM3DpksRV7I7Yy5Wkg5LQ==}
+  '@santi020k/lumen-astro@6.1.0':
+    resolution: {integrity: sha512-S6TGEeAq5Wmo904b2b9yqt3VLdo70Uk7Q6qmNm2+wF7IyZihNjEx8rE33yQUmBXRhPBdjLP6anaAa+ApDiNtdQ==}
     engines: {node: '>=22.12.0'}
-    hasBin: true
     peerDependencies:
       astro: '>=5'
 
-  '@santi020k/lumen-core@4.4.0':
-    resolution: {integrity: sha512-z0SkzDCktTgm3W4ff60TDiBCItdiPRTfg56mhkLjWFWid7UnsUpr1uZTxl6deQtrKEUhiobacEhvX1UXKLOyOg==}
+  '@santi020k/lumen-core@6.1.0':
+    resolution: {integrity: sha512-63t2jahGSF9m6np7P4o7MJwUCM2Lx9uyKbvYuBFtxwegV1kSwvyJVnFieoRvnInhvZI9RQMSchjaZHI7Ub3r6g==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@rive-app/canvas': ^2.44.0
     peerDependenciesMeta:
       '@rive-app/canvas':
-        optional: true
-
-  '@santi020k/lumen@4.4.0':
-    resolution: {integrity: sha512-hzX58CcwupMHGVl6nl+W9SGmM+ToYWweEIzQAJXgBnVdRNieumX+2iD8xdyIXWcDdwDzZoCdtdQhiy/Z/FmFkQ==}
-    engines: {node: '>=22.12.0'}
-    hasBin: true
-    peerDependencies:
-      react: '>=19'
-    peerDependenciesMeta:
-      react:
         optional: true
 
   '@santi020k/minimatch-optimization-guard@file:vendor/minimatch/santi020k-minimatch-optimization-guard-10.2.6-santi.1.tgz':
@@ -10544,6 +10533,9 @@ packages:
 
   libphonenumber-js@1.13.15:
     resolution: {integrity: sha512-AHdhEQeDFEJ4GKDAQ9AwxChy+v2kUILUB3TGQRpkXMkWePjXTU/WQEzWVQoIx/Gz8fE73Wr5SEuZCy2vk8jrMQ==}
+
+  libphonenumber-js@1.13.19:
+    resolution: {integrity: sha512-8M4x3urCocM+QsOy5jX4GQkWFBMCBQEw9GUO8ydnWmeiZhRV9cRLFAnDR/dkwEnlJWNGfe8sBL2/xaAiOf4yNw==}
 
   libsql@0.5.29:
     resolution: {integrity: sha512-8lMP8iMgiBzzoNbAPQ59qdVcj6UaE/Vnm+fiwX4doX4Narook0a4GPKWBEv+CR8a1OwbfkgL18uBfBjWdF0Fzg==}
@@ -15952,7 +15944,7 @@ snapshots:
     dependencies:
       '@braidai/lang': 1.1.2
 
-  '@lucide/icons@1.68.0': {}
+  '@lucide/icons@1.94.0': {}
 
   '@lukeed/csprng@1.1.0': {}
 
@@ -17108,7 +17100,7 @@ snapshots:
     dependencies:
       '@santi020k/eslint-plugin-astro-doctor': 2.0.0(eslint@10.12.0(jiti@2.7.0)(supports-color@8.1.1))
       '@typescript-eslint/parser': 8.72.1(eslint@10.12.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
-      astro-eslint-parser: 3.2.0
+      astro-eslint-parser: 3.2.0(supports-color@8.1.1)
       confbox: 0.3.2
       diff: 9.0.0
       es-module-lexer: 3.0.5
@@ -17145,7 +17137,7 @@ snapshots:
   '@santi020k/eslint-plugin-astro-doctor@2.0.0(eslint-plugin-jsx-a11y@6.10.2(eslint@10.14.0(jiti@2.7.0)))(eslint@10.14.0(jiti@2.7.0))(typescript-eslint@8.72.1(@typescript/typescript6@6.0.2)(eslint@10.14.0(jiti@2.7.0)))':
     dependencies:
       '@typescript-eslint/parser': 8.72.1(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3)
-      astro-eslint-parser: 3.2.0
+      astro-eslint-parser: 3.2.0(supports-color@8.1.1)
       eslint: 10.14.0(jiti@2.7.0)
       eslint-plugin-astro: 3.2.3(@typescript-eslint/parser@8.72.1(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3))(eslint-plugin-jsx-a11y@6.10.2(eslint@10.14.0(jiti@2.7.0)))(eslint@10.14.0(jiti@2.7.0))(typescript-eslint@8.72.1(@typescript/typescript6@6.0.2)(eslint@10.14.0(jiti@2.7.0)))
       typescript: 6.0.3
@@ -17158,7 +17150,7 @@ snapshots:
   '@santi020k/eslint-plugin-astro-doctor@2.0.0(eslint@10.12.0(jiti@2.7.0)(supports-color@8.1.1))':
     dependencies:
       '@typescript-eslint/parser': 8.72.1(eslint@10.12.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
-      astro-eslint-parser: 3.2.0
+      astro-eslint-parser: 3.2.0(supports-color@8.1.1)
       eslint: 10.12.0(jiti@2.7.0)(supports-color@8.1.1)
       eslint-plugin-astro: 3.2.3(@typescript-eslint/parser@8.72.1(eslint@10.12.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3))(eslint@10.12.0(jiti@2.7.0)(supports-color@8.1.1))
       typescript: 6.0.3
@@ -17168,30 +17160,18 @@ snapshots:
       - supports-color
       - typescript-eslint
 
-  '@santi020k/lumen-astro@4.1.0(astro@7.4.12(@astrojs/markdown-remark@7.3.5)(@types/node@26.6.6)(aws4fetch@1.0.20)(db0@0.3.4(@electric-sql/pglite@0.4.3)(@libsql/client@0.17.4)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261104.1)(@electric-sql/pglite@0.4.3)(@libsql/client@0.17.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(@typescript/typescript6@6.0.2)(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(magicast@0.5.5)(react-dom@19.3.0(react@19.3.1))(react@19.3.1)))(@types/pg@8.6.1)(mysql2@3.24.4(@types/node@26.6.6))(postgres@3.4.7)(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(magicast@0.5.5)(react-dom@19.3.0(react@19.3.1))(react@19.3.1)))(mysql2@3.24.4(@types/node@26.6.6)))(esbuild@0.28.2)(ioredis@5.11.1)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))(react@19.3.1)':
+  '@santi020k/lumen-astro@6.1.0(astro@7.4.12(@astrojs/markdown-remark@7.3.5)(@types/node@26.6.6)(aws4fetch@1.0.20)(db0@0.3.4(@electric-sql/pglite@0.4.3)(@libsql/client@0.17.4)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261104.1)(@electric-sql/pglite@0.4.3)(@libsql/client@0.17.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(@typescript/typescript6@6.0.2)(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(magicast@0.5.5)(react-dom@19.3.0(react@19.3.1))(react@19.3.1)))(@types/pg@8.6.1)(mysql2@3.24.4(@types/node@26.6.6))(postgres@3.4.7)(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(magicast@0.5.5)(react-dom@19.3.0(react@19.3.1))(react@19.3.1)))(mysql2@3.24.4(@types/node@26.6.6)))(esbuild@0.28.2)(ioredis@5.11.1)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))':
     dependencies:
-      '@santi020k/lumen': 4.4.0(react@19.3.1)
-      '@santi020k/lumen-core': 4.4.0
+      '@santi020k/lumen-core': 6.1.0
       astro: 7.4.12(@astrojs/markdown-remark@7.3.5)(@types/node@26.6.6)(aws4fetch@1.0.20)(db0@0.3.4(@electric-sql/pglite@0.4.3)(@libsql/client@0.17.4)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261104.1)(@electric-sql/pglite@0.4.3)(@libsql/client@0.17.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(@typescript/typescript6@6.0.2)(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(magicast@0.5.5)(react-dom@19.3.0(react@19.3.1))(react@19.3.1)))(@types/pg@8.6.1)(mysql2@3.24.4(@types/node@26.6.6))(postgres@3.4.7)(prisma@7.10.1(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@typescript/typescript6@6.0.2)(magicast@0.5.5)(react-dom@19.3.0(react@19.3.1))(react@19.3.1)))(mysql2@3.24.4(@types/node@26.6.6)))(esbuild@0.28.2)(ioredis@5.11.1)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1)
       uqr: 0.1.3
     transitivePeerDependencies:
       - '@rive-app/canvas'
-      - react
 
-  '@santi020k/lumen-core@4.4.0':
+  '@santi020k/lumen-core@6.1.0':
     dependencies:
-      '@lucide/icons': 1.68.0
-      libphonenumber-js: 1.13.15
-
-  '@santi020k/lumen@4.4.0(react@19.3.1)':
-    dependencies:
-      '@santi020k/lumen-core': 4.4.0
-      semver: 7.8.6
-      typescript: 6.0.3
-    optionalDependencies:
-      react: 19.3.1
-    transitivePeerDependencies:
-      - '@rive-app/canvas'
+      '@lucide/icons': 1.94.0
+      libphonenumber-js: 1.13.19
 
   '@santi020k/minimatch-optimization-guard@file:vendor/minimatch/santi020k-minimatch-optimization-guard-10.2.6-santi.1.tgz':
     dependencies:
@@ -18602,7 +18582,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  astro-eslint-parser@3.2.0:
+  astro-eslint-parser@3.2.0(supports-color@8.1.1):
     dependencies:
       '@astrojs/compiler-rs': 0.5.2
       '@typescript-eslint/scope-manager': 8.72.1
@@ -20125,7 +20105,7 @@ snapshots:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.12.0(jiti@2.7.0)(supports-color@8.1.1))
       '@jridgewell/sourcemap-codec': 1.6.0
       '@typescript-eslint/types': 8.72.1
-      astro-eslint-parser: 3.2.0
+      astro-eslint-parser: 3.2.0(supports-color@8.1.1)
       eslint: 10.12.0(jiti@2.7.0)(supports-color@8.1.1)
       espree: 11.2.0
       globals: 17.14.0
@@ -20142,7 +20122,7 @@ snapshots:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.14.0(jiti@2.7.0))
       '@jridgewell/sourcemap-codec': 1.6.0
       '@typescript-eslint/types': 8.72.1
-      astro-eslint-parser: 3.2.0
+      astro-eslint-parser: 3.2.0(supports-color@8.1.1)
       eslint: 10.14.0(jiti@2.7.0)
       espree: 11.2.0
       globals: 17.14.0
@@ -22406,6 +22386,8 @@ snapshots:
       type-check: 0.4.0
 
   libphonenumber-js@1.13.15: {}
+
+  libphonenumber-js@1.13.19: {}
 
   libsql@0.5.29:
     dependencies:
