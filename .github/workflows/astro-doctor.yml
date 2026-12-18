@@ -25,7 +25,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: santi020k/astro-doctor@main
+      - uses: santi020k/astro-doctor@49c118c4498b8c94b4ea7193e53719cad418c6fe # v2.0.0
         with:
           working-directory: apps/docs
           fail-on: error

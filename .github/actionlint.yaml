@@ -1,0 +1,6 @@
+# GitHub accepts `concurrency.queue`, which queues deployments instead of cancelling the pending one.
+# actionlint 1.7.12 does not know the key yet; remove this once a release does.
+paths:
+  .github/workflows/**/*.yml:
+    ignore:
+      - 'unexpected key "queue" for "concurrency" section'

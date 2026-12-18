@@ -1,4 +1,3 @@
-# cspell:words tlsv
 name: CI
 
 on:
@@ -16,18 +15,15 @@ concurrency:
 
 jobs:
   impact-plan:
-    name: Quality v2 impact plan (shadow)
+    name: Quality impact plan (shadow)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - name: Install published Quality v2
-        run: |
-          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error https://raw.githubusercontent.com/santi020k/quality/ff490e9efbd5fdfbdb1e6c404f1741d04c57f585/install.sh -o "$RUNNER_TEMP/install-quality.sh"
-          QUALITY_INSTALL_DIR="$RUNNER_TEMP/quality-bin" sh "$RUNNER_TEMP/install-quality.sh" santi020k/quality v2.0.0
-          echo "$RUNNER_TEMP/quality-bin" >> "$GITHUB_PATH"
+      - name: Install the pinned Quality CLI
+        uses: ./.github/actions/setup-quality
       - name: Test conservative policy and gate
         run: node --test scripts/quality-impact.node-test.mjs
       - name: Record source-only plan
