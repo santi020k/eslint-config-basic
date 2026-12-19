@@ -47,6 +47,7 @@ words = [
     "vdom",
     "virtuals",
     "weakref",
+    "satteri",
 ]
 
 [files]
