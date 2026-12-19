@@ -167,9 +167,9 @@ describe('Edge-Case & Conflict Tests (#6)', () => {
       tools: []
     })
 
-    expect(getEffectiveRuleValue(config as Record<string, unknown>[], 'react/jsx-no-undef')).toBe('off')
+    expect(getEffectiveRuleValue(config, 'react/jsx-no-undef')).toBe('off')
 
-    expect(getEffectiveRuleValue(config as Record<string, unknown>[], '@stylistic/comma-dangle')).toEqual(['warn', 'never'])
+    expect(getEffectiveRuleValue(config, '@stylistic/comma-dangle')).toEqual(['warn', 'never'])
   })
 
   test('should apply Astro parser and rule workarounds through the framework factory', async () => {
@@ -179,10 +179,10 @@ describe('Edge-Case & Conflict Tests (#6)', () => {
       typescript: true
     })
 
-    expect(getEffectiveRuleValue(config as Record<string, unknown>[], '@typescript-eslint/no-unsafe-return')).toBe('off')
-    expect(getEffectiveRuleValue(config as Record<string, unknown>[], '@typescript-eslint/no-unnecessary-condition'))
+    expect(getEffectiveRuleValue(config, '@typescript-eslint/no-unsafe-return')).toBe('off')
+    expect(getEffectiveRuleValue(config, '@typescript-eslint/no-unnecessary-condition'))
       .toBe('off')
-    expect(getEffectiveRuleValue(config as Record<string, unknown>[], '@stylistic/jsx-indent-props')).toBe('off')
+    expect(getEffectiveRuleValue(config, '@stylistic/jsx-indent-props')).toBe('off')
   })
 
   test('should forward a project-scoped tsconfigRootDir to the bundled Astro parser config', async () => {

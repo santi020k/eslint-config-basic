@@ -8,7 +8,7 @@ description: Local development setup, commands, structure, and validation workfl
 ```bash
 # Enable corepack and use pnpm
 corepack enable
-corepack use pnpm@11.6.0
+corepack use pnpm@12.30.1
 
 # Install dependencies
 pnpm install

@@ -111,7 +111,7 @@ describe('defineConfig Function', () => {
 
     expect(config.length).toBeGreaterThan(0)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-react')
+    expect(extractConfigNames(config)).toContain('mock-react')
   })
 
   test('should return config with Next when next and react frameworks are specified', async () => {
@@ -126,7 +126,7 @@ describe('defineConfig Function', () => {
 
     expect(config.length).toBeGreaterThan(0)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-next')
+    expect(extractConfigNames(config)).toContain('mock-next')
   })
 
   test('does not mutate framework options while adding implicit React', async () => {
@@ -183,7 +183,7 @@ describe('defineConfig Function', () => {
 
     expect(config.length).toBeGreaterThan(0)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-nest')
+    expect(extractConfigNames(config)).toContain('mock-nest')
   })
 
   test('should return config with Hono when hono framework is specified', async () => {
@@ -195,7 +195,7 @@ describe('defineConfig Function', () => {
 
     expect(config.length).toBeGreaterThan(0)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-hono')
+    expect(extractConfigNames(config)).toContain('mock-hono')
   })
 
   test('should return config with Vue when vue framework is specified', async () => {
@@ -207,7 +207,7 @@ describe('defineConfig Function', () => {
 
     expect(config.length).toBeGreaterThan(0)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-vue')
+    expect(extractConfigNames(config)).toContain('mock-vue')
   })
 
   test('should include gitignore by default', async () => {
@@ -334,7 +334,7 @@ describe('defineConfig Function', () => {
 
     expect(config.length).toBeGreaterThan(0)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-react')
+    expect(extractConfigNames(config)).toContain('mock-react')
   })
 
   test('should handle integrations', async () => {
@@ -956,7 +956,7 @@ describe('Framework Composition — remaining frameworks', () => {
 
     expect(Array.isArray(config)).toBe(true)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-astro')
+    expect(extractConfigNames(config)).toContain('mock-astro')
   })
 
   test('should return config with Expo when expo framework is specified', async () => {
@@ -970,7 +970,7 @@ describe('Framework Composition — remaining frameworks', () => {
 
     expect(Array.isArray(config)).toBe(true)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-expo')
+    expect(extractConfigNames(config)).toContain('mock-expo')
   })
 
   test('should return config with Svelte when svelte framework is specified', async () => {
@@ -980,7 +980,7 @@ describe('Framework Composition — remaining frameworks', () => {
 
     expect(Array.isArray(config)).toBe(true)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-svelte')
+    expect(extractConfigNames(config)).toContain('mock-svelte')
   })
 
   test('should return config with Solid when solid framework is specified', async () => {
@@ -990,7 +990,7 @@ describe('Framework Composition — remaining frameworks', () => {
 
     expect(Array.isArray(config)).toBe(true)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-solid')
+    expect(extractConfigNames(config)).toContain('mock-solid')
   })
 
   test('should return config with Angular when angular framework is specified', async () => {
@@ -1000,7 +1000,7 @@ describe('Framework Composition — remaining frameworks', () => {
 
     expect(Array.isArray(config)).toBe(true)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-angular')
+    expect(extractConfigNames(config)).toContain('mock-angular')
   })
 
   test('should return config with Qwik when qwik framework is specified', async () => {
@@ -1010,7 +1010,7 @@ describe('Framework Composition — remaining frameworks', () => {
 
     expect(Array.isArray(config)).toBe(true)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-qwik')
+    expect(extractConfigNames(config)).toContain('mock-qwik')
   })
 
   test('should return config with React Router when react-router framework is specified', async () => {
@@ -1020,7 +1020,7 @@ describe('Framework Composition — remaining frameworks', () => {
 
     expect(Array.isArray(config)).toBe(true)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-remix')
+    expect(extractConfigNames(config)).toContain('mock-remix')
   })
 
   test('should return config with Lit when lit framework is specified', async () => {
@@ -1030,7 +1030,7 @@ describe('Framework Composition — remaining frameworks', () => {
 
     expect(Array.isArray(config)).toBe(true)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-lit')
+    expect(extractConfigNames(config)).toContain('mock-lit')
   })
 
   test('should return config with Nuxt when nuxt framework is specified', async () => {
@@ -1040,7 +1040,7 @@ describe('Framework Composition — remaining frameworks', () => {
 
     expect(Array.isArray(config)).toBe(true)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-nuxt')
+    expect(extractConfigNames(config)).toContain('mock-nuxt')
   })
 
   test('should return config with TanStack Start when tanstack-start framework is specified', async () => {
@@ -1050,7 +1050,7 @@ describe('Framework Composition — remaining frameworks', () => {
 
     expect(Array.isArray(config)).toBe(true)
 
-    expect(extractConfigNames(config as Record<string, unknown>[])).toContain('mock-tanstack-start')
+    expect(extractConfigNames(config)).toContain('mock-tanstack-start')
   })
 
   test('should handle all bundled frameworks combined', async () => {

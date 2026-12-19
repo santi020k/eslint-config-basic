@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import process from 'node:process'
 
@@ -20,6 +20,10 @@ const vendorDir = join(packageDir, 'dist/vendor')
 const rootModules = join(vendorDir, 'node_modules')
 const installed = new Map()
 const copiedSources = new Map()
+
+// tsup's clean removes files but keeps directories, and an empty directory left from an earlier
+// bundle shadows the package Node should resolve. Start the bundle from nothing.
+rmSync(vendorDir, { force: true, recursive: true })
 
 const nearestCopy = (name, modulesDir) => {
   let current = dirname(modulesDir)
