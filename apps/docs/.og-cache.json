@@ -16,13 +16,13 @@
     "api--reference--basic--src.webp": {
       "baseDirectory": "public/og",
       "digest": "917f964db1656dbbd1de80fd5fe17c8679ca385e008515b0db2953ba9fd133c2",
-      "fingerprint": "c8f858e2933e13d6af08795fb189f1e1f7c3d85cd9d00c399a3f6189061fe895",
+      "fingerprint": "6d00600e072e43e579b2a41d9d2013a036ad7a14234ca90fad86057393469fa2",
       "output": "api--reference--basic--src.webp"
     },
     "api--reference--core--src.webp": {
       "baseDirectory": "public/og",
       "digest": "f2e374449609a3f4e60ec18f43ecfb6f15e320b5bc7eae31e2e07458d7d29c93",
-      "fingerprint": "f158bac5ce5058f5771951094f72cd9ad239385c871fca1c6e1e90a09c7b18e3",
+      "fingerprint": "e0a43e375e55da587b114ec04360902ff37d5e4073da866588e559a4a43969e7",
       "output": "api--reference--core--src.webp"
     },
     "api--reference--expo--src.webp": {
@@ -64,7 +64,7 @@
     "api--reference--typescript--src.webp": {
       "baseDirectory": "public/og",
       "digest": "317e9d77cc823a519edae98a2d4f931ccfee71febfde42234deb4d5dd416138c",
-      "fingerprint": "3198b2ff20f94bc67d63913d06d18cdf879a1b3cfa3ab07785d1ea6571e9c12b",
+      "fingerprint": "118e1a5b3e6ceac6b11e79667eef65886cd5b7df055af2714336f7c2ba9ffd99",
       "output": "api--reference--typescript--src.webp"
     },
     "frameworks--angular.webp": {
@@ -226,7 +226,7 @@
     "guide--configuration.webp": {
       "baseDirectory": "public/og",
       "digest": "6c41d100e80764bdcd38f926ddfad4a30ff09624dbe876f457db5c080e9b2335",
-      "fingerprint": "8ac85f7b89b647ce5e1145fc3bc985b87554767406bf30947519784297f22302",
+      "fingerprint": "aa27938ec13a4f201efceb7f735b4b4e0d6b6e634681f36cfcd962e26c7ec8df",
       "output": "guide--configuration.webp"
     },
     "guide--development.webp": {
@@ -370,7 +370,7 @@
     "tooling--extensions.webp": {
       "baseDirectory": "public/og",
       "digest": "7b3e4edd11efaf82e7d17565d173442943d3fc9a003eab63b267b437880a447d",
-      "fingerprint": "b55c29571aa0ad956beb989227dce62f64dfd408abcc91efdbe68c10e3d4ba5f",
+      "fingerprint": "9cae087fa066a3bd763afdb348fb93d30ae70a6f927f87cb47f7bc714ea0d8b9",
       "output": "tooling--extensions.webp"
     },
     "tooling--formats.webp": {
@@ -898,7 +898,7 @@
     "v2--guide--configuration.webp": {
       "baseDirectory": "public/og",
       "digest": "f3938183f5cfb4d64372e02bdad63ac9a72ea3330f99624db60194438839ef8c",
-      "fingerprint": "45475db092ad5c83789a3d946fa6419c1b6c002600589877e06cba98385af88a",
+      "fingerprint": "eebbe044b0a2519b9fa3fa989d70596b6e4daa79335fb502bde8fb5241839b86",
       "output": "v2--guide--configuration.webp"
     },
     "v2--guide--development.webp": {
@@ -988,7 +988,7 @@
     "v2--packages--basic.webp": {
       "baseDirectory": "public/og",
       "digest": "3b27d637a08d70e45b0d948a7190b8e5163f7016730eca98971fc3110b019da4",
-      "fingerprint": "3219eb72454087aae324749e280b16e3127188450c4d0eea5baee2d20bb13b99",
+      "fingerprint": "44a5dd174de463a85b0a56660efab572a2f4dbbb4910f2e8ea58178b57a92faa",
       "output": "v2--packages--basic.webp"
     },
     "v2--packages--core.webp": {
@@ -1024,7 +1024,7 @@
     "v2--tooling--extensions.webp": {
       "baseDirectory": "public/og",
       "digest": "dc174c963378b634b909d61a639930dff319fd5b8b8bb4fe9cf268dfe61481f0",
-      "fingerprint": "25bd2f8a8cb7a0833a4c86745fd058d63634aae28bb767b254a52ca30f4cb827",
+      "fingerprint": "bb6b8691248950052f05b60ff897725aec377182dcf180e91bb034f9fd757a4f",
       "output": "v2--tooling--extensions.webp"
     },
     "v2--tooling--formats.webp": {
