@@ -58,6 +58,25 @@ export const loadModule = async <T = unknown>(specifier: string): Promise<T> => 
   await dynamicImport(resolveSpecifier(specifier)) as T
 )
 
+const resolveImportSpecifier = (specifier: string): string => {
+  try {
+    return import.meta.resolve(specifier)
+  } catch {
+    return resolveSpecifier(specifier)
+  }
+}
+
+/**
+ * Loads a dual package through its ES module entry instead of its CommonJS one.
+ * A CommonJS build that require()s ES-only dependencies fails when another
+ * integration is importing those dependencies at the same time.
+ * @param specifier - The package to load
+ * @returns The package's module namespace
+ */
+export const loadEsModule = async <T = unknown>(specifier: string): Promise<T> => (
+  await dynamicImport(resolveImportSpecifier(specifier)) as T
+)
+
 /**
  * Keeps optional integrations import-safe for consumers that do not enable them.
  * @param name - The name of the integration
