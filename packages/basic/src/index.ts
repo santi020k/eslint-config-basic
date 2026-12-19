@@ -398,7 +398,8 @@ const resolveNextModeValue = (
   presetDefaults: Partial<EslintConfigOptions>,
   detected: EslintConfigOptions
 ): NextMode => resolveEnumValue(
-  Object.values(NextMode), options?.nextMode ?? presetDefaults.nextMode ?? detected.nextMode ?? NextMode.Pages
+  Object.values(NextMode),
+  options?.nextMode ?? presetDefaults.nextMode ?? detected.nextMode ?? NextMode.Pages
 )
 
 const resolveRuntimeValue = (
@@ -406,11 +407,13 @@ const resolveRuntimeValue = (
   presetDefaults: Partial<EslintConfigOptions>,
   detected: EslintConfigOptions,
   usePresetRuntime: boolean
-): Runtime => resolveEnumValue(Object.values(Runtime),
+): Runtime => resolveEnumValue(
+  Object.values(Runtime),
   options?.runtime ??
   (usePresetRuntime ? presetDefaults.runtime : undefined) ??
   detected.runtime ??
-  Runtime.Universal)
+  Runtime.Universal
+)
 
 const resolveSettingsValue = (
   options: EslintConfigOptions | undefined,
@@ -532,16 +535,32 @@ interface BuildConfigsParams {
 
 const buildEslintConfigs = async (params: BuildConfigsParams): Promise<FlatConfigArray> => {
   const {
-    astroOptions, defaultIgnores, gitignoreConfig, nextMode, resolvedFrameworks,
-    resolvedTypescript, rootDir, runtime, runtimeCoreConfig, tailwindOptions,
-    formatting, testingFiles, tsconfigRootDir, uniqueExtensions, uniqueFormats, uniqueLibraries,
-    uniqueTesting, uniqueTools, userIgnores
+    astroOptions,
+    defaultIgnores,
+    gitignoreConfig,
+    nextMode,
+    resolvedFrameworks,
+    resolvedTypescript,
+    rootDir,
+    runtime,
+    runtimeCoreConfig,
+    tailwindOptions,
+    formatting,
+    testingFiles,
+    tsconfigRootDir,
+    uniqueExtensions,
+    uniqueFormats,
+    uniqueLibraries,
+    uniqueTesting,
+    uniqueTools,
+    userIgnores
   } = params
 
   const { hasReact, hasSolid, hasSvelte, hasVue, typeChecked } = astroOptions
 
   const fw = await resolveEnabledFrameworks(
-    resolvedFrameworks, { hasReact, hasSolid, hasSvelte, hasVue, runtime, tsconfigRootDir, typeChecked }
+    resolvedFrameworks,
+    { hasReact, hasSolid, hasSvelte, hasVue, runtime, tsconfigRootDir, typeChecked }
   )
 
   const get = (name: string): FlatConfigArray => fw[name] ?? []
@@ -614,7 +633,11 @@ const buildEslintConfigs = async (params: BuildConfigsParams): Promise<FlatConfi
       []),
     ...withTestingCoexistence(applyTestingFileOverrides(
       await getIntegrationConfigs(
-        uniqueLibraries, uniqueTools, uniqueTesting, uniqueFormats, uniqueExtensions
+        uniqueLibraries,
+        uniqueTools,
+        uniqueTesting,
+        uniqueFormats,
+        uniqueExtensions
       ),
       testingFiles
     )),
@@ -871,7 +894,11 @@ const getConfigsParams = (
   const runtimeCoreConfig = runtime === Runtime.Universal ? coreConfig : createCoreConfig(runtime)
 
   const { defaultIgnores, gitignoreConfig, userIgnores } = buildIgnoresConfig(
-    useDefaultIgnores, useGeneratedCodeIgnores, useGitignore, options, rootDir
+    useDefaultIgnores,
+    useGeneratedCodeIgnores,
+    useGitignore,
+    options,
+    rootDir
   )
 
   return {
@@ -927,19 +954,37 @@ export const defineConfig: ConfigComposer = async function defineConfig(
   // detected/preset values. Destructuring defaults are skipped whenever the
   // option is provided, which silently turned 'merge' into 'replace'.
   const configuredExtensions = mergeOptionalBucket(
-    'extensions', detectedExtensions, presetDefaults.extensions, optExtensions, options, optionMergeStrategy
+    'extensions',
+    detectedExtensions,
+    presetDefaults.extensions,
+    optExtensions,
+    options,
+    optionMergeStrategy
   ).map(value => resolveEnumValue(OPTIONAL_BUCKETS.extensions, value))
 
   const formats = mergeOptionalBucket(
-    'formats', detectedFormats, presetDefaults.formats, optFormats, options, optionMergeStrategy
+    'formats',
+    detectedFormats,
+    presetDefaults.formats,
+    optFormats,
+    options,
+    optionMergeStrategy
   ).map(value => resolveEnumValue(OPTIONAL_BUCKETS.formats, value))
 
   const frameworks = mergeFrameworkOption(
-    frameworkDefaults, presetDefaults.frameworks, optFrameworks, optionMergeStrategy
+    frameworkDefaults,
+    presetDefaults.frameworks,
+    optFrameworks,
+    optionMergeStrategy
   )
 
   const libraries = mergeOptionalBucket(
-    'libraries', detectedLibraries, presetDefaults.libraries, optLibraries, options, optionMergeStrategy
+    'libraries',
+    detectedLibraries,
+    presetDefaults.libraries,
+    optLibraries,
+    options,
+    optionMergeStrategy
   ).map(value => resolveEnumValue(OPTIONAL_BUCKETS.libraries, value))
 
   const nextMode = resolveNextModeValue(options, presetDefaults, detected)
@@ -948,11 +993,21 @@ export const defineConfig: ConfigComposer = async function defineConfig(
   const strict = getStrictMode(optStrict, presetDefaults.strict)
 
   const testing = mergeOptionalBucket(
-    'testing', detectedTesting, presetDefaults.testing, optTesting, options, optionMergeStrategy
+    'testing',
+    detectedTesting,
+    presetDefaults.testing,
+    optTesting,
+    options,
+    optionMergeStrategy
   ).map(value => resolveEnumValue(OPTIONAL_BUCKETS.testing, value))
 
   const tools = mergeOptionalBucket(
-    'tools', detectedTools, presetDefaults.tools, optTools, options, optionMergeStrategy
+    'tools',
+    detectedTools,
+    presetDefaults.tools,
+    optTools,
+    options,
+    optionMergeStrategy
   ).map(value => resolveEnumValue(OPTIONAL_BUCKETS.tools, value))
 
   const typescript = resolveTypescriptValue(options, presetDefaults, detected)

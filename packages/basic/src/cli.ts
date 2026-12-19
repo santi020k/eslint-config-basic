@@ -23,7 +23,8 @@ import {
   detectPackageManager,
   findPnpmWorkspaceRoot,
   getCatalogPreference,
-  getCompatibleConfigVersion } from './cli-package-manager.js'
+  getCompatibleConfigVersion
+} from './cli-package-manager.js'
 import { handleExplainPreset } from './cli-preset.js'
 import {
   handleBaseline,

@@ -237,7 +237,8 @@ export default await defineConfig(
   {
     frameworks: { astro: true },
     typescript: true
-  }, {
+  },
+  {
     files: ['**/*.astro'],
     rules: {
       '@typescript-eslint/no-unsafe-return': 'off'
@@ -348,6 +349,23 @@ const { theme_ntp_background: themeBackground } = manifest
 over introducing a snake-case local identifier. If an external adapter requires
 an exceptional local binding too, use a source-level directive with a short
 schema-specific justification instead of disabling the rule project-wide.
+
+Arrays, objects, call arguments, parameters, named imports and type lists
+follow `@stylistic/list-style`. Keep the items next to the opening bracket, or
+put each item and the closing bracket on its own line:
+
+```js
+call(first, second)
+
+call(
+  first,
+  second
+)
+```
+
+A list that wraps only some of its items, such as `call(first,` followed by
+`second)` on the next line, is reported. `--fix` joins or splits it. Single-line
+braces keep their inner spaces, and other brackets have none.
 
 When an arrow function's concise body is too long for one line, wrap the
 expression in parentheses rather than changing it to a return-only block:

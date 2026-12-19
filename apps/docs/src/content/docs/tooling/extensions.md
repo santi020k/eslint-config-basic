@@ -33,7 +33,11 @@ import { defineConfig, Extension } from '@santi020k/eslint-config-basic'
 
 export default await defineConfig({
   extensions: [
-    Extension.Unicorn, Extension.Security, Extension.Perfectionist, Extension.BestPractices, Extension.Boundaries
+    Extension.Unicorn,
+    Extension.Security,
+    Extension.Perfectionist,
+    Extension.BestPractices,
+    Extension.Boundaries
   ]
 })
 ```

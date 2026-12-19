@@ -49,10 +49,14 @@ describe('Integration Tests', () => {
         typescript: false
       })
       const legacyResults = await lintText(
-        'export const isClient = process.client\n', config, 'nuxt-environment.js'
+        'export const isClient = process.client\n',
+        config,
+        'nuxt-environment.js'
       )
       const correctedResults = await lintText(
-        'export const isClient = import.meta.client\n', config, 'nuxt-environment.js'
+        'export const isClient = import.meta.client\n',
+        config,
+        'nuxt-environment.js'
       )
 
       expect(legacyResults.flatMap(result => result.messages).map(message => message.ruleId))

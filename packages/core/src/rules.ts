@@ -147,13 +147,10 @@ export const groups = createImportGroups()
 // ─── Rules ────────────────────────────────────────────────────────────────────
 
 export const rules: TSESLint.Linter.RulesRecord = {
-  '@stylistic/array-element-newline': ['warn', 'consistent'],
   '@stylistic/arrow-parens': ['warn', 'as-needed'],
   '@stylistic/brace-style': ['warn', '1tbs'],
   '@stylistic/comma-dangle': ['warn', 'never'],
   '@stylistic/dot-location': ['warn', 'property'],
-  '@stylistic/function-call-argument-newline': ['warn', 'consistent'],
-  '@stylistic/function-paren-newline': ['warn', 'consistent'],
   '@stylistic/implicit-arrow-linebreak': 'warn',
   '@stylistic/indent': ['warn', 2],
   '@stylistic/lines-around-comment': ['warn', {
@@ -163,6 +160,12 @@ export const rules: TSESLint.Linter.RulesRecord = {
     // blank line can conflict with variable-declaration padding rules.
     ignorePattern: '^\\*'
   }],
+  // Stylistic 6 replaces array-element-newline, function-call-argument-newline,
+  // function-paren-newline, object-curly-spacing and object-property-newline with
+  // list-style. A bracketed list either hugs its brackets, with no line break between
+  // the brackets and the items, or puts each item and the closing token on its own line.
+  // Single-line braces keep inner spaces; other brackets keep none.
+  '@stylistic/list-style': 'warn',
   '@stylistic/max-len': [
     'warn',
     {
@@ -198,11 +201,6 @@ export const rules: TSESLint.Linter.RulesRecord = {
   '@stylistic/no-extra-parens': 'off',
   '@stylistic/no-extra-semi': 'off',
   '@stylistic/no-multi-spaces': 'off',
-  '@stylistic/object-curly-spacing': ['warn', 'always'],
-  '@stylistic/object-property-newline': [
-    'warn',
-    { allowAllPropertiesOnSameLine: true }
-  ],
   '@stylistic/operator-linebreak': ['warn', 'after'],
   '@stylistic/padded-blocks': ['warn', 'never'],
   '@stylistic/padding-line-between-statements': [

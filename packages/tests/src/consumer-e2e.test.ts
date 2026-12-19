@@ -57,7 +57,8 @@ interface LintResult {
   errorCount: number
   fatalCount: number
   ruleIds: string[]
-  warningCount: number }
+  warningCount: number
+}
 const runExternalLint = (cwd: string, files: string[]): LintResult => {
   const script = `
     import eslintModule from ${JSON.stringify(eslintEntry)}
@@ -155,7 +156,8 @@ describe('external consumer e2e', () => {
     ).href
 
     writeFileSync(
-      join(cwd, 'eslint.config.mjs'), `export { default } from ${JSON.stringify(recommendedEntry)}\n`
+      join(cwd, 'eslint.config.mjs'),
+      `export { default } from ${JSON.stringify(recommendedEntry)}\n`
     )
 
     const result = runExternalLint(cwd, ['src/index.js'])

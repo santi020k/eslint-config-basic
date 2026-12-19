@@ -57,7 +57,6 @@ export const toEffectiveConfig = (value: unknown): EffectiveConfig | undefined =
 const ASTRO_WORKAROUND_RULES = new Set([
   '@stylistic/indent',
   '@stylistic/jsx-closing-tag-location',
-  '@stylistic/jsx-indent',
   '@stylistic/jsx-indent-props',
   '@typescript-eslint/no-unused-vars',
   '@typescript-eslint/no-unused-expressions',

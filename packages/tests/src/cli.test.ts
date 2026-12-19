@@ -820,7 +820,8 @@ describe('CLI command UX', () => {
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined)
 
     writeFileSync(
-      join(cwd, 'eslint.config.js'), 'import react from \'@santi020k/eslint-config-react\'\nexport default []'
+      join(cwd, 'eslint.config.js'),
+      'import react from \'@santi020k/eslint-config-react\'\nexport default []'
     )
 
     handleMigrate(cwd)
@@ -887,7 +888,8 @@ describe('CLI command UX', () => {
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined)
 
     writeFileSync(
-      join(cwd, 'eslint.config.js'), `export default [
+      join(cwd, 'eslint.config.js'),
+      `export default [
         { name: 'eslint-config-react/recommended', plugins: { react: {} }, rules: {} }
       ]`
     )
@@ -1441,7 +1443,8 @@ describe('CLI command UX', () => {
 
     writeFakePackage(cwd, 'eslint', '10.8.0')
     writeFakePackage(cwd, '@santi020k/eslint-config-extensions', '3.1.4', {
-      exports: { '.': { import: './dist/index.js' } }, type: 'module'
+      exports: { '.': { import: './dist/index.js' } },
+      type: 'module'
     })
     const extensionsDir = join(cwd, 'node_modules/@santi020k/eslint-config-extensions')
     const vendorDir = join(extensionsDir, 'dist/vendor')
@@ -1450,10 +1453,12 @@ describe('CLI command UX', () => {
     writeFileSync(join(extensionsDir, 'dist/index.js'), 'export default []')
     writeFileSync(join(vendorDir, 'package.json'), '{"private":true}')
     writeFakePackage(vendorDir, '@santi020k/eslint-plugin-astro-doctor', '1.2.0', {
-      engines: { node: '>=99' }, peerDependencies: { eslint: '^10.0.0' }
+      engines: { node: '>=99' },
+      peerDependencies: { eslint: '^10.0.0' }
     })
     writeFakePackage(cwd, '@santi020k/eslint-plugin-astro-doctor', '1.4.0', {
-      engines: { node: '>=22' }, peerDependencies: { eslint: '^10.0.0' }
+      engines: { node: '>=22' },
+      peerDependencies: { eslint: '^10.0.0' }
     })
     writeFileSync(join(cwd, 'eslint.config.js'), `export default [
       { name: 'eslint-config-astro/recommended', rules: {} },
@@ -1624,7 +1629,8 @@ describe('generateSkillContent', () => {
 
   test('should include Next.js hints when Next.js is in frameworks', () => {
     const content = generateSkillContent(
-      makeFeatures({ frameworks: ['React', 'Next.js'] }), 'plain'
+      makeFeatures({ frameworks: ['React', 'Next.js'] }),
+      'plain'
     )
 
     expect(content).toContain('Next.js')
@@ -1670,7 +1676,8 @@ describe('generateSkillContent', () => {
 
   test('should include the lint command in the verification section', () => {
     const content = generateSkillContent(
-      makeFeatures({ lintCommand: 'pnpm run lint' }), 'plain'
+      makeFeatures({ lintCommand: 'pnpm run lint' }),
+      'plain'
     )
 
     expect(content).toContain('pnpm run lint')
@@ -1814,7 +1821,8 @@ describe('generateAgentSkills', () => {
 
     mkdirSync(githubDir)
     writeFileSync(
-      join(githubDir, 'copilot-instructions.md'), '# Existing\n\n<!-- eslint-standards:start -->\nold content\n<!-- eslint-standards:end -->\n'
+      join(githubDir, 'copilot-instructions.md'),
+      '# Existing\n\n<!-- eslint-standards:start -->\nold content\n<!-- eslint-standards:end -->\n'
     )
 
     const result = await generateAgentSkills({ cwd, force: true })
@@ -1847,7 +1855,8 @@ describe('generateAgentSkills', () => {
     const cwd = createTempProject({ name: 'tmp-project' })
 
     writeFileSync(
-      join(cwd, 'AGENTS.md'), '# Agent guide\n\n<!-- eslint-standards:start -->\nold content\n<!-- eslint-standards:end -->\n'
+      join(cwd, 'AGENTS.md'),
+      '# Agent guide\n\n<!-- eslint-standards:start -->\nold content\n<!-- eslint-standards:end -->\n'
     )
 
     const result = await generateAgentSkills({ cwd })
@@ -1863,7 +1872,8 @@ describe('generateAgentSkills', () => {
     const cwd = createTempProject({ name: 'tmp-project' })
 
     writeFileSync(
-      join(cwd, 'AGENTS.md'), '# Agent guide\n\n<!-- eslint-standards:start -->\nold content\n<!-- eslint-standards:end -->\n'
+      join(cwd, 'AGENTS.md'),
+      '# Agent guide\n\n<!-- eslint-standards:start -->\nold content\n<!-- eslint-standards:end -->\n'
     )
 
     const result = await generateAgentSkills({ cwd, force: true })
@@ -1900,7 +1910,8 @@ describe('generateAgentSkills', () => {
 
     // Minimal flat config that includes a TypeScript entry name
     writeFileSync(
-      join(cwd, 'eslint.config.js'), `export default [
+      join(cwd, 'eslint.config.js'),
+      `export default [
         { name: 'eslint-config-typescript/setup', rules: {} },
         { name: 'eslint-config-react/recommended', plugins: { react: {} }, rules: {} }
       ]`
@@ -2004,7 +2015,8 @@ describe('generateAgentSkills', () => {
     const cwd = createTempProject({ name: 'tmp-project' })
 
     writeFileSync(
-      join(cwd, 'AGENTS.md'), '# Guide\n\n<!-- eslint-standards:start -->\nold content\n<!-- eslint-standards:end -->\n'
+      join(cwd, 'AGENTS.md'),
+      '# Guide\n\n<!-- eslint-standards:start -->\nold content\n<!-- eslint-standards:end -->\n'
     )
 
     const result = await generateAgentSkills({ check: true, cwd })

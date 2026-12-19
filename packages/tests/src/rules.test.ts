@@ -33,8 +33,14 @@ describe('Core Rules', () => {
   test('should have correct effective values for core rules', () => {
     expect(getEffectiveRuleValue(coreConfig, '@stylistic/semi')).toEqual(['warn', 'never'])
     expect(getEffectiveRuleValue(coreConfig, '@stylistic/quotes')).toEqual(['warn', 'single'])
-    expect(getEffectiveRuleValue(coreConfig, '@stylistic/function-call-argument-newline'))
-      .toEqual(['warn', 'consistent'])
+    expect(getEffectiveRuleValue(coreConfig, '@stylistic/list-style')).toBe('warn')
+    expect([
+      '@stylistic/array-element-newline',
+      '@stylistic/function-call-argument-newline',
+      '@stylistic/function-paren-newline',
+      '@stylistic/object-curly-spacing',
+      '@stylistic/object-property-newline'
+    ].filter(rule => getEffectiveRuleValue(coreConfig, rule) !== undefined)).toEqual([])
     expect(getEffectiveRuleValue(coreConfig, '@stylistic/lines-around-comment')).toEqual([
       'warn',
       {
@@ -115,10 +121,10 @@ describe('Core Rules', () => {
       files: ['**/*.js'],
       plugins: stylisticPlugins as unknown as Linter.Config['plugins'],
       rules: {
-        '@stylistic/function-call-argument-newline': ['warn', 'consistent'],
         '@stylistic/implicit-arrow-linebreak': ['warn', 'beside'],
         '@stylistic/indent': ['warn', 2],
         '@stylistic/indent-binary-ops': ['warn', 2],
+        '@stylistic/list-style': 'warn',
         '@stylistic/max-len': ['warn', { code: 120 }],
         '@stylistic/operator-linebreak': ['warn', 'after'],
         'arrow-body-style': ['warn', 'as-needed']
@@ -135,6 +141,24 @@ describe('Core Rules', () => {
 
     expect(secondPass.output).toBeUndefined()
     expect(secondPass.messages.map(message => message.ruleId)).not.toContain('@stylistic/max-len')
+  })
+
+  test.each([
+    { name: 'call arguments', output: 'call(first, second)\n', source: 'call(first,\n  second)\n' },
+    { name: 'array elements', output: 'const list = [\n  1,\n  2\n]\n', source: 'const list = [\n  1, 2\n]\n' },
+    { name: 'object properties', output: 'const item = { a: 1, b: 2 }\n', source: 'const item = {a: 1,\n  b: 2}\n' }
+  ])('should apply list-style to $name', async ({ output, source }) => {
+    const eslint = new ESLint({
+      fix: true,
+      overrideConfig: [
+        ...coreConfig as Linter.Config[],
+        { files: ['**/*.js'], rules: { 'no-undef': 'off', 'no-unused-vars': 'off' } }
+      ],
+      overrideConfigFile: true
+    })
+    const [result] = await eslint.lintText(source, { filePath: 'list-style.js' })
+
+    expect(result.output).toBe(output)
   })
 
   test('should have config with stylistic rules', () => {

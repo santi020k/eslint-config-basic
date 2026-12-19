@@ -1,5 +1,8 @@
 import {
-  describe, expect, test, vi
+  describe,
+  expect,
+  test,
+  vi
 } from 'vitest'
 
 const mockFn = vi.fn().mockReturnValue('mocked')

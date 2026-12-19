@@ -1234,6 +1234,9 @@ Implemented:
 - `function-call-argument-newline` now uses `consistent`.
 - Convergence coverage runs autofix twice for all five expression shapes and
   asserts that the second pass is stable.
+- Stylistic 6 deprecated the argument, parameter, element and property newline
+  rules. Core now uses `@stylistic/list-style`, and the same convergence
+  fixtures run against it.
 
 #### Completed — Prevent Astro circular autofixes
 

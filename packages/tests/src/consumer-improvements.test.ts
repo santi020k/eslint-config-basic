@@ -51,10 +51,13 @@ describe('consumer improvements', () => {
     expect(toEffectiveConfig(null)).toBeUndefined()
     expect(toEffectiveConfig(['invalid'])).toBeUndefined()
     expect(toEffectiveConfig({ rules: false, settings: 'invalid', languageOptions: false })).toEqual({
-      languageOptions: { parserOptions: undefined }, rules: undefined, settings: undefined
+      languageOptions: { parserOptions: undefined },
+      rules: undefined,
+      settings: undefined
     })
     expect(toEffectiveConfig({ rules: { 'no-console': [2] }, settings: { example: true } })).toMatchObject({
-      rules: { 'no-console': [2] }, settings: { example: true }
+      rules: { 'no-console': [2] },
+      settings: { example: true }
     })
   })
 

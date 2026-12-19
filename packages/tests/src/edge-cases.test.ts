@@ -250,7 +250,8 @@ describe('Edge-Case & Conflict Tests (#6)', () => {
     const prettierIndex = names.lastIndexOf('eslint-config/prettier')
 
     const maxNonPrettierIndex = names.reduce(
-      (max, name, idx) => name === 'eslint-config/prettier' ? max : Math.max(max, idx), -1
+      (max, name, idx) => name === 'eslint-config/prettier' ? max : Math.max(max, idx),
+      -1
     )
 
     expect(prettierIndex).toBeGreaterThan(maxNonPrettierIndex)
@@ -368,7 +369,8 @@ describe('Edge-Case & Conflict Tests (#6)', () => {
     const config = await defineConfig({ typescript: true })
 
     const effectiveValue = getEffectiveRuleValue(
-      config, 'no-undef'
+      config,
+      'no-undef'
     )
 
     expect(effectiveValue).toBe('off')

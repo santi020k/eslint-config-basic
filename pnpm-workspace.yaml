@@ -34,9 +34,7 @@ catalog:
   '@santi020k/eslint-plugin-astro-doctor': 2.0.0
   '@santi020k/tilde': 1.1.0
   '@stencil/eslint-plugin': ^1.4.2
-  # Stylistic 6 deprecates the newline and spacing rules core configures in favour of list-style
-  # and removes JSX rules the presets reference. Move once core's style rules are migrated.
-  '@stylistic/eslint-plugin': ^5.10.0
+  '@stylistic/eslint-plugin': ^6.1.0
   '@tanstack/eslint-plugin-query': ^5.108.8
   '@tanstack/eslint-plugin-router': ^1.163.0
   '@types/eslint-plugin-jsx-a11y': ^6.10.1

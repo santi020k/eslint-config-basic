@@ -176,7 +176,12 @@ const CLOUDFLARE_DEPS = [
 ]
 
 const REACT_EXCLUSIONS = [
-  'next', 'expo', 'react-native', '@react-router/dev', '@remix-run/react', '@tanstack/react-start'
+  'next',
+  'expo',
+  'react-native',
+  '@react-router/dev',
+  '@remix-run/react',
+  '@tanstack/react-start'
 ]
 
 const VITE_EXCLUSION_FRAMEWORKS = [
