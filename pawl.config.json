@@ -1,0 +1,14 @@
+{
+  "extends": ["@santi020k/pawl-policy"],
+  "engine": "biome",
+  "formatter": "biome",
+  "maxWarnings": 0,
+  "style": {
+    "indent": 2,
+    "lineWidth": 120,
+    "quotes": "single",
+    "semicolons": false,
+    "trailingCommas": "none",
+    "arrowParens": "as-needed"
+  }
+}

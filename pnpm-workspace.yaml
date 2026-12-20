@@ -12,6 +12,7 @@ catalog:
   '@axe-core/playwright': ^4.14.1
   # Commitprompt 2 pins the preset to the exact version of its bundled Commitlint engine.
   '@commitlint/config-conventional': 21.3.0
+  '@biomejs/biome': 2.6.10
   '@cspell/eslint-plugin': ^10.4.0
   '@darraghor/eslint-plugin-nestjs-typed': ^6.18.0
   '@eslint-react/eslint-plugin': ^5.28.8
@@ -30,8 +31,10 @@ catalog:
   '@nuxt/eslint-plugin': ^1.17.0
   '@playwright/test': ^1.64.1
   '@santi020k/astro-doctor': 2.0.0
-  '@santi020k/commitprompt': 2.0.0
+  '@santi020k/commitprompt': 2.1.0
   '@santi020k/eslint-plugin-astro-doctor': 2.0.0
+  '@santi020k/pawl': 1.0.0
+  '@santi020k/pawl-policy': 1.0.0
   '@santi020k/tilde': 1.1.0
   '@stencil/eslint-plugin': ^1.4.0
   '@stylistic/eslint-plugin': ^5.10.0

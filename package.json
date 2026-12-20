@@ -64,10 +64,13 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "catalog:",
+    "@biomejs/biome": "catalog:",
     "@commitlint/config-conventional": "catalog:",
     "@eslint/config-inspector": "catalog:",
     "@santi020k/commitprompt": "catalog:",
     "@santi020k/eslint-config-basic": "workspace:^",
+    "@santi020k/pawl": "catalog:",
+    "@santi020k/pawl-policy": "catalog:",
     "@santi020k/tilde": "catalog:",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",

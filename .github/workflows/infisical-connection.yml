@@ -24,4 +24,3 @@ jobs:
 
       - name: Confirm connection
         run: echo "Infisical OIDC authentication completed successfully."
-

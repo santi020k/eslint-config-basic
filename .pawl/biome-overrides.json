@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "config": "biome.json",
+  "overridesHash": "e155071701e263b1ae99068af6e44100d64a7d6be96e35b3607b90e140b94d6c",
+  "globals": [],
+  "generation": {
+    "version": "1.0.0",
+    "inputs": "988256210fd3a1b3c70f9ee301ab844a38e58372a8e15fc41e8d53682fddfb3c",
+    "config": "f732ecf6c5c7e44726160e9854b258f7f828a1cbc0dcf4b7f3235cfb802455ec"
+  },
+  "rulesGeneration": {
+    "version": "1.0.0",
+    "inputs": "988256210fd3a1b3c70f9ee301ab844a38e58372a8e15fc41e8d53682fddfb3c",
+    "config": "72d754904a338a256e895316b8a95b37ed080de31f69c059c195fdfb14fc94a7"
+  }
+}

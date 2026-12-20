@@ -33,6 +33,26 @@ tools:
     check: false
     required: true
 tasks:
+  # Keep the published ESLint rules in charge of the code they test.
+  pawl:
+    name: Check automation and configuration with Pawl
+    command: pnpm
+    args:
+      [
+        --silent,
+        exec,
+        pawl,
+        check,
+        .github/workflows,
+        .github/actions,
+        quality.yml,
+        pawl.config.json,
+        --ci,
+        --format,
+        json,
+      ]
+    required: true
+    parser: pawl-json
   repository-check:
     name: Repository check (pre-push)
     command: pnpm
@@ -68,9 +88,9 @@ release:
   repository: santi020k/eslint-config-basic
   workspace:
     ignore:
-      - '@santi020k/eslint-config-tests'
-      - '@santi020k/playground'
-      - '@playground/*'
+      - "@santi020k/eslint-config-tests"
+      - "@santi020k/playground"
+      - "@playground/*"
   # Every package keeps its `{name}@{version}` tag. The release workflow adds Basic's umbrella
   # v{version} release and moves the v3 tag that the GitHub Action follows.
   after_version:
@@ -87,7 +107,7 @@ release:
 deploy:
   targets:
     docs:
-      package: '@santi020k/eslint-config-docs'
+      package: "@santi020k/eslint-config-docs"
       # The docs follow published releases: package sources reach the API reference with the
       # release that publishes them, which brings its changelog.
       inputs:
@@ -128,6 +148,11 @@ hooks:
       - name: Check staged files
         command: pnpm
         args: [run, pre-commit]
+  pre-pull:
+    steps:
+      - name: Check local changes for whitespace errors
+        command: git
+        args: [diff, --check, HEAD, --]
   pre-push:
     steps:
       - name: Run pre-push gate

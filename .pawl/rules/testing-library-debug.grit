@@ -1,0 +1,14 @@
+// Written by pawl for the "testing-library-debug" guard. Run "pawl sync" to update it; do not edit it.
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+  `screen.$util($...)` as $match where {
+    $util <: r"^(?:debug|logTestingPlaygroundURL)$",
+    register_diagnostic(span = $match, message = "Remove Testing Library debugging calls such as screen.debug() and prettyDOM() before you commit a test.", severity = "warn")
+  },
+  `$util($...)` as $match where {
+    $util <: r"^(?:logRoles|logDOM|prettyDOM)$",
+    register_diagnostic(span = $match, message = "Remove Testing Library debugging calls such as screen.debug() and prettyDOM() before you commit a test.", severity = "warn")
+  }
+}

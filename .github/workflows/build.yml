@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Install the pinned Quality CLI
-        uses: ./.github/actions/setup-quality
+        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
       # Offline: it compares the repository with the santi020k tool versions that the pinned
       # Quality recommends, so it changes only with this repository.
       - name: Check santi020k tool versions
@@ -108,8 +108,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
           task-cache-key: ci-contracts
@@ -130,7 +131,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [ 22.x, 24.x ]
+        node-version: [22.x, 24.x]
 
     # Turbo remote cache — set TURBO_TOKEN and TURBO_TEAM in repo secrets for cross-run caching
     # See: https://turbo.build/repo/docs/ci/github-actions#remote-caching
@@ -150,8 +151,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version: ${{ matrix.node-version }}
           node-version-file: ${{ matrix.node-version == '22.x' && '.nvmrc' || '' }}
           task-cache-path: .turbo/cache
@@ -211,8 +213,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
           task-cache-key: ci-package-validation
@@ -248,8 +251,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version: ${{ matrix.node-version }}
           node-version-file: ${{ matrix.node-version == '22.x' && '.nvmrc' || '' }}
           task-cache-path: .turbo/cache
@@ -285,8 +289,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
           task-cache-key: ci-release-candidate
@@ -323,7 +328,7 @@ jobs:
       # it, so this job installs straight from the registry. The task cache is
       # keyed by operating system and only replays builds produced on Windows.
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
           node-version-file: .nvmrc
           cache: "false"
@@ -351,8 +356,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version: 24.x
           task-cache-path: .turbo/cache
           task-cache-key: ci-release-node24
@@ -368,7 +374,18 @@ jobs:
   quality-gate:
     name: Quality gate
     if: always()
-    needs: [scope, impact-plan, contracts, build, package-validation, package-manager-consumers, release-candidate, release-node24, windows-smoke]
+    needs:
+      [
+        scope,
+        impact-plan,
+        contracts,
+        build,
+        package-validation,
+        package-manager-consumers,
+        release-candidate,
+        release-node24,
+        windows-smoke,
+      ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

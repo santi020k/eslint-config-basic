@@ -16,15 +16,15 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'apps/docs/**'
-      - 'packages/*/README.md'
-      - '.github/workflows/docs.yml'
-      - 'scripts/check-live-docs.mjs'
-      - 'scripts/resolve-docs-commit.*'
+      - "apps/docs/**"
+      - "packages/*/README.md"
+      - ".github/workflows/docs.yml"
+      - "scripts/check-live-docs.mjs"
+      - "scripts/resolve-docs-commit.*"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Build and test only — skip the Pages deploy (useful for branch verification)'
+        description: "Build and test only — skip the Pages deploy (useful for branch verification)"
         type: boolean
         default: false
 
@@ -101,7 +101,7 @@ jobs:
 
       - name: Install the pinned Quality CLI
         if: github.event_name != 'pull_request'
-        uses: ./.github/actions/setup-quality
+        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
 
       # A finished Release and a manual run always deploy. A push deploys only when a docs
       # input changed since the last recorded deployment.
@@ -139,8 +139,9 @@ jobs:
           fetch-depth: 0
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
           task-cache-key: eslint-packages
@@ -164,7 +165,7 @@ jobs:
         run: pnpm run docs:build
 
       - name: Install the pinned Quality CLI
-        uses: ./.github/actions/setup-quality
+        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
 
       # docs:build fails on audit errors. This run also fails on warnings and
       # annotates each finding on the page it belongs to.
@@ -303,7 +304,7 @@ jobs:
           DOCS_EXPECTED_COMMIT: ${{ needs.build.outputs.commit }}
 
       - name: Install the pinned Quality CLI
-        uses: ./.github/actions/setup-quality
+        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
 
       # The next plan compares the docs with this commit.
       - name: Record the docs deployment
@@ -356,7 +357,7 @@ jobs:
       # sitemap. The deployment is already recorded, so a failure here reports the live site and
       # does not hold the next deployment back.
       - name: Inspect the live docs metadata
-        uses: santi020k/quality/actions/inspect-metadata@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/inspect-metadata@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
           urls: https://eslint.santi020k.com/
           sitemap: true

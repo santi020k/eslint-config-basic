@@ -26,14 +26,15 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
           # The after_version commands update the lockfile and changelogs without node_modules.
           install: false
 
       - name: Install the pinned Quality CLI
-        uses: ./.github/actions/setup-quality
+        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
 
       - name: Let the release step push with its own token
         # Git asks gh for credentials from here on, and gh reads the GH_TOKEN of the step that pushes.
