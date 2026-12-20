@@ -4,6 +4,8 @@
 # repository script runs ESLint, Tilde, type checks, and tests. The adapters below
 # stay available to `quality format`, `quality fix`, and `quality check --only`.
 version: 1
+stack:
+  required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor, eslint-config]
 output: pretty
 baseline: .quality-baseline.json
 tools:
@@ -76,6 +78,7 @@ tasks:
   # default 1 MiB output limit fits about 850 pages (the site has about 180). Past
   # that, raise `max_output_bytes` on this task.
   og-audit:
+    requires_files: [apps/docs/dist/index.html]
     name: Social image and metadata audit
     command: pnpm
     args: [--silent, exec, santi-og, audit, --config, og.audit.config.mjs, --json, --fail-on-warnings]

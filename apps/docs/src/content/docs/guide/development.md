@@ -45,8 +45,8 @@ binary before running `pnpm run hooks:install`:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/main/install.sh \
-  | sh -s -- santi020k/quality v1.1.1
+  https://raw.githubusercontent.com/santi020k/quality/v4.4.0/install.sh \
+  | sh -s -- santi020k/quality v4.4.0
 
 quality --version
 pnpm run hooks:install

@@ -101,7 +101,7 @@ jobs:
 
       - name: Install the pinned Quality CLI
         if: github.event_name != 'pull_request'
-        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/setup-quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
 
       # A finished Release and a manual run always deploy. A push deploys only when a docs
       # input changed since the last recorded deployment.
@@ -139,7 +139,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/setup-pnpm@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
         with:
           cache-save: default-branch
           node-version-file: .nvmrc
@@ -165,7 +165,7 @@ jobs:
         run: pnpm run docs:build
 
       - name: Install the pinned Quality CLI
-        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/setup-quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
 
       # docs:build fails on audit errors. This run also fails on warnings and
       # annotates each finding on the page it belongs to.
@@ -304,7 +304,7 @@ jobs:
           DOCS_EXPECTED_COMMIT: ${{ needs.build.outputs.commit }}
 
       - name: Install the pinned Quality CLI
-        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/setup-quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
 
       # The next plan compares the docs with this commit.
       - name: Record the docs deployment
@@ -357,7 +357,7 @@ jobs:
       # sitemap. The deployment is already recorded, so a failure here reports the live site and
       # does not hold the next deployment back.
       - name: Inspect the live docs metadata
-        uses: santi020k/quality/actions/inspect-metadata@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/inspect-metadata@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
         with:
           urls: https://eslint.santi020k.com/
           sitemap: true
