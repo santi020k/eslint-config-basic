@@ -20,7 +20,7 @@ cd eslint-config-basic
 
 # Enable corepack
 corepack enable
-corepack use pnpm@11.6.0
+corepack use pnpm@12.30.1
 
 # Install dependencies
 pnpm install

@@ -2,14 +2,16 @@ import type { TSESLint } from '@typescript-eslint/utils'
 import type * as PluginMdx from 'eslint-plugin-mdx'
 import type TsEslint from 'typescript-eslint'
 
-import { defineLazyConfig, loadDefault, loadModule } from './lazy.js'
+import { defineLazyConfig, loadDefault, loadEsModule } from './lazy.js'
 
 /**
  * MDX ESLint configuration
  * Lints MDX files with proper code block handling
  */
 export const mdx: () => Promise<TSESLint.FlatConfig.ConfigArray> = defineLazyConfig('mdx', async () => {
-  const pluginMdx = await loadModule<typeof PluginMdx>('eslint-plugin-mdx')
+  // The plugin's CommonJS build require()s ES-only micromark packages, which races with
+  // @eslint/markdown importing them when the Markdown and MDX formats load together.
+  const pluginMdx = await loadEsModule<typeof PluginMdx>('eslint-plugin-mdx')
   const tsEslint = await loadDefault<typeof TsEslint>('typescript-eslint')
 
   const rules: TSESLint.Linter.RulesRecord = {

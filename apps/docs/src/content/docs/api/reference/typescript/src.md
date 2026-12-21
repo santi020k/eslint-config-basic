@@ -25,7 +25,7 @@ Defined in: [typescript/src/rules.ts:37](https://github.com/santi020k/eslint-con
 
 > `const` **typescriptConfig**: `ConfigArray`
 
-Defined in: [typescript/src/index.ts:211](https://github.com/santi020k/eslint-config-basic/blob/main/packages/typescript/src/index.ts#L211)
+Defined in: [typescript/src/index.ts:212](https://github.com/santi020k/eslint-config-basic/blob/main/packages/typescript/src/index.ts#L212)
 
 ## Functions
 

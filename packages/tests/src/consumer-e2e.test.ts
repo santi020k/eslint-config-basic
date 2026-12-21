@@ -57,7 +57,8 @@ interface LintResult {
   errorCount: number
   fatalCount: number
   ruleIds: string[]
-  warningCount: number }
+  warningCount: number
+}
 const runExternalLint = (cwd: string, files: string[]): LintResult => {
   const script = `
     import eslintModule from ${JSON.stringify(eslintEntry)}
@@ -155,7 +156,8 @@ describe('external consumer e2e', () => {
     ).href
 
     writeFileSync(
-      join(cwd, 'eslint.config.mjs'), `export { default } from ${JSON.stringify(recommendedEntry)}\n`
+      join(cwd, 'eslint.config.mjs'),
+      `export { default } from ${JSON.stringify(recommendedEntry)}\n`
     )
 
     const result = runExternalLint(cwd, ['src/index.js'])
@@ -222,6 +224,26 @@ describe('external consumer e2e', () => {
 
     const result = runExternalLint(cwd, ['src/Button.tsx'])
 
+    expect(result.errorCount).toBe(0)
+  })
+
+  test('loads the Markdown and MDX formats together from an external project', () => {
+    const cwd = createConsumerProject({
+      'docs/guide.mdx': '# Guide\n\nSome text.\n',
+      'README.md': '# Consumer\n\nSome text.\n',
+      'src/index.js': 'export const value = 1\n'
+    })
+
+    writeConsumerConfig(cwd, `{
+      detection: false,
+      formats: ['markdown', 'mdx'],
+      tools: [],
+      typescript: false
+    }`)
+
+    const result = runExternalLint(cwd, ['README.md', 'docs/guide.mdx', 'src/index.js'])
+
+    expect(result.fatalCount).toBe(0)
     expect(result.errorCount).toBe(0)
   })
 })

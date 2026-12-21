@@ -1540,7 +1540,7 @@ Defined in: [core/src/types.ts:336](https://github.com/santi020k/eslint-config-b
 
 > `const` **\_\_detectionInternals**: `object`
 
-Defined in: [core/src/utils/detection.ts:645](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/utils/detection.ts#L645)
+Defined in: [core/src/utils/detection.ts:650](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/utils/detection.ts#L650)
 
 Internal detection helpers exposed for focused unit tests.
 Do not use these in application code.
@@ -2008,7 +2008,7 @@ Defined in: [core/src/config-helpers.ts:72](https://github.com/santi020k/eslint-
 
 > **applyArrayControls**(`controls`, `detected`): `object`
 
-Defined in: [core/src/config-helpers.ts:291](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L291)
+Defined in: [core/src/config-helpers.ts:293](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L293)
 
 #### Parameters
 
@@ -2054,7 +2054,7 @@ Defined in: [core/src/config-helpers.ts:291](https://github.com/santi020k/eslint
 
 > **applyDetectionControls**(`detected`, `detection`, `defaults?`): [`EslintConfigOptions`](#eslintconfigoptions)
 
-Defined in: [core/src/config-helpers.ts:308](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L308)
+Defined in: [core/src/config-helpers.ts:310](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L310)
 
 #### Parameters
 
@@ -2112,7 +2112,7 @@ Defined in: [core/src/config-helpers.ts:144](https://github.com/santi020k/eslint
 
 > **applyScalarControls**(`controls`, `detected`): `object`
 
-Defined in: [core/src/config-helpers.ts:300](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L300)
+Defined in: [core/src/config-helpers.ts:302](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L302)
 
 #### Parameters
 
@@ -2178,7 +2178,7 @@ Applies strict mode by promoting all 'warn' rules to 'error'.
 
 > **applyStrictProfileDefaults**(`extensions`, `strict`): [`Extension`](#extension)\[\]
 
-Defined in: [core/src/config-helpers.ts:323](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L323)
+Defined in: [core/src/config-helpers.ts:325](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L325)
 
 #### Parameters
 
@@ -2296,7 +2296,7 @@ Defined in: [core/src/lazy.ts:8](https://github.com/santi020k/eslint-config-basi
 
 > **detectProjectOptions**(`detectRootDir?`): [`EslintConfigOptions`](#eslintconfigoptions)
 
-Defined in: [core/src/utils/detection.ts:673](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/utils/detection.ts#L673)
+Defined in: [core/src/utils/detection.ts:678](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/utils/detection.ts#L678)
 
 Automatically detects project settings based on package.json content
 
@@ -2320,7 +2320,7 @@ Detected ESLint configuration options
 
 > **findTailwindEntryPoint**(`rootDir`): `string` \| `undefined`
 
-Defined in: [core/src/config-helpers.ts:367](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L367)
+Defined in: [core/src/config-helpers.ts:369](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L369)
 
 #### Parameters
 
@@ -2402,7 +2402,7 @@ Returns the appropriate globals for the given runtime option
 
 > **getStrictMode**(`explicitStrict`, `presetStrict`): [`StrictMode`](#strictmode) \| `undefined`
 
-Defined in: [core/src/config-helpers.ts:318](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L318)
+Defined in: [core/src/config-helpers.ts:320](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L320)
 
 #### Parameters
 
@@ -2448,7 +2448,7 @@ True if any React configuration is detected, false otherwise.
 
 > **hasTsconfig**(`rootDir`): `boolean`
 
-Defined in: [core/src/config-helpers.ts:332](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L332)
+Defined in: [core/src/config-helpers.ts:334](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L334)
 
 #### Parameters
 
@@ -2524,7 +2524,7 @@ Defined in: [core/src/config-helpers.ts:106](https://github.com/santi020k/eslint
 
 > **mergeFrameworkOption**(`detectedFrameworks`, `presetFrameworks`, `explicitFrameworks`, `strategy`): `object`
 
-Defined in: [core/src/config-helpers.ts:173](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L173)
+Defined in: [core/src/config-helpers.ts:175](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L175)
 
 #### Parameters
 
@@ -2672,7 +2672,7 @@ Defined in: [core/src/config-helpers.ts:154](https://github.com/santi020k/eslint
 
 > **mergeProjectOptions**(`defaults`, `project`): [`ProjectConfigOptions`](#projectconfigoptions)
 
-Defined in: [core/src/config-helpers.ts:223](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L223)
+Defined in: [core/src/config-helpers.ts:225](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L225)
 
 Applies shared monorepo defaults to one project configuration.
 Scalar values are overridden by the project, while arrays and option maps
@@ -2716,7 +2716,7 @@ Defined in: [core/src/compose.ts:7](https://github.com/santi020k/eslint-config-b
 
 > **patchImportGroups**(`allConfigs`, `workspacePrefixes`): `ConfigArray`
 
-Defined in: [core/src/config-helpers.ts:501](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L501)
+Defined in: [core/src/config-helpers.ts:503](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L503)
 
 #### Parameters
 
@@ -2738,7 +2738,7 @@ Defined in: [core/src/config-helpers.ts:501](https://github.com/santi020k/eslint
 
 > **patchImportGroupsConfig**(`config`, `workspacePatterns`): `Config`
 
-Defined in: [core/src/config-helpers.ts:466](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L466)
+Defined in: [core/src/config-helpers.ts:468](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L468)
 
 #### Parameters
 
@@ -2786,7 +2786,7 @@ Defined in: [core/src/feature.ts:26](https://github.com/santi020k/eslint-config-
 
 > **resolveDetectionOptions**(`detection`, `defaults?`): `Required`\<[`DetectionOptions`](#detectionoptions)\>
 
-Defined in: [core/src/config-helpers.ts:257](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L257)
+Defined in: [core/src/config-helpers.ts:259](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L259)
 
 #### Parameters
 
@@ -2808,7 +2808,7 @@ Defined in: [core/src/config-helpers.ts:257](https://github.com/santi020k/eslint
 
 > **resolveTsconfigRootDir**(`rootDir`, `typescript`, `explicitRootDir`): `string` \| `undefined`
 
-Defined in: [core/src/config-helpers.ts:357](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L357)
+Defined in: [core/src/config-helpers.ts:359](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L359)
 
 #### Parameters
 
@@ -2834,7 +2834,7 @@ Defined in: [core/src/config-helpers.ts:357](https://github.com/santi020k/eslint
 
 > **resolveTypescriptOptions**(`typescript`): `false` \| [`TypeScriptOptions`](#typescriptoptions) & `object`
 
-Defined in: [core/src/config-helpers.ts:340](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L340)
+Defined in: [core/src/config-helpers.ts:342](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L342)
 
 #### Parameters
 
@@ -2852,7 +2852,7 @@ Defined in: [core/src/config-helpers.ts:340](https://github.com/santi020k/eslint
 
 > **scopeConfigToProject**(`config`, `projectPath`): `Config`
 
-Defined in: [core/src/config-helpers.ts:437](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L437)
+Defined in: [core/src/config-helpers.ts:439](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L439)
 
 #### Parameters
 
@@ -2874,7 +2874,7 @@ Defined in: [core/src/config-helpers.ts:437](https://github.com/santi020k/eslint
 
 > **scopeFilePattern**(`projectPath`, `pattern`): `unknown`
 
-Defined in: [core/src/config-helpers.ts:383](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L383)
+Defined in: [core/src/config-helpers.ts:385](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/config-helpers.ts#L385)
 
 #### Parameters
 

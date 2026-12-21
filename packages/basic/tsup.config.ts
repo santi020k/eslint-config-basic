@@ -36,6 +36,9 @@ export default defineConfig([
   {
     ...shared,
     entry: ['src/cli.ts'],
-    banner: { js: '#!/usr/bin/env node' }
+    banner: { js: '#!/usr/bin/env node' },
+    // The CLI is only a bin with no export path. Both builds share dist and clean its
+    // declarations when they start, so a cli.d.ts survived only when this build lost the race.
+    dts: false
   }
 ])

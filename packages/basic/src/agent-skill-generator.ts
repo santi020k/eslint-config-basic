@@ -968,7 +968,8 @@ const handleGuardedSectionFile = (
     if (!force) return 'skipped'
 
     const updated = existing.replaceAll(
-      new RegExp(`${COPILOT_SECTION_START}[\\s\\S]*?${COPILOT_SECTION_END}`, 'g'), section
+      new RegExp(`${COPILOT_SECTION_START}[\\s\\S]*?${COPILOT_SECTION_END}`, 'g'),
+      section
     )
 
     writeFileSync(filePath, updated, 'utf-8')

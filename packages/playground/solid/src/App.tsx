@@ -1,15 +1,15 @@
-import { createEffect, createSignal, onMount } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 
 const App = () => {
   // eslint-disable-next-line no-var, @typescript-eslint/no-unused-vars
   var x = 1
   const [count, setCount] = createSignal(0)
 
-  createEffect(() => {
-    console.log('Count is now', count())
+  createEffect(count, value => {
+    console.log('Count is now', value)
   })
 
-  onMount(() => {
+  onSettled(() => {
     console.log('Solid App mounted')
   })
 

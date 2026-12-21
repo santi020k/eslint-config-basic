@@ -13,7 +13,11 @@ const pullRequest = {
   merged_at: '2026-10-07T22:49:37Z'
 }
 const workflowRun = {
-  conclusion: 'success', event: 'pull_request', head_branch: 'release/v3.6.0', head_sha: head, name: 'Release'
+  conclusion: 'success',
+  event: 'pull_request',
+  head_branch: 'release/v3.6.0',
+  head_sha: head,
+  name: 'Release'
 }
 const source = { commit: current, eventName: 'workflow_run', pullRequests: [pullRequest], repository, workflowRun }
 
@@ -28,7 +32,9 @@ describe('documentation deployment source', () => {
 
   test('keeps the exact original main commit for release recovery', () => {
     expect(resolveDocsCommit({
-      ...source, pullRequests: [], workflowRun: { ...workflowRun, event: 'workflow_dispatch', head_branch: 'main' }
+      ...source,
+      pullRequests: [],
+      workflowRun: { ...workflowRun, event: 'workflow_dispatch', head_branch: 'main' }
     })).toBe(head)
   })
 

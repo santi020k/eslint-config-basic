@@ -22,7 +22,8 @@ export const stencil: () => Promise<TSESLint.FlatConfig.ConfigArray> = defineLaz
         '@stencil-community/ban-prefix': ['error', ['stencil', 'stnl', 'st']],
         '@stencil-community/decorators-context': 'error',
         '@stencil-community/decorators-style': [
-          'error', {
+          'error',
+          {
             element: 'inline',
             event: 'inline',
             listen: 'multiline',
@@ -30,7 +31,8 @@ export const stencil: () => Promise<TSESLint.FlatConfig.ConfigArray> = defineLaz
             prop: 'inline',
             state: 'inline',
             watch: 'multiline'
-          }],
+          }
+        ],
         '@stencil-community/element-type': 'error',
         '@stencil-community/host-data-deprecated': 'error',
         '@stencil-community/methods-must-be-public': 'error',

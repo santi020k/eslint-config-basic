@@ -65,3 +65,7 @@
   describes this change.
 - Pass the body from a file, such as `gh pr create --body-file`, instead of inlining
   it in the command.
+
+## Toolchain versions
+
+- `tsc` is TypeScript 7 (`@typescript/native` in the catalog). It has no JavaScript API, so `typescript` resolves to Microsoft's TypeScript 6 package for typescript-eslint, tsup declarations, TypeDoc, ts-json-schema-generator, knip and `astro check`. Drop the alias once those tools support 7.

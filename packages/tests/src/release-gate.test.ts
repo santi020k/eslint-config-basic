@@ -19,7 +19,11 @@ const pullRequest = {
 }
 
 const checkRun = {
-  app: { slug: 'github-actions' }, conclusion: 'success', head_sha: head, name: checkName, status: 'completed'
+  app: { slug: 'github-actions' },
+  conclusion: 'success',
+  head_sha: head,
+  name: checkName,
+  status: 'completed'
 }
 
 const evidence: ReleaseGateEvidence = {

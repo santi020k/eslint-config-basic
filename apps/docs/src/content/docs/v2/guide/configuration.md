@@ -212,7 +212,8 @@ export default await defineConfig(
   {
     frameworks: { astro: true },
     typescript: true
-  }, {
+  },
+  {
     files: ['**/*.astro'],
     rules: {
       '@typescript-eslint/no-unsafe-return': 'off'
