@@ -2,7 +2,7 @@
   <a href="https://eslint.santi020k.com/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
-      <img src="assets/readme/hero-light.svg" alt="ESLint Config Basic — Less setup. Clearer feedback." width="1200" height="360">
+      <img src="assets/readme/hero-light.svg" alt="ESLint Config Basic — Less setup. Clearer feedback." width="1200">
     </picture>
   </a>
 </p>
