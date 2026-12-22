@@ -232,7 +232,7 @@
     "guide--development.webp": {
       "baseDirectory": "public/og",
       "digest": "0600d7e0058204ec6466e12f3b2cb588d0f34ac85afa9de3b6717e0c0cebbfbd",
-      "fingerprint": "b6edc3d4a7749767e97f42092b8eee10e169172b7db83fbe5b274590fe360a5b",
+      "fingerprint": "76f803d00989c3ec59959636480f0cd7f451ca0f1e48920eb228bf22150df513",
       "output": "guide--development.webp"
     },
     "guide--doctor-report.webp": {
