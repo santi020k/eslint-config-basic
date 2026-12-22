@@ -172,7 +172,7 @@ const generateReadmeContent = pkg => {
   <a href="${docsOrigin}">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/santi020k/eslint-config-basic/main/assets/readme/workspace-dark.svg">
-      <img src="https://raw.githubusercontent.com/santi020k/eslint-config-basic/main/assets/readme/workspace-light.svg" alt="ESLint Config Basic — Less setup. Clearer feedback." width="1200" height="220">
+      <img src="https://raw.githubusercontent.com/santi020k/eslint-config-basic/main/assets/readme/workspace-light.svg" alt="ESLint Config Basic — Less setup. Clearer feedback." width="1200">
     </picture>
   </a>
 </p>
@@ -215,12 +215,21 @@ MIT © [santi020k](${websiteOrigin}). See the [license](${repositoryOrigin}/blob
 
 // Ensure scripts are run from the root
 const rootDir = process.cwd()
+const checkOnly = process.argv.includes('--check')
 
 for (const pkg of packageDocs) {
   if (pkg.isPrivate) continue // Skip private packages if desired
 
   const readmePath = join(rootDir, pkg.packagePath, 'README.md')
   const content = generateReadmeContent(pkg)
+
+  if (checkOnly) {
+    if (readFileSync(readmePath, 'utf8') !== content) {
+      throw new Error(`${readmePath} is stale. Run pnpm run docs:sync-readmes.`)
+    }
+
+    continue
+  }
 
   try {
     writeFileSync(readmePath, content, 'utf8')
@@ -231,4 +240,4 @@ for (const pkg of packageDocs) {
   }
 }
 
-process.stdout.write('🚀 Documentation sync complete!\n')
+process.stdout.write(checkOnly ? 'Package documentation is current.\n' : '🚀 Documentation sync complete!\n')

@@ -15,9 +15,9 @@
   },
   "dependencies": {
     "@santi020k/eslint-config-basic": "workspace:^",
-    "@solidjs/web": "^2.0.5",
+    "@solidjs/web": "^2.0.6",
     "eslint": "catalog:",
-    "solid-js": "^2.0.5"
+    "solid-js": "^2.0.6"
   },
   "devDependencies": {
     "@types/node": "catalog:node25",

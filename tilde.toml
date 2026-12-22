@@ -48,6 +48,7 @@ words = [
     "virtuals",
     "weakref",
     "satteri",
+    "tsrs",
 ]
 
 [files]

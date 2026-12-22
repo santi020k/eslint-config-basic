@@ -17,7 +17,7 @@
     "@santi020k/eslint-config-expo": "workspace:^",
     "eslint": "catalog:",
     "react": "catalog:",
-    "react-native": "^0.88.2"
+    "react-native": "^0.89.1"
   },
   "devDependencies": {
     "@types/react": "catalog:",

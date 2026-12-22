@@ -966,6 +966,7 @@
         "es2022.intl",
         "es2022.object",
         "es2022.regexp",
+        "es2022.sharedmemory",
         "es2022.string",
         "es2023",
         "es2023.array",
@@ -1121,6 +1122,14 @@
         }
       ],
       "description": "A loose definition of the RuleModule type for use with configs. This type is intended to relax validation of types so that we can have basic validation without being overly strict about nitty gritty details matching.\n\nFor example the plugin might be declared using an old version of our types or they might use the DefinitelyTyped eslint types. Ultimately we don't need super strict validation in a config - a loose shape match is \"good enough\" to help validate the config is correct."
+    },
+    "NativeBackend": {
+      "description": "An experimental TypeScript 7.1 native backend: tsgo (`@typescript/native`) or tsrs (`tsrs`).",
+      "enum": [
+        "tsgo",
+        "tsrs"
+      ],
+      "type": "string"
     },
     "NextMode": {
       "description": "Enum for Next.js mode options",
@@ -1707,6 +1716,31 @@
       "additionalProperties": false,
       "description": "Granular options to configure the project service.",
       "properties": {
+        "EXPERIMENTAL_backend": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/NativeBackend"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "runExternalCode": {
+                  "default": false,
+                  "description": "Whether the backend may run external code configured in the TSConfig, such as `contentMappers`.",
+                  "type": "boolean"
+                },
+                "type": {
+                  "$ref": "#/definitions/NativeBackend"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "Set to `'tsgo'` or `'tsrs'`, or `{ type: 'tsgo' }` or `{ type: 'tsrs' }` with options, to power type information with an experimental TypeScript 7.1 native backend instead of the classic TypeScript API: tsgo (`@typescript/native`) or tsrs (`tsrs`)."
+        },
         "allowDefaultProject": {
           "description": "Globs of files to allow running with the default project compiler options despite not being matched by the project service.",
           "items": {

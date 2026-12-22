@@ -10,7 +10,7 @@ const isTrustedPullRequest = (pullRequest, repository, candidate) => {
   return pullRequest.head?.repo?.full_name === repository
 }
 
-const validateVersionedBranch = (branch, version, previousVersion) => {
+export const validateVersionedBranch = (branch, version, previousVersion) => {
   const expectedVersion = branch.startsWith('release/v') ? branch.slice('release/v'.length) : ''
 
   if (!valid(expectedVersion) || expectedVersion.includes('-') || expectedVersion.includes('+') || expectedVersion !== version) {

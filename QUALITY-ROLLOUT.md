@@ -23,8 +23,10 @@ tests. The ESLint, Tilde, Knip and Astro Check adapters stay available to
 
 `pnpm run hooks:install` installs the hooks from `quality.yml`. `pre-commit` runs
 lint-staged, `commit-msg` runs `quality commit check` against `.commitlintrc.json`,
-and `pre-push` runs `pnpm run pre-push`. `pnpm commit` starts Commitprompt with the
-same rules.
+and `pre-push` runs the release checks, workspace lint, dependency audit, docs build,
+browser tests, Lighthouse and packed consumers. Run `quality ci local` to reproduce
+the hook. Keep npm and pnpm on your path. The hook runs Yarn and, if needed, Bun in
+a temporary environment. `pnpm commit` starts Commitprompt with the same rules.
 
 ## Impact planning
 

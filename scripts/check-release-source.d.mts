@@ -14,4 +14,6 @@ export interface ReleaseSource {
 
 export function validateReleaseSource(source: ReleaseSource): void
 
+export function validateVersionedBranch(branch: string, version: string, previousVersion: string): void
+
 export function validateConsumedChangesets(fileNames: string[]): void
