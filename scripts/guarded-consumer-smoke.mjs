@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { createRequire, findPackageJSON } from 'node:module'
-import { dirname, join, sep } from 'node:path'
+import { basename, dirname, join, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const consumerRequire = createRequire(join(process.cwd(), 'package.json'))
@@ -123,11 +123,29 @@ assert.equal(valid[0].errorCount, 0)
 
 assert.ok(invalid[0].messages.some(message => message.ruleId === '@graphql-eslint/known-type-names'))
 
+// The plugin still expands globs through braces, and GraphQL Tools 9 leaves that work to Node.
+assert.throws(
+  () => formatsRequire('fast-glob').sync(`fixtures/${'{'.repeat(101)}a,b${'}'.repeat(101)}/*.graphql`),
+  /exceeds the maximum depth/
+)
+
+for (const name of ['@graphql-tools/graphql-file-loader', '@graphql-tools/code-file-loader', '@graphql-tools/load-files']) {
+  const manifest = JSON.parse(readFileSync(findPackageJSON(name, pathToFileURL(formatsRequire.resolve(name))), 'utf8'))
+
+  for (const library of ['braces', 'fast-glob', 'globby', 'micromatch', 'minimatch']) {
+    assert.ok(!(library in (manifest.dependencies ?? {})), `${name} expands globs with ${library} again, so guard it`)
+  }
+}
+
 const { GraphQLFileLoader } = formatsRequire('@graphql-tools/graphql-file-loader')
 
-assert.throws(() => new GraphQLFileLoader().resolveGlobsSync(
-  `fixtures/${'{'.repeat(101)}a,b${'}'.repeat(101)}/*.graphql`, { cwd: process.cwd() }
-), /exceeds the maximum depth/)
+assert.deepEqual(
+  new GraphQLFileLoader()
+    .resolveGlobsSync('fixtures/schema/*.{graphql,gql}', { cwd: process.cwd() })
+    .map(file => basename(file))
+    .sort(),
+  ['other.gql', 'query.graphql']
+)
 
 const { defineConfig } = await import(pathToFileURL(join(dirname(fullManifest), 'dist/index.js')).href)
 
