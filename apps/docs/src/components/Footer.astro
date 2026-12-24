@@ -4,6 +4,8 @@ import Default from '@astrojs/starlight/components/Footer.astro'
 import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro'
 import { Badge, Icon, Link } from '@santi020k/lumen-astro'
 
+import { pawlUrl } from '../../../../scripts/successor.mjs'
+
 import DocsFeedback from './DocsFeedback.astro'
 
 const projectLinks = [
@@ -26,7 +28,7 @@ const projectLinks = [
     newTab: true
   },
   {
-    href: 'https://pawl.santi020k.com/',
+    href: pawlUrl,
     icon: 'arrow-right-left',
     label: 'Pawl, the successor',
     newTab: true

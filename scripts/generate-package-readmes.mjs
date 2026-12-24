@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 import { docsOrigin, packageDocs, repositoryOrigin, websiteOrigin } from './docs-packages.mjs'
 import { resolvePublishedReadmeLinks } from './readme-links.mjs'
+import { pawlUrl } from './successor.mjs'
 
 const basicPackageName = '@santi020k/eslint-config-basic'
 const reactPackageName = '@santi020k/eslint-config-react'
@@ -26,7 +27,7 @@ const categoryExamples = {
 }
 
 // A plain quote, because npm does not style GitHub's alert blocks.
-const successorNotice = `> **This package is in maintenance mode. Start new projects with [Pawl](https://pawl.santi020k.com/).**
+const successorNotice = `> **This package is in maintenance mode. Start new projects with [Pawl](${pawlUrl}).**
 >
 > Existing projects can keep using it, or preview the move from the project root without changing a file:
 >

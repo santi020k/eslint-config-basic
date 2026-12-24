@@ -1,6 +1,8 @@
 ---
 import Default from '@astrojs/starlight/components/Banner.astro'
 
+import { pawlUrl } from '../../../../scripts/successor.mjs'
+
 // Starlight renders this at the top of every page, so the maintenance notice cannot be missed on any of them.
 // A page's own `banner` frontmatter, such as the archive notice, follows it.
 const { id } = Astro.locals.starlightRoute
@@ -8,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/u, '')
 const isMovePage = id === 'guide/move-to-pawl'
 
 const action = isMovePage ?
-  { href: 'https://pawl.santi020k.com/', label: 'Open the Pawl docs' } :
+  { href: pawlUrl, label: 'Open the Pawl docs' } :
   { href: `${base}/guide/move-to-pawl/`, label: 'Move to Pawl' }
 ---
 

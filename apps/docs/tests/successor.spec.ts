@@ -2,6 +2,8 @@ import path from 'node:path'
 
 import { expect, test } from '@playwright/test'
 
+import { pawlUrl } from '../../../scripts/successor.mjs'
+
 import { getDocUrls } from './helpers/docs.js'
 
 const moveRoute = '/guide/move-to-pawl/'
@@ -43,7 +45,7 @@ test('the move guide links to Pawl and leads the documentation navigation', asyn
   await page.goto(moveRoute)
 
   await expect(page.getByRole('region', { name: 'Project status' }).getByRole('link'))
-    .toHaveAttribute('href', 'https://pawl.santi020k.com/')
+    .toHaveAttribute('href', pawlUrl)
 
   await expect(page.locator('.sidebar-content a').first()).toContainText('Move to Pawl')
 

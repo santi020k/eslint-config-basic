@@ -5,6 +5,7 @@ description: "ESLint Config Basic is in maintenance mode. Preview the move to Pa
 
 import { Aside } from '@astrojs/starlight/components'
 import RunnerTabs from '../../../components/RunnerTabs.astro'
+import { pawlMigrationUrl } from '../../../../../../scripts/successor.mjs'
 
 ESLint Config Basic is in maintenance mode. [Pawl](https://pawl.santi020k.com/) is its successor: one policy file that runs through Biome, Oxlint or ESLint, formats your code, and records the findings you already have so that only new ones fail.
 
@@ -34,7 +35,7 @@ A project on the default standard gets a `biome.json`, an empty baseline, editor
 
 ## Move an existing project
 
-Commit or stash your work first, so that the migration is the only change in the tree. Run each command at the root of the repository, where `eslint.config.*` is, with your dependencies installed.
+Commit or stash your work first, so that the migration is the only change in the tree. Run each command at the root of the repository, where `eslint.config.*` is, with your dependencies installed. For every option and limit, see <a href={pawlMigrationUrl}>Pawl's migration guide</a>.
 
 ### 1. Preview the move
 
