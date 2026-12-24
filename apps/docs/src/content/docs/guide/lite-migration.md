@@ -1,6 +1,6 @@
 ---
 title: "Move from Lite to Basic"
-description: "In v3, basic replaces lite as the modular default."
+description: "Replace the deprecated @santi020k/eslint-config-lite package with Basic, which has the same modular dependencies in v3."
 ---
 
 `@santi020k/eslint-config-lite` introduced manual framework and integration

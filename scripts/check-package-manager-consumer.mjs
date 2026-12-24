@@ -35,7 +35,7 @@ const installArguments = {
   bun: ['install', '--ignore-scripts'],
   npm: ['install', '--ignore-scripts', '--no-audit', '--no-fund'],
   pnpm: ['install', '--ignore-scripts'],
-  yarn: ['install', '--mode=skip-builds']
+  yarn: ['install', '--mode=skip-build']
 }
 
 try {
@@ -83,10 +83,7 @@ try {
     ...(['bun', 'npm'].includes(manager) && { overrides: transitiveInternalDependencies }),
     private: true,
     ...(manager === 'yarn' && {
-      resolutions: {
-        ...transitiveInternalDependencies,
-        '@darraghor/eslint-plugin-nestjs-typed': '^6.18.0'
-      }
+      resolutions: transitiveInternalDependencies
     }),
     type: 'module'
   }, null, 2))
@@ -105,7 +102,8 @@ try {
   }
 
   if (manager === 'yarn') {
-    writeFileSync(join(consumerDir, '.yarnrc.yml'), 'nodeLinker: node-modules\n')
+    // In CI, Yarn refuses to create a lockfile, and this new project does not have one yet.
+    writeFileSync(join(consumerDir, '.yarnrc.yml'), 'enableImmutableInstalls: false\nnodeLinker: node-modules\n')
   }
 
   writeFileSync(

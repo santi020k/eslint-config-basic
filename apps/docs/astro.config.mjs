@@ -34,10 +34,10 @@ const rehypeDocsMarkdownLinks = () => (tree, file) => {
 }
 
 const siteDescription =
-  'Production-ready ESLint flat-config documentation for JavaScript and TypeScript teams using React, Next.js, Astro, Vue, Nuxt, Svelte, Solid, Angular, NestJS, Hono, Expo, Preact, Qwik, Remix, React Router, TanStack Start, Lit, and opt-in integrations.'
+  'Documentation for ESLint Config Basic, an ESLint 10 flat config for JavaScript and TypeScript in maintenance mode. Learn how to keep using it or move to Pawl, its successor.'
 
 const siteKeywords =
-  'ESLint flat config, JavaScript linting, TypeScript linting, React ESLint, Next.js ESLint, Astro ESLint, Vue ESLint, Nuxt ESLint, Svelte ESLint, Solid ESLint, Angular ESLint, NestJS ESLint, Hono ESLint, Expo ESLint, Preact ESLint, Qwik ESLint, Remix ESLint, React Router ESLint, TanStack Start ESLint, Lit ESLint, developer experience'
+  'ESLint flat config, JavaScript linting, TypeScript linting, React ESLint, Next.js ESLint, Astro ESLint, Vue ESLint, Nuxt ESLint, Svelte ESLint, Solid ESLint, Angular ESLint, NestJS ESLint, Hono ESLint, Expo ESLint, Preact ESLint, Qwik ESLint, React Router ESLint, TanStack Start ESLint, Lit ESLint, developer experience'
 
 const sidebarLinks = items => items.map(item => {
   if ('slug' in item) {
@@ -53,9 +53,16 @@ const sidebarLinks = items => items.map(item => {
   return item
 })
 
+const moveToPawl = {
+  badge: { text: 'Recommended', variant: 'success' },
+  label: 'Move to Pawl',
+  slug: 'guide/move-to-pawl'
+}
+
 const sidebar = sidebarLinks([
   {
     items: [
+      moveToPawl,
       {
         items: [
           { label: 'Introduction', link: '/' },
@@ -141,6 +148,7 @@ const sidebar = sidebarLinks([
   },
   {
     items: [
+      moveToPawl,
       { label: 'Overview', slug: 'v2' },
       { label: 'Getting Started', slug: 'v2/guide/getting-started' },
       { label: 'Installation', slug: 'v2/guide/installation' },
@@ -207,6 +215,7 @@ const sidebar = sidebarLinks([
   },
   {
     items: [
+      moveToPawl,
       { label: 'Overview', slug: 'v1' },
       { label: 'Getting Started', slug: 'v1/guide/getting-started' },
       { label: 'Installation', slug: 'v1/guide/installation' },
@@ -286,6 +295,7 @@ export default defineConfig({
       },
       favicon: '/favicon.svg',
       components: {
+        Banner: './src/components/Banner.astro',
         Footer: './src/components/Footer.astro',
         Head: './src/components/Head.astro',
         Header: './src/components/Header.astro',
@@ -298,7 +308,6 @@ export default defineConfig({
         { attrs: { content: siteKeywords, name: 'keywords' }, tag: 'meta' },
         { attrs: { content: 'summary_large_image', name: 'twitter:card' }, tag: 'meta' },
         {
-          attrs: { is: 'inline' },
           content: `(() => {
             const HIDE_CLASS = 's2k-version-hidden';
             const labels = {
@@ -333,7 +342,6 @@ export default defineConfig({
           tag: 'script'
         },
         {
-          attrs: { is: 'inline' },
           content: `(() => {
             const VERSION_ID = 's2k-version-switcher';
             const getVersion = () => {
@@ -385,6 +393,7 @@ export default defineConfig({
         }
       ],
       lastUpdated: true,
+      routeMiddleware: './src/route-data.ts',
       logo: {
         alt: 'Santi020k ESLint Config',
         src: './src/assets/logo-square.svg',

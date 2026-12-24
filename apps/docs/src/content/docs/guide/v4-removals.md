@@ -1,7 +1,11 @@
 ---
 title: "Planned v4 Removals"
-description: "Compatibility packages and aliases deprecated during the v3 release line."
+description: "The packages and API names deprecated during v3, what replaces each one, and which packages stay supported."
 ---
+
+ESLint Config Basic is in maintenance mode, and no v4 release is scheduled. Everything on this page
+keeps working in v3. If you are choosing what to do next, compare it with
+[moving to Pawl](/guide/move-to-pawl/), which reads your current config whichever packages it uses.
 
 Version 3 keeps two compatibility packages installable so upgrades do not
 break abruptly. npm installations display a deprecation message, the public

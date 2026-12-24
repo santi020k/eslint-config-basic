@@ -1,6 +1,6 @@
 ---
 title: "Extensions"
-description: "The extensions option enables specialized rule packs that are useful across many project types."
+description: "Turn on specialized rule packs such as Unicorn, Regexp, Security, SonarJS and accessibility with the extensions option."
 ---
 
 The `extensions` option enables specialized rule packs that are useful across many project types.
@@ -33,7 +33,11 @@ import { defineConfig, Extension } from '@santi020k/eslint-config-basic'
 
 export default await defineConfig({
   extensions: [
-    Extension.Unicorn, Extension.Security, Extension.Perfectionist, Extension.BestPractices, Extension.Boundaries
+    Extension.Unicorn,
+    Extension.Security,
+    Extension.Perfectionist,
+    Extension.BestPractices,
+    Extension.Boundaries
   ]
 })
 ```

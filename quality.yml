@@ -1,17 +1,24 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 # quality.yml — one code-quality workflow for this repository
-# Tools are auto-detected; entries below make the selected policy explicit.
-# A canonical repository script replaces analyzer checks when one is detected,
-# while the analyzers remain available to `quality format` and `quality fix`.
+# This repository lints itself with the ESLint configuration it publishes, so the
+# repository script runs ESLint, Tilde, type checks, and tests. The adapters below
+# stay available to `quality format`, `quality fix`, and `quality check --only`.
 version: 1
+stack:
+  required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor, eslint-config]
+  # Only the published rules are held. The docs run the current Astro Doctor.
+  exceptions:
+    - path: packages/extensions/package.json
+      package: "@santi020k/eslint-plugin-astro-doctor"
+      version: 1.2.0
+      reason: Later versions need Node 22.22.3 and would put a native compiler in the published bundle.
 output: pretty
 baseline: .quality-baseline.json
 tools:
-  astro-check:
+  actionlint:
     enabled: true
-    check: false
     required: true
-  cspell:
+  astro-check:
     enabled: true
     check: false
     required: true
@@ -23,29 +30,190 @@ tools:
     enabled: true
     check: false
     required: true
+  # The extensions package lists Oxlint as an optional peer for consumers; the repository does not run it.
+  oxlint:
+    enabled: false
+  santi-og:
+    enabled: true
+    required: true
+  tilde:
+    enabled: true
+    check: false
+    required: true
 tasks:
+  # Keep the published ESLint rules in charge of the code they test.
+  pawl:
+    name: Check automation and configuration with Pawl
+    command: pnpm
+    args:
+      [
+        --silent,
+        exec,
+        pawl,
+        check,
+        .github/workflows,
+        .github/actions,
+        quality.yml,
+        pawl.config.mjs,
+        --ci,
+        --format,
+        json,
+      ]
+    required: true
+    parser: pawl-json
   repository-check:
     name: Repository check (pre-push)
     command: pnpm
-    args:
-    - run
-    - pre-push
+    args: [run, pre-push]
     required: true
     parser: generic
+  astro-doctor:
+    name: Astro Doctor
+    command: pnpm
+    args: [--silent, exec, astro-doctor, --require-files, --format, github, --no-telemetry, --fail-on, warning]
+    working_directory: apps/docs
+    required: true
+    extensions: [astro]
+    config_files:
+      - package.json
+      - astro.config.mjs
+      - pnpm-lock.yaml
+    parser: github-annotations
+  # Audits the built docs site, so build it first: `pnpm run docs:build`, then
+  # `quality check --only og-audit`. The report holds about 1.2 KB a page, so the
+  # default 1 MiB output limit fits about 850 pages (the site has about 180). Past
+  # that, raise `max_output_bytes` on this task.
+  og-audit:
+    requires_files: [apps/docs/dist/index.html]
+    name: Social image and metadata audit
+    command: pnpm
+    args: [--silent, exec, santi-og, audit, --config, og.audit.config.mjs, --json, --fail-on-warnings]
+    working_directory: apps/docs
+    required: true
+    parser: santi-og-json
+# .github/workflows/prepare-release.yml keeps the release pull request on release/next up to date,
+# and .github/workflows/release.yml publishes it after the merge.
+release:
+  repository: santi020k/eslint-config-basic
+  workspace:
+    ignore:
+      - "@santi020k/eslint-config-tests"
+      - "@santi020k/playground"
+      - "@playground/*"
+  # Every package keeps its `{name}@{version}` tag. The release workflow adds Basic's umbrella
+  # v{version} release and moves the v3 tag that the GitHub Action follows.
+  after_version:
+    - command: pnpm
+      args: [install, --lockfile-only]
+    - command: node
+      args: [scripts/format-changelogs.mjs]
+    - command: node
+      args: [scripts/sync-docs-changelog.mjs]
+  # The release workflow builds and validates the versioned packages before it publishes.
+  before_publish: []
+# .github/workflows/docs.yml plans the docs deployment, builds and tests the site, deploys it to
+# GitHub Pages, verifies the live site, and then records the deployment for the next plan.
+deploy:
+  targets:
+    docs:
+      package: "@santi020k/eslint-config-docs"
+      # The docs follow published releases: package sources reach the API reference with the
+      # release that publishes them, which brings its changelog.
+      inputs:
+        - packages/*/README.md
+        - packages/basic/CHANGELOG.md
+        - scripts/check-live-docs.mjs
+        - scripts/docs-markdown-links.mjs
+        - scripts/docs-packages.mjs
+        - scripts/generate-api-docs.mjs
+        - scripts/generate-package-readmes.mjs
+        - scripts/prepare-starlight-docs.mjs
+        - scripts/readme-links.mjs
+        - scripts/resolve-docs-commit.mjs
+        - scripts/sync-docs-changelog.mjs
+        - .github/workflows/docs.yml
+      # The workflow builds and tests the site, and actions/deploy-pages publishes it, so Quality
+      # only plans and records this target. Quality needs a step, so this one says where to go.
+      build: false
+      steps:
+        - name: Deploy through the Deploy Docs workflow
+          command: node
+          args:
+            - -e
+            - console.error('GitHub Pages publishes the docs through actions/deploy-pages in .github/workflows/docs.yml.'); process.exit(1)
+      check:
+        urls: [https://eslint.santi020k.com/]
+        revision_url: https://eslint.santi020k.com/release-build.json
 hooks:
   commit-msg:
     steps:
+      # Reads .commitlintrc.json, the rules Commitprompt also follows, without starting Node.js.
       - name: Validate commit message
-        command: pnpm
-        args: [exec, commitprompt, validate, --input]
+        command: quality
+        args: [commit, check]
         pass_hook_args: true
   pre-commit:
     steps:
       - name: Check staged files
         command: pnpm
         args: [run, pre-commit]
+  pre-pull:
+    steps:
+      - name: Check local changes for whitespace errors
+        command: git
+        args: [diff, --check, HEAD, --]
   pre-push:
     steps:
-      - name: Run pre-push gate
+      - name: Check the tool stack
+        command: quality
+        args: [stack, check]
+      - name: Verify the frozen lockfile
         command: pnpm
-        args: [run, pre-push]
+        args: [install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
+      - name: Verify prepared releases
+        command: node
+        args: [scripts/check-local-release.mjs]
+      - name: Test the impact policy
+        command: node
+        args: [--test, scripts/quality-impact.node-test.mjs]
+      - name: Check generated package documentation
+        command: node
+        args: [scripts/generate-package-readmes.mjs, --check]
+      - name: Audit dependencies
+        command: pnpm
+        args: [audit, --audit-level=high]
+      - name: Run release checks including coverage and the docs build
+        command: pnpm
+        args: [run, release:check]
+        env: { DOCS_BASE: "/", DOCS_SITE_URL: "https://eslint.santi020k.com", SYNCKIT_TIMEOUT: "120000" }
+      - name: Lint every workspace
+        command: pnpm
+        args: [exec, turbo, run, lint]
+      - name: Check spelling
+        command: pnpm
+        args: [run, lint:spell]
+      - name: Check workflows, Astro templates, generated cards and built metadata
+        command: quality
+        args: [check, --only, "actionlint,pawl,astro-doctor,santi-og,og-audit", --require-checks]
+      - name: Prepare browsers for documentation tests
+        command: pnpm
+        working_directory: apps/docs
+        args: [exec, playwright, install, chromium, firefox, webkit]
+        env: { PLAYWRIGHT_SKIP_BROWSER_GC: "1" }
+      - name: Run browser, accessibility, visual and Lighthouse checks
+        command: pnpm
+        args: [run, docs:test]
+        env: { CI: "true" }
+      - name: Test packed consumers with every supported package manager
+        command: sh
+        args:
+          - -ec
+          - |
+            if command -v bun >/dev/null 2>&1; then
+              pnpm run check:package-managers -- --manager bun
+            else
+              pnpm --package=bun@1.5.0 dlx --shell-mode 'pnpm run check:package-managers -- --manager bun'
+            fi
+            pnpm run check:package-managers -- --manager npm
+            pnpm run check:package-managers -- --manager pnpm
+            pnpm --package=@yarnpkg/cli-dist@4.19.0 dlx --shell-mode 'pnpm run check:package-managers -- --manager yarn'

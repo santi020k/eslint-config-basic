@@ -23,7 +23,8 @@ import {
   detectPackageManager,
   findPnpmWorkspaceRoot,
   getCatalogPreference,
-  getCompatibleConfigVersion } from './cli-package-manager.js'
+  getCompatibleConfigVersion
+} from './cli-package-manager.js'
 import { handleExplainPreset } from './cli-preset.js'
 import {
   handleBaseline,
@@ -618,6 +619,9 @@ const getCliVersion = (): string => {
   }
 }
 
+// People running `init` or reading the help may be starting a project, so both name the successor.
+const successorGuideUrl = 'https://eslint.santi020k.com/guide/move-to-pawl/'
+
 const printUsage = () => {
   console.log([
     'Usage: basic-eslint <command> [options]',
@@ -668,7 +672,11 @@ const printUsage = () => {
     '  --with-eslint-mcp generate-skill: scaffold the official ESLint MCP server',
     '  --write         Apply safe migrations for commands that support it',
     '  --help, -h      Show this help message',
-    '  --version, -v   Show CLI version'
+    '  --version, -v   Show CLI version',
+    '',
+    'ESLint Config Basic is in maintenance mode. Pawl is its successor.',
+    '  Preview a move  npx @santi020k/pawl migrate --dry-run',
+    `  Read the guide  ${successorGuideUrl}`
   ].join('\n'))
 }
 
@@ -839,6 +847,8 @@ export const handleInit = (cwd: string = process.cwd(), check = false, explicit 
   console.log(`✅ Created ${basename(configPath)} with auto-detected settings!`)
 
   console.log('🚀 Ready to lint!')
+
+  console.log(`\nStarting a new project? Pawl is the successor to this package: ${successorGuideUrl}`)
 }
 
 export const handleUpdate = (cwd: string = process.cwd()) => {

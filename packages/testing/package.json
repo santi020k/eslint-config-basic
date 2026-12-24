@@ -1,11 +1,11 @@
 {
   "name": "@santi020k/eslint-config-testing",
-  "version": "3.1.7",
+  "version": "3.1.8",
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
-  "description": "Testing ESLint configs for eslint-config-basic",
+  "description": "Testing ESLint configs for eslint-config-basic. In maintenance mode; new projects should use @santi020k/pawl.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

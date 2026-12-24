@@ -1,11 +1,10 @@
-# cspell:words tlsv
 name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -16,18 +15,19 @@ concurrency:
 
 jobs:
   impact-plan:
-    name: Quality v2 impact plan (shadow)
+    name: Quality impact plan (shadow)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - name: Install published Quality v2
-        run: |
-          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error https://raw.githubusercontent.com/santi020k/quality/ff490e9efbd5fdfbdb1e6c404f1741d04c57f585/install.sh -o "$RUNNER_TEMP/install-quality.sh"
-          QUALITY_INSTALL_DIR="$RUNNER_TEMP/quality-bin" sh "$RUNNER_TEMP/install-quality.sh" santi020k/quality v2.0.0
-          echo "$RUNNER_TEMP/quality-bin" >> "$GITHUB_PATH"
+      - name: Install the pinned Quality CLI
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+      # Offline: it compares the repository with the santi020k tool versions that the pinned
+      # Quality recommends, so it changes only with this repository.
+      - name: Check santi020k tool versions
+        run: quality stack check
       - name: Test conservative policy and gate
         run: node --test scripts/quality-impact.node-test.mjs
       - name: Record source-only plan
@@ -35,12 +35,12 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_REF: ${{ github.head_ref }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$BASE_SHA" && "$HEAD_REF" != release/* && "$HEAD_REF" != changeset-release/* ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$BASE_SHA" && "$HEAD_REF" != release/* ]]; then
             quality impact plan --base "$BASE_SHA" --head HEAD --format json > "$RUNNER_TEMP/quality-impact.json"
           else
             quality impact plan --full --format json > "$RUNNER_TEMP/quality-impact.json"
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: quality-impact-${{ github.run_attempt }}
           path: ${{ runner.temp }}/quality-impact.json
@@ -66,7 +66,7 @@ jobs:
         run: |
           required=true
 
-          if [[ "${GITHUB_EVENT_NAME}" == 'pull_request' && "${HEAD_REF}" != 'changeset-release/main' && "${HEAD_REF}" != release/v* ]]; then
+          if [[ "${GITHUB_EVENT_NAME}" == 'pull_request' && "${HEAD_REF}" != 'release/next' && "${HEAD_REF}" != release/v* ]]; then
             if files=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PULL_REQUEST}/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)') \
               && [[ -n "${files}" && "${CHANGED_FILES}" -lt 3000 ]]; then
               required=false
@@ -91,7 +91,7 @@ jobs:
 
   contracts:
     name: Affected integration
-    if: github.event_name != 'pull_request' || (github.head_ref != 'changeset-release/main' && !startsWith(github.head_ref, 'release/v'))
+    if: github.event_name != 'pull_request' || (github.head_ref != 'release/next' && !startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -104,12 +104,13 @@ jobs:
       TURBO_SCM_HEAD: ${{ github.sha }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
           task-cache-key: ci-contracts
@@ -123,14 +124,14 @@ jobs:
         run: pnpm run test:affected
 
   build:
-    if: github.event_name != 'pull_request' || (github.head_ref != 'changeset-release/main' && !startsWith(github.head_ref, 'release/v'))
+    if: github.event_name != 'pull_request' || (github.head_ref != 'release/next' && !startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     strategy:
       fail-fast: false
       matrix:
-        node-version: [ 22.x, 24.x ]
+        node-version: [22.x, 24.x]
 
     # Turbo remote cache — set TURBO_TOKEN and TURBO_TEAM in repo secrets for cross-run caching
     # See: https://turbo.build/repo/docs/ci/github-actions#remote-caching
@@ -146,12 +147,13 @@ jobs:
       SYNCKIT_TIMEOUT: 120000
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version: ${{ matrix.node-version }}
           node-version-file: ${{ matrix.node-version == '22.x' && '.nvmrc' || '' }}
           task-cache-path: .turbo/cache
@@ -194,7 +196,7 @@ jobs:
 
   package-validation:
     name: Affected package artifacts (Node 22.x)
-    if: github.event_name != 'pull_request' || (github.head_ref != 'changeset-release/main' && !startsWith(github.head_ref, 'release/v'))
+    if: github.event_name != 'pull_request' || (github.head_ref != 'release/next' && !startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -207,12 +209,13 @@ jobs:
       TURBO_SCM_HEAD: ${{ github.sha }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
           task-cache-key: ci-package-validation
@@ -224,6 +227,8 @@ jobs:
         run: pnpm exec turbo run build --affected --concurrency=50%
       - name: Dry-run affected publish artifacts
         run: pnpm run check:publish-dry-run -- --allow-empty
+      - name: Check that affected bundles run on every platform
+        run: pnpm run check:portable-bundles -- --allow-empty
       - name: Check affected published types (attw)
         run: pnpm run check:attw -- --allow-empty
 
@@ -246,10 +251,11 @@ jobs:
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version: ${{ matrix.node-version }}
           node-version-file: ${{ matrix.node-version == '22.x' && '.nvmrc' || '' }}
           task-cache-path: .turbo/cache
@@ -260,18 +266,20 @@ jobs:
           echo "QUALITY_TASK_RUNTIME=$(node --version)-$(pnpm --version)-$(node -p 'process.platform + "/" + process.arch')" >> "$GITHUB_ENV"
       - name: Setup Bun
         if: matrix.manager == 'bun'
-        uses: oven-sh/setup-bun@v2
-      - name: Setup Yarn
-        if: matrix.manager == 'yarn'
-        run: corepack install --global yarn@stable
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - name: Build lean consumer packages
         run: pnpm exec turbo run build --filter=@santi020k/eslint-config-basic... --concurrency=50%
       - name: Verify packed consumer
+        if: matrix.manager != 'yarn'
         run: pnpm run check:package-managers -- --manager ${{ matrix.manager }}
+      # The runner's own yarn is Yarn Classic, which ignores options it does not know.
+      - name: Verify packed consumer with modern Yarn
+        if: matrix.manager == 'yarn'
+        run: pnpm --package=@yarnpkg/cli-dist@4.19.0 dlx --shell-mode 'pnpm run check:package-managers -- --manager yarn'
 
   release-candidate:
     name: Full release candidate
-    if: github.event_name == 'pull_request' && (github.head_ref == 'changeset-release/main' || startsWith(github.head_ref, 'release/v'))
+    if: github.event_name == 'pull_request' && (github.head_ref == 'release/next' || startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 40
 
@@ -281,12 +289,13 @@ jobs:
       SYNCKIT_TIMEOUT: 120000
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
           task-cache-key: ci-release-candidate
@@ -316,14 +325,14 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       # Restoring the ~600 MB pnpm store on Windows takes longer than downloading
       # it, so this job installs straight from the registry. The task cache is
       # keyed by operating system and only replays builds produced on Windows.
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
           node-version-file: .nvmrc
           cache: "false"
@@ -340,7 +349,7 @@ jobs:
 
   release-node24:
     name: Release compatibility (Node 24.x)
-    if: github.event_name == 'pull_request' && (github.head_ref == 'changeset-release/main' || startsWith(github.head_ref, 'release/v'))
+    if: github.event_name == 'pull_request' && (github.head_ref == 'release/next' || startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -349,10 +358,11 @@ jobs:
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version: 24.x
           task-cache-path: .turbo/cache
           task-cache-key: ci-release-node24
@@ -368,10 +378,21 @@ jobs:
   quality-gate:
     name: Quality gate
     if: always()
-    needs: [scope, impact-plan, contracts, build, package-validation, package-manager-consumers, release-candidate, release-node24, windows-smoke]
+    needs:
+      [
+        scope,
+        impact-plan,
+        contracts,
+        build,
+        package-validation,
+        package-manager-consumers,
+        release-candidate,
+        release-node24,
+        windows-smoke,
+      ]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Verify every selected job
         env:
           REQUIRED_RESULTS: ${{ toJSON(needs) }}

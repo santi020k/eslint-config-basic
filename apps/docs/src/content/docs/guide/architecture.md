@@ -1,6 +1,6 @@
 ---
 title: Architecture Notes
-description: Contributor-facing architecture boundaries for the monorepo.
+description: "How the ESLint Config Basic monorepo is split into packages, how the composer loads them, and which boundaries contributors must keep."
 ---
 
 This document defines contributor-facing architecture boundaries for the monorepo.

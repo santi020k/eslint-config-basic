@@ -2,16 +2,22 @@
   <a href="https://eslint.santi020k.com/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
-      <img src="assets/readme/hero-light.svg" alt="ESLint Config Basic — Less setup. Clearer feedback." width="1200" height="360">
+      <img src="assets/readme/hero-light.svg" alt="ESLint Config Basic — Less setup. Clearer feedback." width="1200">
     </picture>
   </a>
 </p>
 
 <h1 align="center">@santi020k/eslint-config-basic</h1>
 
-> **Maintenance mode.** ESLint Config Basic remains available for existing projects. Active development has moved to [Pawl](https://pawl.santi020k.com/), the recommended starting point for new projects.
+> **This package is in maintenance mode. Start new projects with [Pawl](https://pawl.santi020k.com/).**
 >
-> Pawl runs a shared lint policy with Biome, Oxlint, or ESLint. It also coordinates formatting, tracks existing findings in a baseline, and reports findings in a format coding agents can use. If you already use ESLint Config Basic, start with the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/) and preview the changes from your project root with `npx @santi020k/pawl migrate --dry-run`. You can keep ESLint as your lint engine.
+> Existing projects can keep using it, or preview the move from the project root without changing a file:
+>
+> ```sh
+> npx @santi020k/pawl migrate --dry-run
+> ```
+>
+> [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/) covers who should move, how options map and how to keep ESLint as your linter.
 
 <p align="center">
   <strong>A lean foundation for consistent JavaScript and TypeScript quality.</strong><br>
@@ -37,7 +43,29 @@ and opt-in framework packages.
   <a href="https://github.com/santi020k/eslint-config-basic/issues/new/choose">Get help</a>
 </p>
 
-**Explore:** [Quick start](#quick-start) · [Why v3 changed dependency ownership](#why-v3-changed-dependency-ownership) · [Custom configuration](#custom-configuration) · [Package choice](#package-choice) · [CLI](#cli) · [Compatibility](#compatibility)
+**Explore:** [Move to Pawl](#move-to-pawl) · [Quick start](#quick-start) · [Why v3 changed dependency ownership](#why-v3-changed-dependency-ownership) · [Custom configuration](#custom-configuration) · [Package choice](#package-choice) · [CLI](#cli) · [Compatibility](#compatibility)
+
+## Move to Pawl
+
+[Pawl](https://github.com/santi020k/pawl) keeps one lint and format policy for Biome, Oxlint or ESLint, and
+records the findings you already have so that only new ones fail.
+
+| Your project | What I recommend |
+| --- | --- |
+| **New** | `npx @santi020k/pawl init` |
+| **On v3 and in active development** | Preview the move below, then decide |
+| **On v3, stable and rarely touched** | Stay. Every v3 package remains on npm |
+| **On v1 or v2** | Skip v3. The preview below reads your config too |
+
+Preview from the root of the repository. The dry run changes no files:
+
+```sh
+npx @santi020k/pawl migrate --adopt-standard --existing-files-only --dry-run
+```
+
+Run it again without `--dry-run` to write the policy. Your old config stays next to it as a backup.
+[The complete guide](https://eslint.santi020k.com/guide/move-to-pawl/) covers each step, how options map, how
+to keep ESLint as your linter and how to roll back.
 
 ## Choose your path
 
@@ -291,7 +319,7 @@ tracks compatibility APIs that are deprecated during v3.
 ## Contribute and get support
 
 - [Report a reproducible bug](https://github.com/santi020k/eslint-config-basic/issues/new/choose), ask a setup question, or propose a framework integration.
-- [Read the contribution guide](.github/CONTRIBUTING.md) for workspace setup, behavioral tests, and the release checks.
+- [Read the contribution guide](.github/CONTRIBUTING.md) for workspace setup, behavioral tests, the hooks and the release checks.
 - [Report security vulnerabilities privately](.github/SECURITY.md); keep credentials and private project data out of public issues.
 - [Read the changelog](https://eslint.santi020k.com/guide/changelog/) before upgrading.
 
@@ -303,7 +331,3 @@ Built by [Santiago Molina](https://santi020k.com), alongside
 ## License
 
 MIT © [santi020k](https://santi020k.com). See [LICENSE](LICENSE).
-
-## Repository validation rollout
-
-See [Quality v2 rollout](QUALITY-ROLLOUT.md) for impact planning, task caches and release validation boundaries.

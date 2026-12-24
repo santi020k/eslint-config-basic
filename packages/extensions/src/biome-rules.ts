@@ -6,8 +6,6 @@ import type { TSESLint } from '@typescript-eslint/utils'
  * Biome or the bundled ESLint plugins add or remove equivalent rules.
  */
 const BIOME_RULE_NAMES = [
-  '@stylistic/array-bracket-spacing',
-  '@stylistic/array-element-newline',
   '@stylistic/arrow-parens',
   '@stylistic/arrow-spacing',
   '@stylistic/block-spacing',
@@ -18,8 +16,6 @@ const BIOME_RULE_NAMES = [
   '@stylistic/computed-property-spacing',
   '@stylistic/dot-location',
   '@stylistic/eol-last',
-  '@stylistic/function-call-argument-newline',
-  '@stylistic/function-paren-newline',
   '@stylistic/generator-star-spacing',
   '@stylistic/implicit-arrow-linebreak',
   '@stylistic/indent',
@@ -39,6 +35,7 @@ const BIOME_RULE_NAMES = [
   '@stylistic/key-spacing',
   '@stylistic/keyword-spacing',
   '@stylistic/lines-around-comment',
+  '@stylistic/list-style',
   '@stylistic/max-len',
   '@stylistic/max-statements-per-line',
   '@stylistic/member-delimiter-style',
@@ -53,8 +50,6 @@ const BIOME_RULE_NAMES = [
   '@stylistic/no-tabs',
   '@stylistic/no-trailing-spaces',
   '@stylistic/no-whitespace-before-property',
-  '@stylistic/object-curly-spacing',
-  '@stylistic/object-property-newline',
   '@stylistic/operator-linebreak',
   '@stylistic/padded-blocks',
   '@stylistic/quote-props',

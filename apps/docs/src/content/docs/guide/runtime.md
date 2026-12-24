@@ -1,6 +1,6 @@
 ---
 title: "Runtime"
-description: "The runtime option controls which global variables are available during linting. Picking the wrong runtime leads to false positives for globals that are not available in your actual execution environment."
+description: "Choose the runtime option, such as Node, browser, Bun or Cloudflare, so ESLint knows the global variables your code can use."
 ---
 
 The `runtime` option controls which global variables are available during linting. Picking the wrong runtime leads to false positives for globals that are not available in your actual execution environment.

@@ -1,7 +1,7 @@
 const isCommit = value => typeof value === 'string' && /^[a-f\d]{40}$/u.test(value)
 const isSuccessfulRelease = run => run?.name === 'Release' && run.conclusion === 'success' && isCommit(run.head_sha)
 const belongsToRepository = (branch, repository) => branch?.repo?.full_name === repository
-const isReleaseBranch = ref => ref === 'changeset-release/main' || (typeof ref === 'string' && ref.startsWith('release/v'))
+const isReleaseBranch = ref => ref === 'release/next' || (typeof ref === 'string' && ref.startsWith('release/v'))
 
 const isMergedReleasePullRequest = (pullRequest, repository) => Boolean(pullRequest.merged_at) &&
   isCommit(pullRequest.merge_commit_sha) &&

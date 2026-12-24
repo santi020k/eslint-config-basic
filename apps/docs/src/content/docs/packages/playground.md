@@ -1,6 +1,6 @@
 ---
 title: "Playground Package"
-description: "Package: @santi020k/playground"
+description: "The private workspace of framework playgrounds that checks ESLint Config Basic against real projects."
 ---
 
 Package: `@santi020k/playground`

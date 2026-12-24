@@ -41,7 +41,7 @@ This policy defines how the current v3 docs and frozen v2/v1 archives coexist.
 
 ## Contribution Checklist
 
-- Record publishable docs changes through Changesets; do not hand-edit generated
+- Record publishable docs changes through change files (`pnpm run changeset`); do not hand-edit generated
   changelog entries.
 - If an archive must be edited for an emergency, explain the reason in the PR.
 - Validate with:

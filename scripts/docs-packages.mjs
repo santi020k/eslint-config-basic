@@ -216,8 +216,8 @@ export const packageDocs = [
   },
   {
     description: 'Compatibility wrapper for projects migrating from the v2 Lite composer.\n' +
-      'Version 3 re-exports the lean `@santi020k/eslint-config-basic` API; new projects\n' +
-      'should install and import the Basic package directly.',
+      'Version 3 re-exports the lean `@santi020k/eslint-config-basic` API; projects that\n' +
+      'stay on v3 should install and import the Basic package directly.',
     docsPath: '/packages/lite',
     packageName: '@santi020k/eslint-config-lite',
     packagePath: 'packages/lite',

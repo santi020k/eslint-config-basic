@@ -1,0 +1,22 @@
+// Written by pawl for the "testing-library" guard. Run "pawl sync" to update it; do not edit it.
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+  `await $query($...)` as $match where {
+    $query <: r"^(?:get|query)(?:All)?By(?:LabelText|PlaceholderText|Text|AltText|Title|DisplayValue|Role|TestId)$",
+    register_diagnostic(span = $match, message = "getBy, getAllBy, queryBy and queryAllBy queries are synchronous. Drop the await, or use a findBy query.", severity = "error")
+  },
+  `await $object.$query($...)` as $match where {
+    $query <: r"^(?:get|query)(?:All)?By(?:LabelText|PlaceholderText|Text|AltText|Title|DisplayValue|Role|TestId)$",
+    register_diagnostic(span = $match, message = "getBy, getAllBy, queryBy and queryAllBy queries are synchronous. Drop the await, or use a findBy query.", severity = "error")
+  },
+  `const $names = render($...)` as $match where {
+    $names <: r"^\{[^{}]*\b(?:get|query|find)(?:All)?By(?:LabelText|PlaceholderText|Text|AltText|Title|DisplayValue|Role|TestId)\b[^{}]*\}$",
+    register_diagnostic(span = $match, message = "Query through screen, such as screen.getByText(), not through the queries that render() returns.", severity = "error")
+  },
+  `render($...).$query($...)` as $match where {
+    $query <: r"^(?:get|query|find)(?:All)?By(?:LabelText|PlaceholderText|Text|AltText|Title|DisplayValue|Role|TestId)$",
+    register_diagnostic(span = $match, message = "Query through screen, such as screen.getByText(), not through the queries that render() returns.", severity = "error")
+  }
+}

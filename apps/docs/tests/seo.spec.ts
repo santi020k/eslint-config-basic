@@ -39,6 +39,28 @@ test.describe('SEO', () => {
     await expect(ogTitle).toHaveAttribute('content', /Installation/)
   })
 
+  for (const route of ['/', '/guide/installation/', '/v2/guide/installation/']) {
+    test(`${route} describes a reference page with a full locale and a touch icon`, async ({ page, request }) => {
+      await page.goto(route)
+
+      await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website')
+
+      await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US')
+
+      await expect(page.locator('meta[property^="article:"]')).toHaveCount(0)
+
+      const touchIcon = page.locator('link[rel="apple-touch-icon"]')
+
+      await expect(touchIcon).toHaveCount(1)
+
+      const response = await request.get(await touchIcon.getAttribute('href') ?? '')
+
+      expect(response.ok()).toBe(true)
+
+      expect(response.headers()['content-type']).toBe('image/png')
+    })
+  }
+
   test('every page should have a canonical URL', async ({ page }) => {
     await page.goto('/')
 

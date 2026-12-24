@@ -1,8 +1,6 @@
 ---
 title: "Installation"
-description: "Choose the lean modular v3 package or the batteries-included full package."
-banner:
-  content: 'ESLint Config Basic is in maintenance mode. Use <a href="https://pawl.santi020k.com/">Pawl</a> for new projects. Existing projects can follow the <a href="https://pawl.santi020k.com/guide/migrate/">migration guide</a> and keep ESLint as their lint engine.'
+description: "Choose the lean, modular ESLint Config Basic v3 package or the batteries-included full package, and see the Node, ESLint and TypeScript versions they need."
 ---
 
 import InstallTabs from '../../../components/InstallTabs.astro'
@@ -28,9 +26,9 @@ npm install -D @santi020k/eslint-config-react
 npm install -D @santi020k/eslint-config-next @santi020k/eslint-config-react
 ```
 
-Meta-frameworks also need the config they imply: Next.js, Expo, React Router,
-and Remix need React; Nuxt and Slidev need Vue; TanStack Start needs React or
-Solid. Each framework guide has the exact install command.
+Meta-frameworks also need the config they imply: Next.js, Expo, and React Router
+need React; Nuxt and Slidev need Vue; TanStack Start needs React or Solid. Each
+framework guide has the exact install command.
 
 Add the relevant category packages when enabling testing, formats, libraries,
 tools, or extension features:
@@ -110,7 +108,7 @@ Run `basic-eslint explain` to see why a feature was detected and
 | :--- | :--- |
 | Node.js | `>=22.19.0` |
 | ESLint | `^10.0.0` |
-| TypeScript | `>=5.0.0` when enabled |
+| TypeScript | `>=5.0.0 <7.0.0` when enabled |
 
 ### Package versions
 

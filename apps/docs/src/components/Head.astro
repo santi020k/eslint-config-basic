@@ -1,12 +1,15 @@
 ---
 import type { StarlightRouteData } from '@astrojs/starlight/route-data'
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import StarlightMetadataHead from '@santi020k/og/astro/starlight'
 import { serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
 
+import { archiveTitle } from '../data/archive-title'
 import { readDocumentMetadata } from '../data/document-metadata'
 
 const route: StarlightRouteData = Astro.locals.starlightRoute
-const { description, title } = readDocumentMetadata(route.entry, route.siteTitle)
+const { description, title: documentTitle } = readDocumentMetadata(route.entry, route.siteTitle)
+const title = archiveTitle(route.id, documentTitle)
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href
 const indexable = Astro.url.pathname !== '/404' && Astro.url.pathname !== '/404/'
 
@@ -21,13 +24,15 @@ undefined
 ---
 
 <StarlightMetadataHead {...Astro.props}><slot /></StarlightMetadataHead>
-<link rel="preload" href="/fonts/montserrat-variable-font-wght.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
 <meta name="robots" content={indexable ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, nofollow'} />
 <meta name="twitter:url" content={canonical} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 {schema && <script type="application/ld+json" is:inline set:html={schema} />}
 <link id="s2k-theme-favicon" rel="icon" type="image/svg+xml" href="/favicon-light.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
 <meta id="s2k-theme-color" name="theme-color" content="#faf9fb" />
 <script is:inline>
   (() => {

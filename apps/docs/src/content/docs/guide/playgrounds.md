@@ -1,6 +1,6 @@
 ---
 title: "Playgrounds"
-description: "The playground packages are one of the best parts of this repository."
+description: "Small real projects for each supported framework, used to check ESLint Config Basic against the tools people run."
 ---
 
 The playground packages are one of the best parts of this repository.

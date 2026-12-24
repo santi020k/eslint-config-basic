@@ -1,6 +1,6 @@
 ---
 title: "Migrating from v1 to v2"
-description: "Version 2 moves the npm-level public API to a single package: @santi020k/eslint-config-basic."
+description: "Move an ESLint Config Basic v1 setup to v2, where one npm package, @santi020k/eslint-config-basic, replaced several."
 ---
 
 Version 2 moves the npm-level public API to a single package: `@santi020k/eslint-config-basic`.

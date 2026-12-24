@@ -10,7 +10,7 @@ const isTrustedPullRequest = (pullRequest, repository, candidate) => {
   return pullRequest.head?.repo?.full_name === repository
 }
 
-const validateVersionedBranch = (branch, version, previousVersion) => {
+export const validateVersionedBranch = (branch, version, previousVersion) => {
   const expectedVersion = branch.startsWith('release/v') ? branch.slice('release/v'.length) : ''
 
   if (!valid(expectedVersion) || expectedVersion.includes('-') || expectedVersion.includes('+') || expectedVersion !== version) {
@@ -41,8 +41,9 @@ export const validateReleaseSource = ({ eventName, ref, pullRequest, repository,
     throw new Error('Publishing requires a merged release pull request from this repository into main.')
   }
 
-  // Independent Changesets releases may bump only another package.
-  if (pullRequest.head.ref === 'changeset-release/main') return
+  // The release pull request that `quality release pr` keeps on release/next may bump
+  // only another package.
+  if (pullRequest.head.ref === 'release/next') return
 
   validateVersionedBranch(pullRequest.head.ref, version, previousVersion)
 }

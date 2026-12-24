@@ -106,6 +106,38 @@ const ruleContracts: RuleContract[] = [
   { config: slidevConfig() as Record<string, unknown>[], name: 'slidev', requiredRules: ['n/no-unpublished-import'] }
 ]
 
+const isRecord = (value: unknown): value is Record<string, unknown> => (
+  typeof value === 'object' && value !== null
+)
+
+/**
+ * Rule definitions of the Stylistic plugin instance that core registers.
+ */
+const getStylisticRules = (): Record<string, unknown> => {
+  for (const entry of coreConfig) {
+    const rules = entry.plugins?.['@stylistic']?.rules
+
+    if (rules) return rules
+  }
+
+  return {}
+}
+
+/**
+ * Stylistic rule names a config references that the plugin removed or deprecated.
+ */
+const findStaleStylisticRules = (config: Record<string, unknown>[]): string[] => {
+  const stylisticRules = getStylisticRules()
+
+  return extractRuleNames(config)
+    .filter(rule => rule.startsWith('@stylistic/'))
+    .filter(rule => {
+      const definition = stylisticRules[rule.slice('@stylistic/'.length)]
+
+      return !isRecord(definition) || (isRecord(definition.meta) && Boolean(definition.meta.deprecated))
+    })
+}
+
 describe('Config Rule Contracts', () => {
   test.each(ruleContracts)('$name exposes its framework rule families', ({ config, requiredPrefixes = [], requiredRules = [] }) => {
     const rules = extractRuleNames(config)
@@ -115,6 +147,10 @@ describe('Config Rule Contracts', () => {
     for (const prefix of requiredPrefixes) {
       expect(rules.some(rule => rule.startsWith(prefix)), `missing rule family ${prefix}`).toBe(true)
     }
+  })
+
+  test.each(ruleContracts)('$name references only current Stylistic rules', ({ config }) => {
+    expect(findStaleStylisticRules(config)).toEqual([])
   })
 })
 

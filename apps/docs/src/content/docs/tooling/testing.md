@@ -1,6 +1,6 @@
 ---
 title: "Testing"
-description: "The testing option enables linting support for test runners, test environments, and testing-oriented utilities."
+description: "Turn on rules for Vitest, Jest, Playwright, Cypress and Testing Library with the testing option."
 ---
 
 The `testing` option enables linting support for test runners, test environments, and testing-oriented utilities.

@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Start a new project with Pawl, the successor
+    url: https://eslint.santi020k.com/guide/move-to-pawl/
+    about: ESLint Config Basic is in maintenance mode. See who should move, how options map, and how to keep ESLint
   - name: Project documentation
     url: https://eslint.santi020k.com
     about: Installation, framework guides, CLI workflows, and migration help

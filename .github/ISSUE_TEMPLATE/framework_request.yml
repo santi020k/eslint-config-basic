@@ -6,6 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
+        ESLint Config Basic is in maintenance mode, so new frameworks and integrations go into [Pawl](https://github.com/santi020k/pawl/issues/new/choose), its successor.
+        Use this form only for something that existing v3 projects need to keep working.
+
         Use this template to request a new **framework package** (e.g. a new UI framework like Ember) or a new **optional integration** (e.g. a library-specific rule set like Drizzle or tRPC).
 
         - **Framework** → a bundled `@santi020k/eslint-config-<name>` package enabled via `frameworks: { name: true }`

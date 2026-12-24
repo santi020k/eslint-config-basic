@@ -1,6 +1,6 @@
 ---
 title: "Presets"
-description: "Presets are named bundles of default options that give a project a sensible starting point without requiring every option to be listed explicitly."
+description: "Named bundles of default options that give an app, library or monorepo a sensible start without listing every setting."
 ---
 
 Presets are named bundles of default options that give a project a sensible starting point without requiring every option to be listed explicitly. A preset sets defaults for `typescript`, `runtime`, `tools`, `extensions`, and `strict` — you can override any of those on top of it.

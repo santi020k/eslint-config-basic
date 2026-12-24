@@ -60,12 +60,12 @@ Link to the issue this PR resolves, e.g. "Resolves #123"
 ## Changeset
 
 <!--
-If your change affects published packages, you must include a changeset.
-Run `pnpm run changeset` to create one — it will ask which packages are affected and the bump type (patch/minor/major).
-The changeset bot will also comment on this PR if a changeset is missing.
+If your change affects published packages, you must include a change file.
+Run `pnpm run changeset` (`quality release add`) to create one — it will ask which packages are affected and the bump type (patch/minor/major).
+The Changeset Check workflow fails if a published package changed without one.
 -->
 
-- [ ] I have added a changeset (`pnpm run changeset`) or this PR does not require one (e.g. docs, CI, tests only)
+- [ ] I have added a change file (`pnpm run changeset`) or this PR does not require one (e.g. docs, CI, tests only)
 
 ## How to Test
 

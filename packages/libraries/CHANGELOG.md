@@ -1,5 +1,19 @@
 # @santi020k/eslint-config-libraries
 
+## 3.2.0
+
+### Minor Changes
+
+- Update `eslint-plugin-storybook` to 11.1 and accept Storybook 11 next to Storybook 10 as the optional peer. The Storybook config gains `storybook/static-csf-properties` as an error. It reports `title`, `id`, `tags`, `includeStories` and `excludeStories` values that Storybook cannot read without running the file, such as `title: getTitle()`. It replaces `storybook/meta-inline-properties`, which no longer exists. If your own config enables the old rule, delete that entry, because ESLint stops on a rule it cannot find.
+
+### Patch Changes
+
+- ESLint Config Basic is in maintenance mode, and [Pawl](https://pawl.santi020k.com/) is its successor. The README and npm description of every package now say so and link to [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/). No package, import or option is removed, and the supported Node, ESLint and TypeScript ranges stay the same.
+
+- Refresh the plugin dependencies. typescript-eslint moves to 8.77, which treats `React` as unused when the tsconfig uses the automatic JSX runtime. Unicorn moves to 81, `@eslint/markdown` to 9, the HTML plugin to 0.70, the bundled GraphQL plugin to 5 (GraphQL 16 or 17), Storybook's plugin to 11.1, the Vue plugin to 10.14, the Angular plugin to 22.9, the Vercel AI security plugin to 3, `eslint-plugin-solid` to 0.20, `eslint-config-expo` to 58 and the bundled Next.js plugin to 16.5. The Node, ESLint and TypeScript ranges you need are unchanged.
+
+- Updated dependency: @santi020k/eslint-config-core@3.3.0
+
 ## 3.1.7
 
 ### Patch Changes

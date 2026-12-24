@@ -17,26 +17,30 @@ jobs:
     name: Require changeset
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Skip for version-packages PRs, release/* branches, and skip-changelog label
+    # Skip release/* branches, including the release/next pull request, and the skip-changelog label
     if: >-
       ${{
         !contains(github.event.pull_request.labels.*.name, 'skip-changelog') &&
-        !startsWith(github.event.pull_request.title, 'chore(release): version packages') &&
         !startsWith(github.head_ref, 'release/')
       }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
+      # Both checks read files only, so the job installs no dependencies.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
-      - name: Assert changeset present
-        run: pnpm exec changeset status --since=origin/main
+      - name: Install the pinned Quality CLI
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+
+      # Fails when a public package changed and no change file describes it, and writes what
+      # merging the pull request would release to the job summary.
+      - name: Assert change file present
+        run: quality release status --since origin/main --format markdown >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep Full releases synchronized with aggregated packages
-        run: pnpm run check:full-release
+        run: node scripts/check-full-release.mjs .

@@ -1,6 +1,6 @@
 ---
 title: "Lite Package"
-description: "The v2 modular package, retained as a v3 compatibility path."
+description: "The deprecated v2 modular package, kept as a v3 compatibility path that re-exports ESLint Config Basic."
 ---
 
 `@santi020k/eslint-config-lite` remains available for existing projects, but it
@@ -13,5 +13,5 @@ one-line recommended entry.
 + import { defineConfig } from '@santi020k/eslint-config-basic'
 ```
 
-New projects should follow [Installation](/guide/installation/). Existing lite
-projects can follow [Move from Lite to Basic](/guide/lite-migration/).
+Existing Lite projects can follow [Move from Lite to Basic](/guide/lite-migration/) or go
+straight to [Pawl](/guide/move-to-pawl/), the choice for new projects.

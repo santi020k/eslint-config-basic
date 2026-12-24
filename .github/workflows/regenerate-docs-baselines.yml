@@ -1,0 +1,36 @@
+name: Regenerate docs baselines
+
+# The docs build job runs on Ubuntu ARM, so its screenshot baselines must come from that
+# runner. Run this on a branch after an intended visual change, download the artifact, and
+# commit the *-linux.png files it holds next to the macOS ones.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        with:
+          cache-save: default-branch
+          node-version-file: .nvmrc
+      - run: pnpm run build
+      - run: pnpm run docs:build
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: apps/docs
+      - run: pnpm exec playwright test tests/visual.spec.ts --project chromium --update-snapshots --reporter=dot
+        working-directory: apps/docs
+      - run: pnpm exec playwright test tests/visual.spec.ts --project chromium --reporter=dot
+        working-directory: apps/docs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-visual-baselines-linux
+          retention-days: 7
+          path: apps/docs/tests/visual.spec.ts-snapshots/*-linux.png

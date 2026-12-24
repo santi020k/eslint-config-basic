@@ -19,20 +19,36 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          # The token stays out of .git/config, so installing the project cannot push.
+          persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
-      - name: Create or update Changesets release pull request
-        uses: changesets/action@v2.1.2
-        with:
-          version-script: pnpm run version-packages
-          commit-message: "chore(release): version packages"
-          pr-title: "chore(release): version packages"
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          # The after_version commands update the lockfile and changelogs without node_modules.
+          install: false
+
+      - name: Install the pinned Quality CLI
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+
+      - name: Let the release step push with its own token
+        # Git asks gh for credentials from here on, and gh reads the GH_TOKEN of the step that pushes.
         env:
-          HUSKY: 0
+          GH_TOKEN: ${{ github.token }}
+        run: gh auth setup-git
+
+      # Quality versions the pending change files on release/next, runs the after_version
+      # commands in quality.yml, and opens or updates the release pull request. It does
+      # nothing while another release/* pull request is open, such as a release/vX.Y.Z
+      # candidate branch.
+      - name: Prepare the release pull request
+        # Without pending change files there is nothing to prepare.
+        if: hashFiles('.changeset/*.md', '!.changeset/README.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: quality release pr

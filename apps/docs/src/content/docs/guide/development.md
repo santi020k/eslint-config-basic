@@ -1,6 +1,6 @@
 ---
 title: Development Guide
-description: Local development setup, commands, structure, and validation workflows.
+description: "Set up the ESLint Config Basic repository, find your way around the workspace, and run the checks a change must pass."
 ---
 
 ## Quick Start
@@ -8,7 +8,7 @@ description: Local development setup, commands, structure, and validation workfl
 ```bash
 # Enable corepack and use pnpm
 corepack enable
-corepack use pnpm@11.6.0
+corepack use pnpm@12.30.1
 
 # Install dependencies
 pnpm install
@@ -45,8 +45,8 @@ binary before running `pnpm run hooks:install`:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/main/install.sh \
-  | sh -s -- santi020k/quality v1.1.1
+  https://raw.githubusercontent.com/santi020k/quality/v4.5.1/install.sh \
+  | sh -s -- santi020k/quality v4.5.1
 
 quality --version
 pnpm run hooks:install

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-// Changesets indents paragraph separators in multiline release notes. Preserve
+// Release notes can indent paragraph separators in multiline entries. Preserve
 // meaningful Markdown hard breaks and code indentation; normalize blank lines only.
 export const normalizeChangelogWhitespace = content => content.replace(/^[\t ]+(?=\r?$)/gmu, '')
 

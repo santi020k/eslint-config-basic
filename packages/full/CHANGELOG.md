@@ -1,5 +1,77 @@
 # @santi020k/eslint-config-full
 
+## 3.3.0
+
+### Minor Changes
+
+- Move to `@stylistic/eslint-plugin` 6. `@stylistic/list-style` replaces the deprecated `array-bracket-spacing`, `array-element-newline`, `function-call-argument-newline`, `function-paren-newline`, `object-curly-spacing` and `object-property-newline` rules. It is a warning, or an error with `strict: 'ci'` or `strict: 'pedantic'`. A list in brackets, braces, parentheses or generics now either keeps its items next to the opening bracket or puts each item and the closing bracket on its own line. Code that wraps only some items, such as a call whose first argument stays on the opening line while the next one wraps, gets new reports, and `--fix` joins or splits the list. Single-line braces keep their inner spaces and other brackets have none, as before.
+
+  If your own config sets one of the replaced rules, configure `list-style` instead. Turning a replaced rule `off` no longer has an effect, and `object-curly-spacing` set to `never` contradicts `list-style`, so one of the two reports every single-line object. For braces without inner spaces, set `'@stylistic/list-style': ['warn', { overrides: { '{}': { singleLine: { spacing: 'never' } } } }]`. To keep the old checks, turn `list-style` off and enable the old rules, which Stylistic 6 still includes. Delete `eslint-disable` comments that name a replaced rule, because ESLint reports them as unused.
+
+  Stylistic 6 removes `exp-list-style`, `jsx-indent`, `jsx-props-no-multi-spaces` and `jsx-sort-props`. It also removes deprecated option values, such as the string `avoid-escape` and a boolean `allowTemplateLiterals` for `quotes`, and `unix` or `windows` for `eol-last`. ESLint stops if your own config still enables a removed rule or sets a removed value. A property value that starts on the line after its `:` must now be indented one level. The Astro preset no longer turns off `jsx-indent`, and `Extension.Biome` turns off `list-style` instead of the replaced rules. The Node, ESLint and TypeScript ranges are unchanged.
+
+- Update `@darraghor/eslint-plugin-nestjs-typed` to 7.2.5. The plugin renamed `should-specify-forbid-unknown-values` to `validation-pipe-should-use-forbid-unknown`. The NestJS preset already uses the new name. If your own config enables the old name, rename it, because ESLint stops on a rule it cannot find. The new version also reports `@ApiProperty()` on an enum that does not pass `enum`, accepts a model listed in `@ApiExtraModels()`, treats `@HealthCheck()` as a documented response, and scans modules without building a TypeScript program for each file.
+
+- Update `eslint-plugin-solid` to 0.20. The Solid preset gains `solid/validate-jsx-nesting` as an error. It reports HTML nesting that browsers rewrite, such as a `div` inside a `p`. `solid/no-unassigned-vars` replaces the core `no-unassigned-vars` rule and accepts variables that JSX assigns through `ref`. Delete `eslint-disable` comments that name the core rule for a `ref`, because ESLint reports them as unused.
+
+- Update `eslint-plugin-storybook` to 11.1 and accept Storybook 11 next to Storybook 10 as the optional peer. The Storybook config gains `storybook/static-csf-properties` as an error. It reports `title`, `id`, `tags`, `includeStories` and `excludeStories` values that Storybook cannot read without running the file, such as `title: getTitle()`. It replaces `storybook/meta-inline-properties`, which no longer exists. If your own config enables the old rule, delete that entry, because ESLint stops on a rule it cannot find.
+
+### Patch Changes
+
+- ESLint Config Basic is in maintenance mode, and [Pawl](https://pawl.santi020k.com/) is its successor. The README and npm description of every package now say so and link to [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/). No package, import or option is removed, and the supported Node, ESLint and TypeScript ranges stay the same.
+
+- Load `eslint-plugin-mdx` through its ES module entry. Its CommonJS build `require()`s ES-only micromark packages. With `eslint-plugin-mdx` 3.10, that load fails with "Cannot require() ES Module ... because it is not yet fully loaded" when the Markdown and MDX formats are enabled together, because `@eslint/markdown` imports the same packages at the same time. The bundled version stays at 3.9.5, because 3.10 needs Node `^22.22.2`.
+
+- Refresh the plugin dependencies. typescript-eslint moves to 8.77, which treats `React` as unused when the tsconfig uses the automatic JSX runtime. Unicorn moves to 81, `@eslint/markdown` to 9, the HTML plugin to 0.70, the bundled GraphQL plugin to 5 (GraphQL 16 or 17), Storybook's plugin to 11.1, the Vue plugin to 10.14, the Angular plugin to 22.9, the Vercel AI security plugin to 3, `eslint-plugin-solid` to 0.20, `eslint-config-expo` to 58 and the bundled Next.js plugin to 16.5. The Node, ESLint and TypeScript ranges you need are unchanged.
+
+- Updated dependency: @santi020k/eslint-config-angular@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-astro@3.1.8
+
+- Updated dependency: @santi020k/eslint-config-basic@3.9.0
+
+- Updated dependency: @santi020k/eslint-config-expo@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-extensions@3.1.7
+
+- Updated dependency: @santi020k/eslint-config-formats@3.1.8
+
+- Updated dependency: @santi020k/eslint-config-hono@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-libraries@3.2.0
+
+- Updated dependency: @santi020k/eslint-config-lit@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-nest@3.2.0
+
+- Updated dependency: @santi020k/eslint-config-next@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-nuxt@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-preact@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-qwik@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-react@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-react-router@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-slidev@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-solid@3.2.0
+
+- Updated dependency: @santi020k/eslint-config-svelte@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-tanstack-start@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-testing@3.1.8
+
+- Updated dependency: @santi020k/eslint-config-tools@3.2.0
+
+- Updated dependency: @santi020k/eslint-config-vite@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-vue@3.1.6
+
 ## 3.2.9
 
 ### Patch Changes

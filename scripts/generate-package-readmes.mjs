@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 import { docsOrigin, packageDocs, repositoryOrigin, websiteOrigin } from './docs-packages.mjs'
 import { resolvePublishedReadmeLinks } from './readme-links.mjs'
+import { pawlUrl } from './successor.mjs'
 
 const basicPackageName = '@santi020k/eslint-config-basic'
 const reactPackageName = '@santi020k/eslint-config-react'
@@ -24,6 +25,17 @@ const categoryExamples = {
   testing: ['playwright', 'vitest'],
   tools: ['cspell', 'prettier']
 }
+
+// A plain quote, because npm does not style GitHub's alert blocks.
+const successorNotice = `> **This package is in maintenance mode. Start new projects with [Pawl](${pawlUrl}).**
+>
+> Existing projects can keep using it, or preview the move from the project root without changing a file:
+>
+> \`\`\`sh
+> npx @santi020k/pawl migrate --dry-run
+> \`\`\`
+>
+> [Move to Pawl](${docsOrigin}/guide/move-to-pawl/) covers who should move, how options map and how to keep ESLint as your linter.`
 
 const generateBadges = packageName => `<p align="center">
   <a href="https://www.npmjs.com/package/${packageName}"><img src="https://img.shields.io/npm/v/${packageName}?style=flat-square&amp;color=6319be" alt="Published npm version"></a>
@@ -172,14 +184,16 @@ const generateReadmeContent = pkg => {
   <a href="${docsOrigin}">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/santi020k/eslint-config-basic/main/assets/readme/workspace-dark.svg">
-      <img src="https://raw.githubusercontent.com/santi020k/eslint-config-basic/main/assets/readme/workspace-light.svg" alt="ESLint Config Basic — Less setup. Clearer feedback." width="1200" height="220">
+      <img src="https://raw.githubusercontent.com/santi020k/eslint-config-basic/main/assets/readme/workspace-light.svg" alt="ESLint Config Basic — Less setup. Clearer feedback." width="1200">
     </picture>
   </a>
 </p>
 
 <h1 align="center">${title}</h1>
 
-${description}
+${successorNotice}
+
+${notice}${description}
 
 ${generateBadges(packageName)}
 
@@ -191,8 +205,6 @@ ${generateBadges(packageName)}
 </p>
 
 **On this page:** [${firstSection}](#${firstSection.toLowerCase().replaceAll(' ', '-')})${usageLink} · [Compatibility](#compatibility) · [Documentation](#documentation) · [License](#license)
-
-${notice}> **Maintenance mode.** Use [Pawl](https://pawl.santi020k.com/) for new projects. For existing projects, see the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/).
 
 Package: \`${packageName}\`.
 
@@ -215,12 +227,21 @@ MIT © [santi020k](${websiteOrigin}). See the [license](${repositoryOrigin}/blob
 
 // Ensure scripts are run from the root
 const rootDir = process.cwd()
+const checkOnly = process.argv.includes('--check')
 
 for (const pkg of packageDocs) {
   if (pkg.isPrivate) continue // Skip private packages if desired
 
   const readmePath = join(rootDir, pkg.packagePath, 'README.md')
   const content = generateReadmeContent(pkg)
+
+  if (checkOnly) {
+    if (readFileSync(readmePath, 'utf8') !== content) {
+      throw new Error(`${readmePath} is stale. Run pnpm run docs:sync-readmes.`)
+    }
+
+    continue
+  }
 
   try {
     writeFileSync(readmePath, content, 'utf8')
@@ -231,4 +252,4 @@ for (const pkg of packageDocs) {
   }
 }
 
-process.stdout.write('🚀 Documentation sync complete!\n')
+process.stdout.write(checkOnly ? 'Package documentation is current.\n' : '🚀 Documentation sync complete!\n')

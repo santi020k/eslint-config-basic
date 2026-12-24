@@ -16,7 +16,9 @@ describe('release recovery authority boundaries', () => {
 
   test('rejects a different mutation source before calling GitHub', () => {
     const result = spawnSync(process.execPath, ['scripts/mutate-release-records.mjs', '--dry-run'], {
-      cwd: root, env: { ...env, RELEASE_EXPECTED_COMMIT: '0'.repeat(40) }, encoding: 'utf8'
+      cwd: root,
+      env: { ...env, RELEASE_EXPECTED_COMMIT: '0'.repeat(40) },
+      encoding: 'utf8'
     })
 
     expect(result.status).toBe(1)

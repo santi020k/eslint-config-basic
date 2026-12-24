@@ -96,7 +96,9 @@ pnpm run ok           # All-in-one: install + build + test + lint + typecheck
 pnpm run build        # Build all packages via Turborepo
 pnpm run typecheck    # TypeScript check (100 packages including playgrounds)
 pnpm run test         # Vitest integration suite (packages/tests)
-pnpm run lint         # ESLint + CSpell + Knip across monorepo
+pnpm run lint         # ESLint across the monorepo, with this repository's own config
+pnpm run lint:spell   # Tilde spell check
+pnpm run lint:knip    # Knip unused code and dependencies
 pnpm -w run release:check  # Full pre-release gate
 ```
 
@@ -119,9 +121,9 @@ For tasks that involve cross-cutting changes, large context reads, or code gener
 
 ### Changelog
 
-Do **not** edit `packages/*/CHANGELOG.md` by hand for routine work. This repo uses [Changesets](https://github.com/changesets/changesets): run `pnpm run changeset`, choose affected packages and semver level, write the summary, and commit the generated file under `.changeset/`. Release automation updates package changelogs when the Version Packages PR merges. See `.claude/skills/release/SKILL.md`.
+Do **not** edit `packages/*/CHANGELOG.md` by hand for routine work. This repo releases with [`quality release`](https://quality.santi020k.com/releases/): run `pnpm run changeset` (`quality release add`), choose affected packages and semver level, write the summary, and commit the generated change file under `.changeset/`. After each merge to `main`, `quality release pr` prepares versions and changelogs on the `release/next` pull request, and the Release workflow publishes it when it merges. See `.claude/skills/release/SKILL.md`.
 
-Public packages share a compatibility major but release minor and patch versions independently. Include only packages with meaningful user-facing changes in a changeset; the private `@santi020k/eslint-config-docs` workspace does not drive package releases.
+Public packages share a compatibility major but release minor and patch versions independently. Include only packages with meaningful user-facing changes in a change file; the private `@santi020k/eslint-config-docs` workspace does not drive package releases.
 
 ### Documentation
 

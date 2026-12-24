@@ -1,6 +1,6 @@
 ---
 title: "Formats"
-description: "The formats option enables linting for non-code or mixed-content file formats."
+description: "Lint Markdown, MDX, JSON, YAML, TOML, GraphQL, CSS and HTML files with the formats option."
 ---
 
 The `formats` option enables linting for non-code or mixed-content file formats.

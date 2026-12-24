@@ -1,6 +1,6 @@
 ---
 title: "Core Package"
-description: "Package: @santi020k/eslint-config-core"
+description: "The base JavaScript rules, shared types and detection utilities that every other ESLint Config Basic package builds on."
 ---
 
 Package: [`@santi020k/eslint-config-core`](https://www.npmjs.com/package/@santi020k/eslint-config-core)

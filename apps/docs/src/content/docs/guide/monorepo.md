@@ -1,6 +1,6 @@
 ---
 title: "Monorepo"
-description: "This package has first-class monorepo support through the projects option and the Monorepo preset. A single eslint.config.mjs at the repo root can scope different presets, runtimes, and frameworks to each workspace package."
+description: "Lint a monorepo from one eslint.config.mjs: scope presets, runtimes and frameworks to each workspace package with the projects option."
 ---
 
 This package has first-class monorepo support through the `projects` option and the `Monorepo` preset. A single `eslint.config.mjs` at the repo root can scope different presets, runtimes, and frameworks to each workspace package.

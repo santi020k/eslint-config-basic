@@ -6,28 +6,25 @@ on:
   workflow_run:
     workflows: ["Release"]
     types: [completed]
-  # Also deploy on doc-only commits that don't go through a release (e.g. typo fixes, new guides).
+  # Every main update runs the plan. `quality deploy` compares the docs with their last recorded
+  # deployment, so a push that no docs input uses builds nothing, and a docs change whose
+  # deployment failed stays pending until a run deploys it. Do not add path filters: the
+  # `deploy` section of quality.yml lists the docs inputs.
   push:
     branches: [main]
-    paths:
-      - 'apps/docs/**'
-      - 'packages/*/README.md'
-      - '.github/workflows/docs.yml'
-      - 'scripts/check-live-docs.mjs'
-      - 'scripts/resolve-docs-commit.*'
   # Run the complete deployment gates before docs changes can merge, without deploying the PR.
   pull_request:
     branches: [main]
     paths:
-      - 'apps/docs/**'
-      - 'packages/*/README.md'
-      - '.github/workflows/docs.yml'
-      - 'scripts/check-live-docs.mjs'
-      - 'scripts/resolve-docs-commit.*'
+      - "apps/docs/**"
+      - "packages/*/README.md"
+      - ".github/workflows/docs.yml"
+      - "scripts/check-live-docs.mjs"
+      - "scripts/resolve-docs-commit.*"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Build and test only — skip the Pages deploy (useful for branch verification)'
+        description: "Build and test only — skip the Pages deploy (useful for branch verification)"
         type: boolean
         default: false
 
@@ -45,9 +42,15 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read
+      pull-requests: read
     outputs:
       commit: ${{ steps.source.outputs.commit }}
       deploys-with-release: ${{ steps.source.outputs.deploys-with-release }}
+      # Pull requests always build the docs to validate them, and never deploy.
+      deploy: ${{ github.event_name == 'pull_request' || steps.deploy-plan.outputs.docs == 'true' }}
     # Skip when triggered by a failed/cancelled Release run.
     if: |
       github.event_name == 'push' ||
@@ -56,13 +59,16 @@ jobs:
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          sparse-checkout: scripts
+          # The last deployed commit can be many commits back. Quality reads older files with git.
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
 
       - name: Resolve documentation source
         id: source
-        uses: actions/github-script@v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const { isReleaseMergePush, resolveDocsCommit } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/resolve-docs-commit.mjs`)
@@ -93,20 +99,39 @@ jobs:
               pullRequests,
             }))
 
+      - name: Install the pinned Quality CLI
+        if: github.event_name != 'pull_request'
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+
+      # A finished Release and a manual run always deploy. A push deploys only when a docs
+      # input changed since the last recorded deployment.
+      - name: Find what changed since the last docs deployment
+        id: deploy-plan
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          args=(deploy plan --target docs --github-output)
+          if [[ "$EVENT_NAME" != push ]]; then
+            args+=(--force)
+          fi
+          quality "${args[@]}"
+
   build:
     needs: plan
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
     outputs:
       commit: ${{ needs.plan.outputs.commit }}
-    if: needs.plan.outputs.deploys-with-release != 'true'
+    if: needs.plan.outputs.deploys-with-release != 'true' && needs.plan.outputs.deploy == 'true'
 
     env:
       TURBO_TOKEN: ${{ github.event_name != 'pull_request' && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ github.event_name != 'pull_request' && secrets.TURBO_TEAM || '' }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Closed-PR Release runs report the PR head, not its squash-merged commit.
           ref: ${{ needs.plan.outputs.commit }}
@@ -114,8 +139,9 @@ jobs:
           fetch-depth: 0
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
           task-cache-path: .turbo/cache
           task-cache-key: eslint-packages
@@ -138,6 +164,14 @@ jobs:
           DOCS_SITE_URL: https://eslint.santi020k.com
         run: pnpm run docs:build
 
+      - name: Install the pinned Quality CLI
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+
+      # docs:build fails on audit errors. This run also fails on warnings and
+      # annotates each finding on the page it belongs to.
+      - name: Audit social images and metadata
+        run: quality check --only og-audit --format github
+
       # Browser builds change only with the installed Playwright release, so key
       # the cache on that version instead of every lockfile change.
       - name: Resolve Playwright version
@@ -147,7 +181,7 @@ jobs:
         working-directory: apps/docs
 
       - name: Cache Playwright Browsers
-        uses: actions/cache@v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-${{ runner.arch }}-playwright-all-${{ steps.playwright.outputs.version }}
@@ -161,7 +195,7 @@ jobs:
 
       - name: Upload failed browser diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: docs-browser-diagnostics
           path: |
@@ -173,12 +207,14 @@ jobs:
       - name: Run Lighthouse budgets
         run: pnpm --filter @santi020k/eslint-config-docs run lighthouse
 
+      # check-live-docs.mjs reads `commit`, and the `revision_url` check of the docs target in
+      # quality.yml reads `revision`.
       - name: Stamp deployment commit
         run: |
-          node --input-type=module -e "import { writeFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; writeFileSync('apps/docs/dist/release-build.json', JSON.stringify({ commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim() }))"
+          node --input-type=module -e "import { writeFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); writeFileSync('apps/docs/dist/release-build.json', JSON.stringify({ commit, revision: commit }))"
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: apps/docs/dist
 
@@ -192,7 +228,7 @@ jobs:
 
     steps:
       - name: Open issue on build failure
-        uses: actions/github-script@v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           DOCS_SOURCE_COMMIT: ${{ needs.plan.outputs.commit }}
         with:
@@ -238,6 +274,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      deployments: write
       issues: write
       pages: write
       id-token: write
@@ -250,13 +287,13 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.build.outputs.commit }}
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
@@ -266,9 +303,18 @@ jobs:
           DOCS_SMOKE_URL: ${{ steps.deployment.outputs.page_url }}
           DOCS_EXPECTED_COMMIT: ${{ needs.build.outputs.commit }}
 
+      - name: Install the pinned Quality CLI
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+
+      # The next plan compares the docs with this commit.
+      - name: Record the docs deployment
+        run: quality deploy record --target docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Open issue on deploy failure
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           DOCS_SOURCE_COMMIT: ${{ needs.build.outputs.commit }}
         with:
@@ -306,3 +352,15 @@ jobs:
                 labels: ['bug', 'documentation'],
               })
             }
+
+      # Inspects the social and search metadata of the live home page and the first pages of its
+      # sitemap. The deployment is already recorded, so a failure here reports the live site and
+      # does not hold the next deployment back.
+      - name: Inspect the live docs metadata
+        uses: santi020k/quality/actions/inspect-metadata@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        with:
+          urls: https://eslint.santi020k.com/
+          sitemap: true
+          # The OG version that apps/docs/package.json pins, on the Node.js already set up.
+          og-version: 2.0.1
+          node-version: ""

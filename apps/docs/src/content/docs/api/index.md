@@ -1,6 +1,6 @@
 ---
 title: "API Reference"
-description: "The API reference is generated from the source packages with TypeDoc and rendered as Markdown inside this Starlight site."
+description: "Type and function reference for the @santi020k/eslint-config packages, generated from their TypeScript sources with TypeDoc."
 ---
 
 <div class="s2k-api-intro">

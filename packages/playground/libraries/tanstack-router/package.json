@@ -1,7 +1,7 @@
 {
   "name": "@playground/tanstack-router",
   "private": true,
-  "packageManager": "pnpm@11.6.0+sha512.9a36518224080c6fe5165afdcfe79bfa118c29be703f3f462b1e32efe1e98e47e8750b148e08286250aad4113cc7993ca413c4e2cd447752708c2ee5751bc95f",
+  "packageManager": "pnpm@12.30.1",
   "publishConfig": {
     "access": "public",
     "provenance": true
@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@santi020k/eslint-config-basic": "workspace:^",
-    "@tanstack/react-router": "1.170.38",
+    "@tanstack/react-router": "1.171.0",
     "@types/react": "catalog:",
     "eslint": "catalog:",
     "react": "catalog:"
@@ -31,6 +31,6 @@
   "author": "santi020k",
   "license": "MIT",
   "devDependencies": {
-    "seroval": "1.6.11"
+    "seroval": "1.9.5"
   }
 }

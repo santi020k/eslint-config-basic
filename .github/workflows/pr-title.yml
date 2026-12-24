@@ -4,26 +4,31 @@ name: PR Title
 on:
   pull_request:
     types: [opened, reopened, edited, synchronize, labeled, unlabeled]
+  # `quality release pr` starts this on the branch of its pull request.
+  workflow_dispatch: {}
 
-permissions:
-  pull-requests: read
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
 
 jobs:
   lint:
     name: Lint PR title
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    if: >-
+      !contains(github.event.pull_request.labels.*.name, 'autorelease: pending')
     steps:
-      - uses: actions/github-script@v7
+      - name: Check the title against base rules
+        uses: santi020k/quality/actions/check-pr-title@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
-          script: |
-            const pullRequest = context.payload.pull_request
-            if (pullRequest.labels.some(label => label.name === 'autorelease: pending')) {
-              core.info('Skipping the automatically generated release title.')
-              return
-            }
-            const types = ['feat', 'fix', 'docs', 'style', 'chore', 'refactor', 'perf', 'test', 'ci', 'build', 'revert']
-            const match = /^([a-z]+)(?:\([^)]+\))?!?: (.+)$/.exec(pullRequest.title)
-            if (!match || !types.includes(match[1]) || !/^(?![A-Z]).+$/.test(match[2])) {
-              core.setFailed('Use a Conventional Commit title with a supported type and a lowercase subject, for example: feat: add repository-aware prompts')
-            }
+          installation: npm
+          quality-version: "4.5.1"
+          rules: |
+            /package.json
+            /.commitlintrc*

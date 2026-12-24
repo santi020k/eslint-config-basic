@@ -166,7 +166,9 @@ export const mergeOptionalBucket = <T extends string>(
     undefined
 
   return applyFeatureDisables(
-    mergeArrayOption(detectedValues, presetValues, combined, strategy), options, bucket
+    mergeArrayOption(detectedValues, presetValues, combined, strategy),
+    options,
+    bucket
   )
 }
 

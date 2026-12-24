@@ -2,7 +2,7 @@
   <a href="../../README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="../../assets/readme/workspace-dark.svg">
-      <img src="../../assets/readme/workspace-light.svg" alt="ESLint Config Basic — Less setup. Clearer feedback." width="1200" height="220">
+      <img src="../../assets/readme/workspace-light.svg" alt="ESLint Config Basic — Less setup. Clearer feedback." width="1200">
     </picture>
   </a>
 </p>
@@ -21,7 +21,7 @@
   <a href="#resources">Resources</a>
 </p>
 
-**On this page:** [Design and motion](#design-and-motion) · [Testing & Quality](#testing--quality) · [Browser and visual release checks](#browser-and-visual-release-checks) · [Generated social images](#generated-social-images) · [Resources](#resources)
+**On this page:** [Design and motion](#design-and-motion) · [Pawl notice](#pawl-notice) · [Testing & Quality](#testing--quality) · [Browser and visual release checks](#browser-and-visual-release-checks) · [Generated social images](#generated-social-images) · [Resources](#resources)
 
 Internal Astro Starlight documentation workspace for the [`@santi020k/eslint-config-basic`](https://github.com/santi020k/eslint-config-basic) monorepo.
 
@@ -42,13 +42,14 @@ this workaround when upstream bundling preserves native package resolution.
 ## Design and motion
 
 The shared documentation shell follows the sculpted direction of the Santi020k website and
-theme family: locally served Montserrat, semantic theme colors, solid reading surfaces,
-fine rules, and restrained violet accents. The header uses the website's option 2, Split
+theme family: locally served Inter, semantic theme colors, solid reading surfaces,
+fine rules, and restrained violet accents. Each Lumen component brings its own stylesheet, so `starlight.css` imports only Lumen's
+foundation. The header uses the website's option 2, Split
 studio: a standalone identity and a rounded navigation cluster. It composes Starlight's
 native indexed search with starting hints and no-result guidance, plus a Lumen theme toggle and GitHub icon button with matching restrained hover states; the mobile sidebar keeps its native
 popover, keyboard, and focus behavior. The compact mobile cluster groups search, theme, and menu with evenly spaced 44px controls; the centered menu/close icon uses a quiet surface and an accented open state. Mobile menu icons crossfade with a small rotation, while the drawer fades and moves 8px with a brief 2px blur on entry and exit. Reduced motion switches states immediately without blur or movement. Browsers without discrete overlay transitions close the native drawer immediately while retaining icon motion.
 
-Lumen v4 provides the homepage's bare statistics, command tabs, and short heading reveals.
+Lumen 7 provides the homepage's bare statistics, command tabs, and short heading reveals.
 Long sections remain visible independently of reveal thresholds. Native cross-document
 view transitions progressively enhance same-origin navigation without adding a client router.
 Reduced motion disables reveals, transitions, and smooth scrolling. Tables and rendered
@@ -70,12 +71,21 @@ code examples and archived source content remain intact.
 The shared styles cover current documentation and both frozen archives; archive content
 and the ESLint package version remain independent of the Lumen version.
 
+## Pawl notice
+
+ESLint Config Basic is in maintenance mode. `src/components/Banner.astro` renders the notice that
+sends readers to Pawl above the content of every page, archives included, and
+`tests/successor.spec.ts` keeps it there. The guide it links to is
+`src/content/docs/guide/move-to-pawl.mdx`. Check its commands against the current Pawl release
+before changing them.
+
 ## Testing & Quality
 
 This workspace includes automated testing to ensure the documentation remains accessible, performant, and SEO-friendly.
 
 - **Accessibility**: Powered by Playwright and axe-core.
-- **SEO**: Automated checks for meta tags and canonical URLs.
+- **SEO**: `pnpm run docs:build` audits titles, descriptions, canonical URLs, social images and every
+  internal link with `@santi020k/og` and `@santi020k/site/verify`.
 - **Lighthouse**: Repository-owned performance, accessibility, best-practices, and SEO audits.
 
 ### Commands
@@ -109,9 +119,10 @@ briefly for deployment propagation and fails if the live site stays stale or bro
 
 ## Generated social images
 
-The documentation uses `@santi020k/og` 1.1 presets and a route manifest.
+The documentation uses `@santi020k/og` 2 presets and a route manifest. Every card names the
+maintenance status and Pawl; the home page and the Move to Pawl guide use a larger card.
 Run `pnpm run docs:build` from the repository root to regenerate cards and verify
-the built metadata, images, and sitemap audit. Renderer configuration lives in
+the built metadata, images, links and sitemap. Renderer configuration lives in
 `scripts/generate-og-images.mjs`.
 
 ## Resources

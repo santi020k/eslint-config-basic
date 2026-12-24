@@ -1,6 +1,6 @@
 ---
 title: "Libraries"
-description: "The libraries option enables integrations that usually correspond to major project dependencies."
+description: "Turn on rules for libraries such as Tailwind CSS, TanStack Query, Storybook, i18next and the AI SDK with the libraries option."
 ---
 
 The `libraries` option enables integrations that usually correspond to major project dependencies.

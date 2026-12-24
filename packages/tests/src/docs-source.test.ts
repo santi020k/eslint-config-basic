@@ -13,7 +13,11 @@ const pullRequest = {
   merged_at: '2026-10-07T22:49:37Z'
 }
 const workflowRun = {
-  conclusion: 'success', event: 'pull_request', head_branch: 'release/v3.6.0', head_sha: head, name: 'Release'
+  conclusion: 'success',
+  event: 'pull_request',
+  head_branch: 'release/v3.6.0',
+  head_sha: head,
+  name: 'Release'
 }
 const source = { commit: current, eventName: 'workflow_run', pullRequests: [pullRequest], repository, workflowRun }
 
@@ -28,7 +32,9 @@ describe('documentation deployment source', () => {
 
   test('keeps the exact original main commit for release recovery', () => {
     expect(resolveDocsCommit({
-      ...source, pullRequests: [], workflowRun: { ...workflowRun, event: 'workflow_dispatch', head_branch: 'main' }
+      ...source,
+      pullRequests: [],
+      workflowRun: { ...workflowRun, event: 'workflow_dispatch', head_branch: 'main' }
     })).toBe(head)
   })
 
@@ -52,7 +58,7 @@ describe('documentation deployment source', () => {
 describe('documentation deployment deduplication', () => {
   const push = { commit: merged, eventName: 'push', pullRequests: [pullRequest], repository }
 
-  test.each(['release/v3.6.0', 'changeset-release/main'])('leaves the merge of %s to the Release workflow', ref => {
+  test.each(['release/v3.6.0', 'release/next'])('leaves the merge of %s to the Release workflow', ref => {
     const pullRequests = [{ ...pullRequest, head: { ...pullRequest.head, ref } }]
 
     expect(isReleaseMergePush({ ...push, pullRequests })).toBe(true)

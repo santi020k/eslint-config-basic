@@ -19,7 +19,11 @@ const pullRequest = {
 }
 
 const checkRun = {
-  app: { slug: 'github-actions' }, conclusion: 'success', head_sha: head, name: checkName, status: 'completed'
+  app: { slug: 'github-actions' },
+  conclusion: 'success',
+  head_sha: head,
+  name: checkName,
+  status: 'completed'
 }
 
 const evidence: ReleaseGateEvidence = {
@@ -33,7 +37,7 @@ const evidence: ReleaseGateEvidence = {
 }
 
 describe('release gate reuse', () => {
-  test.each(['release/v3.8.0', 'changeset-release/main'])('reuses a successful gate for the same tree from %s', ref => {
+  test.each(['release/v3.8.0', 'release/next'])('reuses a successful gate for the same tree from %s', ref => {
     const candidate = { ...pullRequest, head: { ...pullRequest.head, ref } }
 
     expect(evaluateReleaseGate({ ...evidence, pullRequest: candidate }).verified).toBe(true)

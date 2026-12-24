@@ -1,28 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
   <title id="title">ESLint Config Basic — Less setup. Clearer feedback.</title>
-  <desc id="desc">A lean linting foundation with optional framework packages. A configuration example shows defineConfig with automatic detection.</desc>
-  <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#e4dcef"/></pattern></defs>
-  <rect width="1200" height="360" rx="24" fill="#f8f6fc"/>
-  <rect x="660" width="540" height="360" rx="24" fill="url(#grid)"/>
-  <g font-family="Arial, Helvetica, sans-serif">
-    <rect x="44" y="38" width="42" height="42" rx="12" fill="#620ae6"/>
-    <path d="m56 61 6 6 12-16" fill="none" stroke="#f8f6fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="102" y="65" fill="#241b36" font-size="22" font-weight="700">ESLint Config Basic</text>
-    <text x="44" y="142" fill="#241b36" font-size="44" font-weight="700">Less setup.</text>
-    <text x="44" y="195" fill="#241b36" font-size="44" font-weight="700">Clearer feedback.</text>
-    <text x="44" y="236" fill="#62566f" font-size="20">Lean defaults. Frameworks when you need them.</text>
-    <rect x="44" y="279" width="138" height="34" rx="17" fill="#ffffff" stroke="#e4dcef"/>
-    <text x="65" y="302" fill="#620ae6" font-size="15" font-weight="700">FLAT CONFIG</text>
-    <text x="204" y="302" fill="#62566f" font-size="16">JavaScript + TypeScript</text>
-    <rect x="704" y="62" width="448" height="236" rx="16" fill="#ffffff" stroke="#e4dcef"/>
-    <circle cx="726" cy="85" r="4" fill="#62566f"/><circle cx="741" cy="85" r="4" fill="#62566f"/><circle cx="756" cy="85" r="4" fill="#62566f"/>
-    <text x="788" y="91" fill="#62566f" font-size="15">eslint.config.mjs</text>
-    <path d="M704 108h448" stroke="#e4dcef"/>
-  </g>
-  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17">
-    <text x="728" y="147" fill="#620ae6">import { defineConfig }</text>
-    <text x="728" y="177" fill="#241b36">  from</text>
-    <text x="728" y="207" fill="#62566f">  '@santi020k/eslint-config-basic'</text>
-    <text x="728" y="263" fill="#620ae6">export default defineConfig()</text>
-  </g>
+  <desc id="description">The hexagonal settings mark from the documentation site.</desc>
+  <rect width="1200" height="360" fill="#f8f6fc"/>
+  <text x="66" y="95" font-size="23" font-weight="600" fill="#6319be" letter-spacing="1">ESLint 10   /   Flat config</text>
+  <text x="62" y="197" font-size="72" font-weight="700" fill="#211a34" letter-spacing="-2.4">ESLint Config Basic</text>
+  <text x="65" y="266" font-size="36" font-weight="500" fill="#211a34" letter-spacing="-.6">Less setup. Clearer feedback.</text>
+  <svg x="816" y="35" width="290" height="290" viewBox="0 0 128 128" aria-hidden="true">
+    <polygon points="64,18 104,41 104,87 64,110 24,87 24,41" fill="#6319be" stroke="#6319be" stroke-width="14" stroke-linejoin="round" />
+    <rect x="36" y="40" width="56" height="20" rx="10" fill="#fff" fill-opacity=".95" />
+    <circle cx="82" cy="50" r="6" fill="#6319be" />
+    <rect x="36" y="68" width="56" height="20" rx="10" fill="#fff" fill-opacity=".4" />
+    <circle cx="46" cy="78" r="6" fill="#fff" fill-opacity=".9" />
+  </svg>
 </svg>

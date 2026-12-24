@@ -1,6 +1,6 @@
 ---
 title: "Migrate from v2 to v3"
-description: "Move from the v2 full-by-default dependency model to the lean v3 package boundary."
+description: "Move from v2, which installed every framework, to the lean v3 packages. Includes the commands, moved imports and removed APIs."
 ---
 
 Version 3 changes dependency ownership and removes integration factories from

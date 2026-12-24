@@ -1,5 +1,3 @@
-import React from 'react'
-
 export const TailwindComponent = () => (
   <div className="flex min-h-screen items-center justify-center bg-gray-100 p-4">
     {/* eslint-disable-next-line better-tailwindcss/enforce-consistent-line-wrapping */}

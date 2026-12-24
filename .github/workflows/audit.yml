@@ -4,18 +4,18 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'package.json'
-      - 'packages/*/package.json'
-      - 'apps/*/package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'vendor/braces/**'
-      - 'vendor/minimatch/**'
-      - 'scripts/check-minimatch-guard.mjs'
-      - 'scripts/check-braces-guard.mjs'
-      - '.github/workflows/audit.yml'
+      - "package.json"
+      - "packages/*/package.json"
+      - "apps/*/package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "vendor/braces/**"
+      - "vendor/minimatch/**"
+      - "scripts/check-minimatch-guard.mjs"
+      - "scripts/check-braces-guard.mjs"
+      - ".github/workflows/audit.yml"
   schedule:
-    - cron: '0 9 * * 1' # Every Monday at 9am UTC
+    - cron: "0 9 * * 1" # Every Monday at 9am UTC
   workflow_dispatch: {}
 
 permissions:
@@ -31,10 +31,11 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
       - name: Run pnpm audit
         run: pnpm audit --audit-level=high

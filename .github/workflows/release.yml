@@ -1,5 +1,4 @@
 name: Release
-# cspell:ignore pipefail
 
 on:
   pull_request:
@@ -27,7 +26,7 @@ jobs:
           github.event.pull_request.merged == true &&
           github.event.pull_request.head.repo.full_name == github.repository &&
           (
-            github.event.pull_request.head.ref == 'changeset-release/main' ||
+            github.event.pull_request.head.ref == 'release/next' ||
             startsWith(github.event.pull_request.head.ref, 'release/v')
           )
         )
@@ -42,14 +41,15 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.merge_commit_sha || github.sha }}
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
+        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
+          cache-save: default-branch
           node-version-file: .nvmrc
           registry-url: "https://registry.npmjs.org"
       - name: Verify release source and version
@@ -95,23 +95,34 @@ jobs:
           RELEASE_BUILD_ALL_IF_UNVERSIONED: "true"
           RELEASE_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
 
+      # quality release publish refuses a checkout whose tracked files changed, and the release
+      # gate's docs build can regenerate tracked pages. npm receives the ignored build output,
+      # so restore the tracked files to the merged commit that the gate validated.
+      - name: Restore tracked files to the release commit
+        run: |
+          git status --short --untracked-files=no
+          git checkout -- .
+
+      - name: Install the pinned Quality CLI
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+
+      # Publishes each npm version that is not released yet, dependencies first, waits until
+      # npm serves it, then creates its `{name}@{version}` tag and GitHub Release through
+      # GitHub's API. The versioned packages are already built and validated above, so
+      # quality.yml sets no before_publish command. A rerun continues an interrupted release.
       - name: Publish versioned packages
-        id: changesets
-        uses: changesets/action@v2.1.2
-        with:
-          publish-script: pnpm run release:publish
-          create-github-releases: true
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+        id: publish
+        run: quality release publish
         env:
-          HUSKY: 0
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"
 
-      # Changesets creates one tag and GitHub Release per published package. The
+      # Quality creates one tag and GitHub Release per published package. The
       # Basic package owns the umbrella Release and rolling Action tag. Manage
       # both through GitHub's API so the workflow token never needs to push Git
       # refs that contain workflow-file changes.
       - name: Reconcile umbrella GitHub release
-        if: steps.changesets.outcome == 'success'
+        if: steps.publish.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
@@ -202,7 +213,7 @@ jobs:
       # without allowing it to invalidate an otherwise successful release.
       - name: Check npm metadata token
         id: npm-metadata-token
-        if: steps.changesets.outputs.published == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.publish.outcome == 'success'
         shell: bash
         run: |
           if npm whoami >/dev/null 2>&1; then

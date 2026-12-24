@@ -1,6 +1,6 @@
 ---
-title: "@santi020k/eslint-config-docs"
-description: "- #82 af844f6 Thanks @santi020k! - - Add first-class Hono support with Worker runtime globals, package detection, and a playground for Cloudflare Workers-st"
+title: "Documentation Changelog"
+description: "Changes to the private documentation workspace of ESLint Config Basic from 1.0 to 1.6, kept as part of the v1 archive."
 banner:
   content: "You are viewing the v1 archive. For current setup guidance, use the <a href=\"/guide/getting-started\">v3 docs</a>; the v2 release is preserved at <a href=\"/v2/\">/v2/</a>."
 ---

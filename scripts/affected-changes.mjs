@@ -5,7 +5,7 @@ export const gitEnvironment = (environment = process.env) =>
 
 const requiresFullValidation = env =>
   Boolean(env.GITHUB_EVENT_NAME && env.GITHUB_EVENT_NAME !== 'pull_request')
-  || /^(release\/|changeset-release\/)/u.test(env.GITHUB_HEAD_REF ?? '')
+  || /^release\//u.test(env.GITHUB_HEAD_REF ?? '')
 
 export const readChangedFiles = ({ cwd = process.cwd(), base, head = 'HEAD', env = process.env } = {}) => {
   if (requiresFullValidation(env)) return null
