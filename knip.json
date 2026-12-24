@@ -18,7 +18,7 @@
   },
   "workspaces": {
     ".": {
-      "entry": ["scripts/*.mjs", "typedoc.markdown.mjs"]
+      "entry": ["pawl.config.mjs", "scripts/*.mjs", "typedoc.markdown.mjs"]
     },
     "packages/*": {
       "project": ["src/**/*.ts"]

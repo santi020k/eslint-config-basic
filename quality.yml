@@ -48,7 +48,7 @@ tasks:
         .github/workflows,
         .github/actions,
         quality.yml,
-        pawl.config.json,
+        pawl.config.mjs,
         --ci,
         --format,
         json,
