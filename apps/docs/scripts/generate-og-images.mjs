@@ -31,7 +31,7 @@ const featuredCards = {
   '': {
     badge: 'Maintenance mode',
     code: {
-      content: "import { defineConfig } from\n  '@santi020k/eslint-config-basic'\n\nexport default defineConfig()",
+      content: 'import { defineConfig } from\n  \'@santi020k/eslint-config-basic\'\n\nexport default defineConfig()',
       filename: 'eslint.config.mjs'
     },
     description: 'One-line ESLint 10 flat config. Pawl is its successor.',
