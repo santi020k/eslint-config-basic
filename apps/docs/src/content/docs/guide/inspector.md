@@ -1,6 +1,6 @@
 ---
 title: "Inspector"
-description: "The repository includes the ESLint config inspector so you can see the final merged config instead of guessing which layer is responsible for a rule."
+description: "Open the ESLint config inspector to see the final merged configuration and find out which layer sets a rule."
 ---
 
 The repository includes the ESLint config inspector so you can see the final merged config instead of guessing which layer is responsible for a rule.

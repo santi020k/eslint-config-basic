@@ -1,6 +1,6 @@
 ---
 title: "Thank You"
-description: "Acknowledgements for the open source libraries that make @santi020k/eslint-config-basic possible."
+description: "The open source projects and maintainers whose work makes ESLint Config Basic possible."
 ---
 
 `@santi020k/eslint-config-basic` is a thin orchestration layer on top of an amazing open source ecosystem. This project would not be possible without the work of the maintainers and contributors behind the libraries below — thank you!

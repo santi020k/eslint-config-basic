@@ -1,6 +1,6 @@
 ---
 title: "Changelog"
-description: "Release history for @santi020k/eslint-config-basic."
+description: "Release notes for every version of the main package, @santi020k/eslint-config-basic."
 ---
 
 ## 3.8.0

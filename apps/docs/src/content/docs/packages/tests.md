@@ -1,6 +1,6 @@
 ---
 title: "Tests Package"
-description: "Package: @santi020k/eslint-config-tests"
+description: "The private test suite that covers configuration, detection, the CLI and the published packages."
 ---
 
 Package: `@santi020k/eslint-config-tests`

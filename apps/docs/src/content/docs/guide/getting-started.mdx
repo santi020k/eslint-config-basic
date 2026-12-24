@@ -1,15 +1,15 @@
 ---
 title: "Getting Started"
-description: "Install the lean v3 package and create a one-line ESLint config."
-banner:
-  content: 'ESLint Config Basic is in maintenance mode. Use <a href="https://pawl.santi020k.com/">Pawl</a> for new projects. Existing projects can follow the <a href="https://pawl.santi020k.com/guide/migrate/">migration guide</a> and keep ESLint as their lint engine.'
+description: "Add ESLint Config Basic v3 to a project: install the lean package, create a one-line flat config, and run it in your editor and in GitHub Actions."
 ---
 
 import { Steps } from '@astrojs/starlight/components'
 import InstallTabs from '../../../components/InstallTabs.astro'
 
 Version 3 makes the smallest dependency graph the default without making the
-configuration verbose.
+configuration verbose. This guide is for projects that stay on it. For a new
+project, [start with Pawl](/guide/move-to-pawl/#start-a-new-project-with-pawl)
+instead.
 
 ## Requirements
 
@@ -134,8 +134,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: santi020k/quality/actions/setup-pnpm@eec1701b98bcc0b76d36af288ee78a0369cd84cc # v1
+      - uses: actions/checkout@v7
+      - uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
         with:
           node-version: 22.x
       - run: pnpm install --frozen-lockfile
@@ -143,7 +143,7 @@ jobs:
       - run: pnpm run lint
 ```
 
-The pinned [Quality setup action](https://github.com/santi020k/quality/tree/v1/actions/setup-pnpm)
+The pinned [Quality setup action](https://github.com/santi020k/quality/tree/main/actions/setup-pnpm)
 reads `packageManager` and sets up Node and pnpm. Keep your project's type checks,
 tests, and build alongside this lint job. For upgrade review, follow the
 [verification checklist](/guide/releases/#verify-your-upgrade).

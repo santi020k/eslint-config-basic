@@ -1,6 +1,6 @@
 ---
 title: "Integrations Compatibility Package"
-description: "Compatibility aggregate: @santi020k/eslint-config-integrations"
+description: "The deprecated package that bundled every integration, and the category packages that replace it in v3."
 ---
 
 `@santi020k/eslint-config-integrations` is the v3 compatibility aggregate for

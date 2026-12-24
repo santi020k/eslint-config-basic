@@ -11,7 +11,7 @@ try {
   // Starlight renders the frontmatter title as the page heading, and the docs build removes
   // a repeated one, so the synchronized page carries none and both paths write the same file.
   const modifiedContent = content.replace(
-    /^# @santi020k\/eslint-config-basic/, '---\ntitle: "Changelog"\ndescription: "Release history for @santi020k/eslint-config-basic."\n---'
+    /^# @santi020k\/eslint-config-basic/, '---\ntitle: "Changelog"\ndescription: "Release notes for every version of the main package, @santi020k/eslint-config-basic."\n---'
   )
 
   writeFileSync(targetPath, modifiedContent, 'utf8')

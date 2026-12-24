@@ -1,19 +1,17 @@
 ---
 title: Lean ESLint Flat Config for Modern Stacks
-description: Current v3 documentation for the lean, one-line ESLint flat-config toolkit and its optional framework and integration packages.
+description: One-line ESLint 10 flat config for JavaScript and TypeScript, now in maintenance mode. Read the v3 docs or move your project to Pawl, its successor.
 template: splash
-banner:
-  content: 'ESLint Config Basic is in maintenance mode. Start new projects with <a href="https://pawl.santi020k.com/">Pawl</a> or <a href="https://pawl.santi020k.com/guide/migrate/">preview a migration</a>.'
 hero:
   title: Less setup. Clearer feedback.
-  tagline: A lean ESLint 10 foundation for JavaScript and TypeScript. Detect your stack, add only what you use, and keep feedback useful in your editor and CI.
+  tagline: A lean ESLint 10 flat config that detects your JavaScript and TypeScript stack. It is in maintenance mode, and Pawl is the place to start something new.
   image:
     html: '<div class="s2k-hero-visual" aria-hidden="true"><div class="s2k-hero-visual__brand"><span class="s2k-hero-visual__mark">&gt;_</span><span>eslint.config.mjs</span></div><div class="s2k-hero-visual__terminal"><span class="s2k-hero-visual__line">import { defineConfig } from</span><span class="s2k-hero-visual__line s2k-hero-visual__ok">  &quot;@santi020k/eslint-config-basic&quot;</span><span class="s2k-hero-visual__line">&nbsp;</span><span class="s2k-hero-visual__line">export default defineConfig()</span></div><div class="s2k-hero-visual__layers"><span>01 / Detect JavaScript + TypeScript</span><span>02 / Add your framework package</span><span>03 / Keep editor and CI in sync</span></div></div>'
   actions:
-    - text: Get started with Pawl
-      link: https://pawl.santi020k.com/
+    - text: Move to Pawl
+      link: /guide/move-to-pawl
       icon: right-arrow
-    - text: Use ESLint Config Basic v3
+    - text: Keep using v3
       link: /guide/getting-started
       variant: secondary
     - text: Migrate from v2
@@ -23,12 +21,34 @@ hero:
 
 import { Badge, Card, Icon, Link, ScrollReveal, Stat } from '@santi020k/lumen-astro'
 import InstallTabs from '../../components/InstallTabs.astro'
+import RunnerTabs from '../../components/RunnerTabs.astro'
 import { siteMetrics } from '../../data/site-metrics'
+
+<section class="s2k-home-successor" aria-labelledby="successor-title">
+  <div class="s2k-home-heading">
+    <p class="s2k-home-eyebrow">Pawl is the successor</p>
+    <h2 id="successor-title">Which project do you have?</h2>
+    <p>Pawl compiles one lint and format policy for Biome, Oxlint or ESLint, and records the findings you already have so only new ones fail.</p>
+  </div>
+  <div class="s2k-home-successor__paths">
+    <div class="s2k-home-successor__path">
+      <h3>Starting something new</h3>
+      <p>Set Pawl up at the root of the repository. It shows its plan and asks before it writes.</p>
+      <RunnerTabs args="init" packageName="@santi020k/pawl" />
+    </div>
+    <div class="s2k-home-successor__path">
+      <h3>Already on ESLint Config Basic</h3>
+      <p>Preview the move first. The dry run compares your resolved rules with Pawl and changes no files.</p>
+      <RunnerTabs args="migrate --dry-run" packageName="@santi020k/pawl" />
+    </div>
+  </div>
+  <Link href="/guide/move-to-pawl" class="s2k-home-text-link">Read the complete guide, including how to keep ESLint and how to roll back <Icon name="arrow-right" decorative /></Link>
+</section>
 
 <Card as="section" class="s2k-quickstart" variant="unstyled">
   <div class="s2k-quickstart__copy">
     <Badge variant="outline">ESLint Config v3</Badge>
-    <h2>Start lean. Build on your terms.</h2>
+    <h2>Staying on v3? It still works.</h2>
     <p>Install the core composer, then add the packages for your framework and tooling. Automatic detection keeps the configuration file to one line.</p>
     <Link href="/guide/getting-started" class="s2k-home-text-link">Read the quick start <Icon name="arrow-up-right" decorative /></Link>
   </div>

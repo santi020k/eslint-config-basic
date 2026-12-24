@@ -4,7 +4,7 @@ import { standardAuditRules } from '@santi020k/og/audit/rules'
 export default defineAuditConfig({
   directory: 'dist',
   manifest: 'public/og/manifest.json',
-  requireUniqueTitles: false,
+  requireUniqueTitles: true,
   siteUrl: 'https://eslint.santi020k.com',
   ...standardAuditRules({ sitemap: { reportOrphans: true } })
 })

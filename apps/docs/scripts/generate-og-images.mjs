@@ -26,6 +26,30 @@ const sectionFor = slug => {
   return segments.length === 0 ? `${version} Archive` : `${version} ${section}`
 }
 
+// The two pages people share most show what to do instead of a generic documentation window.
+const featuredCards = {
+  '': {
+    badge: 'Maintenance mode',
+    code: {
+      content: "import { defineConfig } from\n  '@santi020k/eslint-config-basic'\n\nexport default defineConfig()",
+      filename: 'eslint.config.mjs'
+    },
+    description: 'One-line ESLint 10 flat config. Pawl is its successor.',
+    title: 'ESLint Config Basic',
+    variant: 'code'
+  },
+  'guide/move-to-pawl': {
+    badge: 'Successor',
+    code: {
+      content: '# Preview, change nothing\nnpx @santi020k/pawl migrate --dry-run\n\n# New project\nnpx @santi020k/pawl init',
+      filename: 'Terminal'
+    },
+    description: 'Preview the move, keep ESLint if you want it, or roll back.',
+    title: 'Move to Pawl',
+    variant: 'code'
+  }
+}
+
 export default definePresetConfig({
   cards: () => collectContentCards({
     directory: 'src/content/docs',
@@ -34,10 +58,13 @@ export default definePresetConfig({
       ...(typeof entry.frontmatter.description === 'string' ?
         { description: entry.frontmatter.description } :
         {}),
+      // Shared links outlive the page they point to, so every card carries the project's status.
+      meta: ['Maintenance mode', 'Successor: Pawl'],
       title: typeof entry.frontmatter.title === 'string' ?
         entry.frontmatter.title :
         path.basename(entry.slug),
-      variant: 'docs'
+      variant: 'docs',
+      ...featuredCards[entry.slug]
     }),
     output: entry => pathnameOutput(`/${entry.slug.toLowerCase()}/`),
     route: entry => `/${entry.slug.toLowerCase()}/`,
@@ -50,7 +77,7 @@ export default definePresetConfig({
   preset: {
     brand: {
       domain: 'eslint.santi020k.com',
-      logo: 'public/logo-square.svg',
+      logo: 'public/favicon-dark.svg',
       name: 'ESLint Config'
     },
     theme: {

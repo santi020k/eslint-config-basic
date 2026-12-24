@@ -1,0 +1,199 @@
+---
+title: "Move to Pawl"
+description: "ESLint Config Basic is in maintenance mode. Preview the move to Pawl, see how your options map, keep ESLint as the linter, or roll back."
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import RunnerTabs from '../../../components/RunnerTabs.astro'
+
+ESLint Config Basic is in maintenance mode. [Pawl](https://pawl.santi020k.com/) is its successor: one policy file that runs through Biome, Oxlint or ESLint, formats your code, and records the findings you already have so that only new ones fail.
+
+Nothing breaks if you stay. Every v3 package remains on npm, and this project still gets fixes and compatibility updates.
+
+## Who should move
+
+| Your project | What I recommend |
+| :--- | :--- |
+| New | [Start with Pawl](#start-a-new-project-with-pawl). |
+| On v3 and in active development | [Preview the move](#1-preview-the-move), then decide. |
+| On v3, stable and rarely touched | Stay. There is no deadline. |
+| On v1 or v2 | Skip v3 and [preview the move](#1-preview-the-move) from the config you have. The project needs ESLint 9.35 or later. |
+
+Stay on v3 for now if you depend on one of these, because Pawl has no equivalent:
+
+- `basic-eslint snapshot`, `diff` or `profile`.
+- The ESLint plugins for Expo, Qwik, React Router or TanStack Start. Pawl checks those projects with Biome's React and Qwik rules instead.
+
+## Start a new project with Pawl
+
+Run this at the root of the repository. Pawl needs Node.js 22.18 or later. It detects your stack, shows its plan and asks before it writes.
+
+<RunnerTabs args="init" packageName="@santi020k/pawl" />
+
+A project on the default standard gets a `biome.json`, an empty baseline, editor settings, and two scripts: `check` and `fix`. It needs no `pawl.config.ts` until you want to change something. Continue with [Pawl's getting started guide](https://pawl.santi020k.com/guide/getting-started/).
+
+## Move an existing project
+
+Commit or stash your work first, so that the migration is the only change in the tree. Run each command at the root of the repository, where `eslint.config.*` is, with your dependencies installed.
+
+### 1. Preview the move
+
+The dry run resolves your current config with your own ESLint, compares every rule with Pawl's standard, and changes no files.
+
+<RunnerTabs args="migrate --adopt-standard --existing-files-only --dry-run" packageName="@santi020k/pawl" />
+
+The two options keep the result short. They matter for this package, because its config covers many file types you may not have:
+
+| Option | Effect |
+| :--- | :--- |
+| `--adopt-standard` | Takes Pawl's level where both run a rule, including rules you turned off. What they find today goes into the baseline. |
+| `--existing-files-only` | Compares the kinds of files you have now, not every kind the config could match. |
+
+On a small React, TypeScript and Vitest project with v3.8.0, they produced a `pawl.config.ts` of 184 lines. Without them it had 4,659, since the default keeps every difference from the old config. Leave the options out if you need that exact match.
+
+To read the full report before you decide, add `--format markdown` and save the output outside the repository:
+
+```sh
+npx @santi020k/pawl migrate --adopt-standard --existing-files-only --dry-run --format markdown > ../pawl-migration.md
+```
+
+Look at "Left out" first. It lists what the policy cannot say and what to do about each part.
+
+### 2. Run it
+
+Use the same options without `--dry-run`:
+
+<RunnerTabs args="migrate --adopt-standard --existing-files-only" packageName="@santi020k/pawl" />
+
+| File | What happens to it |
+| :--- | :--- |
+| `pawl.config.ts` | Created. Holds the rules, options and ignores that differ from Pawl's standard. |
+| `eslint.config.*` | Replaced by one line that loads the policy, so editors and `eslint .` keep working. |
+| `eslint.config.before-pawl.*` | Your old config, kept as a backup. |
+| `.pawl/migration.md` | The report you previewed. |
+| `.pawl/baseline.json` | The findings your code has today. They do not fail the check; new ones do. |
+| `biome.json`, `.vscode/` | Created. Biome lints and formats next to ESLint. |
+| `package.json` | Gains `check` and `fix` scripts, Pawl and the tools it runs. |
+
+### 3. Check the result
+
+```sh
+npx --no pawl check
+```
+
+Then point your `lint` script and your CI at Pawl. ESLint on its own does not read the baseline, so `eslint .` still reports findings that `pawl check` accepts.
+
+```diff title="package.json"
+  "scripts": {
+-   "lint": "eslint . --max-warnings=0"
++   "lint": "pawl check"
+  }
+```
+
+In CI, use `npx --no pawl check --ci`. To write a GitHub Actions workflow, see [Pawl in CI](https://pawl.santi020k.com/guide/ci/).
+
+### 4. Remove the old packages
+
+Delete the backup once you have reviewed the policy. It imports the old package, so the check reports it as soon as that package is gone. Your Git history still has it.
+
+```sh
+rm eslint.config.before-pawl.*
+npm uninstall @santi020k/eslint-config-basic
+npx --no pawl check --ci
+```
+
+Uninstall every `@santi020k/eslint-config-*` package you installed, such as `@santi020k/eslint-config-react`. The migration has already added the plugins your policy uses to `devDependencies`.
+
+## Keep ESLint as your linter
+
+The normal migration already keeps ESLint. It runs next to Biome for the rules and plugins your policy keeps, and your editor still reads `eslint.config.*`.
+
+To make ESLint the only linter, name the engine when you migrate. Biome still formats.
+
+<RunnerTabs args="migrate --engine eslint --adopt-standard --existing-files-only" packageName="@santi020k/pawl" />
+
+Then set the engine in the new policy, so that every later command uses it:
+
+```ts title="pawl.config.ts" ins={4}
+import { definePolicy } from '@santi020k/pawl'
+
+export default definePolicy({
+  engine: 'eslint'
+  // the rest of the migrated policy
+})
+```
+
+```sh
+npx --no pawl sync
+npx --no pawl baseline
+npx --no pawl check
+```
+
+<Aside type="caution" title="React and npm">
+
+npm refuses to install `eslint-plugin-react` next to ESLint 10, because the plugin does not declare support for it yet. Install the ESLint toolkit before you migrate:
+
+```sh
+npm install -D @santi020k/pawl @santi020k/pawl-eslint
+npx --no pawl migrate --engine eslint --adopt-standard --existing-files-only
+```
+
+`migrate` still reports that it could not install that one plugin, but it has written the policy, so continue with the steps above. `npx --no pawl doctor` then lists the React rules ESLint cannot run. If you need them, use the normal migration, where Biome checks them. pnpm installs the plugin without this problem.
+
+</Aside>
+
+Avoid `--keep-config` with this package. It leaves the old ESLint config in place, both tools then sort imports, and `pawl check` stops until one of them does not.
+
+## How your options map
+
+`migrate` does this for you. Use the table when you edit `pawl.config.ts` or write one by hand. Every option is in [Pawl's policy guide](https://pawl.santi020k.com/guide/policy/).
+
+| `defineConfig()` in v3 | `definePolicy()` in Pawl |
+| :--- | :--- |
+| `frameworks: { react: true }` | Detected from your dependencies. Add a [pack](https://pawl.santi020k.com/guide/packs/) such as `react-hooks` for the ESLint plugin's rules. |
+| `features`, `extensions`, `formats`, `libraries`, `testing`, `tools` | `packs: ['vitest', 'unicorn', 'yaml']` |
+| `strict: true` or `'ci'` | `strict: true`, and `maxWarnings: 0` to fail on any new warning |
+| `formatting: { quotes, semi, commaDangle, arrowParens }` | `style: { quotes, semicolons, trailingCommas, arrowParens }`, applied by the formatter |
+| `ignores: ['generated/**']` | `ignore: ['generated/**']` |
+| `runtime` | `runtime: 'node'`, `'browser'`, `'bun'`, `'deno'` or `'worker'` |
+| `detection: false` | `detect: false` |
+| `projects` and `projectDefaults` | Rules follow each package's own dependencies. Use `overrides` for a folder that differs. |
+| Config objects after the options, with `files` and `rules` | `overrides: [{ files: ['scripts/**'], rules: { 'no-console': 'off' } }]` |
+| A shared config package | A [shared policy](https://pawl.santi020k.com/guide/policy/#a-shared-policy), named in `extends` |
+
+And the commands:
+
+| v3 | Pawl |
+| :--- | :--- |
+| `eslint .` | `pawl check` |
+| `eslint . --fix` | `pawl fix` |
+| `basic-eslint init` | `pawl init` |
+| `basic-eslint explain` | `pawl explain <rule>` |
+| `basic-eslint doctor` | `pawl doctor`, then `pawl sync` to repair generated files |
+| `basic-eslint baseline` | `pawl baseline` |
+| `basic-eslint generate-skill` | `pawl init --agents` |
+
+## Roll back
+
+Before you commit the migration, these commands remove it and restore your packages. `git clean` deletes every untracked file, so run it with `-n` first and read the list:
+
+```sh
+git restore .
+git clean -fdn
+git clean -fd
+npm ci
+```
+
+After you commit it, revert that commit and install again:
+
+```sh
+git revert <commit>
+npm ci
+```
+
+Use your own package manager's install command if it is not npm. Your v3 config then works as before, since the packages stay on npm.
+
+## Get help
+
+- A problem with the migration, or a rule you miss in Pawl: [open an issue in the Pawl repository](https://github.com/santi020k/pawl/issues/new/choose).
+- A bug in a v3 package: [open an issue here](https://github.com/santi020k/eslint-config-basic/issues/new/choose).

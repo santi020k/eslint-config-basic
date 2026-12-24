@@ -1,6 +1,6 @@
 ---
 title: "Tools"
-description: "The tools option enables integrations for standalone developer tooling that commonly interacts with source code or documentation."
+description: "Turn on rules for Prettier, CSpell, JSDoc, pnpm, Swagger, Docker and GitHub Actions with the tools option."
 ---
 
 The `tools` option enables integrations for standalone developer tooling that commonly interacts with source code or documentation.

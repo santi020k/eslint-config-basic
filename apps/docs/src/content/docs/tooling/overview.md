@@ -1,6 +1,6 @@
 ---
 title: "Integrations Overview"
-description: "The main package can compose integrations from five categories:"
+description: "The five optional categories (libraries, testing, formats, tools and extensions), what each one covers and how to turn it on."
 ---
 
 The main package can compose integrations from five categories:

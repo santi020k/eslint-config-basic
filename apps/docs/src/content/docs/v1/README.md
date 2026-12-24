@@ -1,6 +1,6 @@
 ---
-title: "@santi020k/eslint-config-docs"
-description: "Internal Starlight documentation workspace for the @santi020k/eslint-config-basic monorepo."
+title: "Documentation Workspace"
+description: "What the private documentation workspace of ESLint Config Basic contained during v1, with links to the site and source."
 banner:
   content: "You are viewing the v1 archive. For current setup guidance, use the <a href=\"/guide/getting-started\">v3 docs</a>; the v2 release is preserved at <a href=\"/v2/\">/v2/</a>."
 ---

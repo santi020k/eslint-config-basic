@@ -612,6 +612,19 @@
       ],
       "pathname": "/guide/monorepo/"
     },
+    "/guide/move-to-pawl/": {
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "guide--move-to-pawl.webp",
+          "primary": true,
+          "url": "/og/guide--move-to-pawl.webp",
+          "width": 1200
+        }
+      ],
+      "pathname": "/guide/move-to-pawl/"
+    },
     "/guide/playgrounds/": {
       "images": [
         {

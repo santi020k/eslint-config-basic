@@ -1,6 +1,6 @@
 ---
 title: "Extensions"
-description: "The extensions option enables specialized rule packs that are useful across many project types."
+description: "Turn on specialized rule packs such as Unicorn, Regexp, Security, SonarJS and accessibility with the extensions option."
 ---
 
 The `extensions` option enables specialized rule packs that are useful across many project types.

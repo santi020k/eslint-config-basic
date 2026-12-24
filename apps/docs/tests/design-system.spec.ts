@@ -76,7 +76,7 @@ test.describe('Shared documentation design system', () => {
 
     await page.locator('.s2k-docs-dock [data-ui-theme-toggle]').click()
 
-    await page.getByRole('link', { name: 'Use ESLint Config Basic v3', exact: true }).click()
+    await page.getByRole('link', { name: 'Keep using v3', exact: true }).click()
 
     await expect(page).toHaveURL(/\/guide\/getting-started\/?$/u)
 

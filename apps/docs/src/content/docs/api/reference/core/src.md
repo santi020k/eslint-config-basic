@@ -968,7 +968,7 @@ Next.js specific routing mode
 
 ##### optionMergeStrategy?
 
-> `optional` **optionMergeStrategy?**: `"merge"` \| `"replace"`
+> `optional` **optionMergeStrategy?**: `"replace"` \| `"merge"`
 
 Defined in: [core/src/types.ts:495](https://github.com/santi020k/eslint-config-basic/blob/main/packages/core/src/types.ts#L495)
 
@@ -2512,7 +2512,7 @@ Defined in: [core/src/config-helpers.ts:106](https://github.com/santi020k/eslint
 
 ##### strategy
 
-`"merge"` \| `"replace"`
+`"replace"` \| `"merge"`
 
 #### Returns
 
@@ -2542,7 +2542,7 @@ Defined in: [core/src/config-helpers.ts:175](https://github.com/santi020k/eslint
 
 ##### strategy
 
-`"merge"` \| `"replace"`
+`"replace"` \| `"merge"`
 
 #### Returns
 
@@ -2660,7 +2660,7 @@ Defined in: [core/src/config-helpers.ts:154](https://github.com/santi020k/eslint
 
 ##### strategy
 
-`"merge"` \| `"replace"`
+`"replace"` \| `"merge"`
 
 #### Returns
 

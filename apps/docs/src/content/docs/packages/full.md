@@ -1,6 +1,6 @@
 ---
 title: "Full Package"
-description: "Package: @santi020k/eslint-config-full"
+description: "One dependency with every supported framework and integration, for projects that prefer a simple install to a small one."
 ---
 
 `@santi020k/eslint-config-full` is the explicit batteries-included v3 bundle.

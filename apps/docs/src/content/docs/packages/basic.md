@@ -1,8 +1,6 @@
 ---
 title: "Basic Package"
-description: "The lean default package for v3."
-banner:
-  content: 'ESLint Config Basic is in maintenance mode. Use <a href="https://pawl.santi020k.com/">Pawl</a> for new projects. Existing projects can follow the <a href="https://pawl.santi020k.com/guide/migrate/">migration guide</a> and keep ESLint as their lint engine.'
+description: "The main v3 package: a composer, core rules and TypeScript support, with every framework and feature pack as an optional install."
 ---
 
 Package: [`@santi020k/eslint-config-basic`](https://www.npmjs.com/package/@santi020k/eslint-config-basic)

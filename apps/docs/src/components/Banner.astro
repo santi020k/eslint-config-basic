@@ -1,0 +1,88 @@
+---
+import Default from '@astrojs/starlight/components/Banner.astro'
+
+// Starlight renders this at the top of every page, so the maintenance notice cannot be missed on any of them.
+// A page's own `banner` frontmatter, such as the archive notice, follows it.
+const { id } = Astro.locals.starlightRoute
+const base = import.meta.env.BASE_URL.replace(/\/$/u, '')
+const isMovePage = id === 'guide/move-to-pawl'
+
+const action = isMovePage ?
+  { href: 'https://pawl.santi020k.com/', label: 'Open the Pawl docs' } :
+  { href: `${base}/guide/move-to-pawl/`, label: 'Move to Pawl' }
+---
+
+<section class="s2k-successor" aria-label="Project status" data-pagefind-ignore>
+  <p>
+    <strong>ESLint Config Basic is in maintenance mode.</strong>{' '}
+    Pawl is its successor, and it can keep ESLint as your linter.
+  </p>
+  <a class="s2k-successor__action" href={action.href}>
+    {action.label}<span aria-hidden="true">&nbsp;→</span>
+  </a>
+</section>
+
+<Default />
+
+<style>
+  .s2k-successor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    padding: 0.625rem var(--sl-content-pad-x, 1rem);
+    border-block-end: 1px solid hsl(var(--s2k-line) / 0.6);
+    background: hsl(var(--s2k-brand-soft));
+    color: hsl(var(--s2k-ink));
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+  }
+
+  .s2k-successor p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .s2k-successor strong {
+    font-weight: 600;
+  }
+
+  .s2k-successor__action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--s2k-radius);
+    background: hsl(var(--s2k-brand-solid));
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .s2k-successor__action:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 49.99rem) {
+    .s2k-successor {
+      justify-content: space-between;
+    }
+
+    .s2k-successor p {
+      flex: 1 1 14rem;
+    }
+
+    .s2k-successor__action {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media print {
+    .s2k-successor__action {
+      display: none;
+    }
+  }
+</style>

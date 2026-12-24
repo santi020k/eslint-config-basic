@@ -1,6 +1,6 @@
 ---
 title: Development Guide
-description: Local development setup, commands, structure, and validation workflows.
+description: "Set up the ESLint Config Basic repository, find your way around the workspace, and run the checks a change must pass."
 ---
 
 ## Quick Start

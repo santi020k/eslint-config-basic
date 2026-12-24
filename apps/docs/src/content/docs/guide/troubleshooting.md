@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting"
-description: "Common problems and how to resolve them when using @santi020k/eslint-config-basic."
+description: "Fix common ESLint Config Basic problems: missing packages, TypeScript parser errors, Tailwind timeouts, monorepo detection and editor setup."
 ---
 
 Common problems and how to resolve them.
