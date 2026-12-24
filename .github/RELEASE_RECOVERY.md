@@ -115,7 +115,10 @@ published package misbehaves, fix it in a new patch version. Never move a publis
 | TypeScript 6 as `typescript`, 7 as `@typescript/native` | The ESLint parser supports TypeScript below 7 | typescript-eslint supports 7 |
 | Biome 2.6.11 | Pawl 1.1.0 accepts exactly that version | Pawl is updated |
 
-Security overrides in the same file protect this workspace only. They do not reach people who install
+The Astro Doctor plugin hold is also declared under `stack.exceptions` in `quality.yml`, so that
+`quality stack check` accepts that exact version. Remove both together.
+
+Security overrides in `pnpm-workspace.yaml` protect this workspace only. They do not reach people who install
 the packages, who need to update their own lockfile. Delete an override when `pnpm audit` stays clean
 without it.
 

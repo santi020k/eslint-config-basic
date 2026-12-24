@@ -6,6 +6,12 @@
 version: 1
 stack:
   required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor, eslint-config]
+  # Only the published rules are held. The docs run the current Astro Doctor.
+  exceptions:
+    - path: packages/extensions/package.json
+      package: "@santi020k/eslint-plugin-astro-doctor"
+      version: 1.2.0
+      reason: Later versions need Node 22.22.3 and would put a native compiler in the published bundle.
 output: pretty
 baseline: .quality-baseline.json
 tools:
