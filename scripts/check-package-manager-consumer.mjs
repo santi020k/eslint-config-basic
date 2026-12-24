@@ -35,7 +35,7 @@ const installArguments = {
   bun: ['install', '--ignore-scripts'],
   npm: ['install', '--ignore-scripts', '--no-audit', '--no-fund'],
   pnpm: ['install', '--ignore-scripts'],
-  yarn: ['install', '--mode=skip-builds']
+  yarn: ['install', '--mode=skip-build']
 }
 
 try {
@@ -83,10 +83,7 @@ try {
     ...(['bun', 'npm'].includes(manager) && { overrides: transitiveInternalDependencies }),
     private: true,
     ...(manager === 'yarn' && {
-      resolutions: {
-        ...transitiveInternalDependencies,
-        '@darraghor/eslint-plugin-nestjs-typed': '^6.18.0'
-      }
+      resolutions: transitiveInternalDependencies
     }),
     type: 'module'
   }, null, 2))

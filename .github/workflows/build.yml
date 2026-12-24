@@ -265,13 +265,15 @@ jobs:
       - name: Setup Bun
         if: matrix.manager == 'bun'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - name: Setup Yarn
-        if: matrix.manager == 'yarn'
-        run: corepack install --global yarn@stable
       - name: Build lean consumer packages
         run: pnpm exec turbo run build --filter=@santi020k/eslint-config-basic... --concurrency=50%
       - name: Verify packed consumer
+        if: matrix.manager != 'yarn'
         run: pnpm run check:package-managers -- --manager ${{ matrix.manager }}
+      # The runner's own yarn is Yarn Classic, which ignores options it does not know.
+      - name: Verify packed consumer with modern Yarn
+        if: matrix.manager == 'yarn'
+        run: pnpm --package=@yarnpkg/cli-dist@4.19.0 dlx --shell-mode 'pnpm run check:package-managers -- --manager yarn'
 
   release-candidate:
     name: Full release candidate
