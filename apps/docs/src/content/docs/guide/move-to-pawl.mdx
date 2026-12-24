@@ -23,7 +23,10 @@ You can stay on v3. Every v3 package remains on npm, and the versions you have i
 Stay on v3 for now if you depend on one of these, because Pawl has no equivalent:
 
 - `basic-eslint snapshot`, `diff` or `profile`.
-- The ESLint plugins for Expo, Qwik, React Router or TanStack Start. Pawl checks those projects with Biome's React and Qwik rules instead.
+- The ESLint plugin for Expo. Pawl checks those projects with its React and React Native rules instead.
+- The Qwik rules `no-async-prevent-default` and `unused-server`. Pawl runs the others through Biome.
+
+Pawl detects React Router and TanStack Start projects. For TanStack's own ESLint plugins, run `pawl add tanstack-query tanstack-router`.
 
 ## Start a new project with Pawl
 
