@@ -1,6 +1,6 @@
 # Changelog
 
-> **Note:** Since v1, releases are managed with [Changesets](https://github.com/changesets/changesets) and release notes live in each package's own changelog (for example [`packages/basic/CHANGELOG.md`](./packages/basic/CHANGELOG.md)). This file only covers the pre-Changesets 0.x releases and is kept for historical reference.
+> **Note:** Since v1, release notes live in each package's own changelog, for example [`packages/basic/CHANGELOG.md`](./packages/basic/CHANGELOG.md), and on the [documentation site](https://eslint.santi020k.com/guide/changelog/). This file covers the 0.x releases and is kept for reference.
 
 ## [0.2.0](https://github.com/santi020k/eslint-config-basic/compare/v0.1.0...v0.2.0) (2026-02-10)
 

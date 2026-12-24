@@ -4,7 +4,7 @@ Prepare releases on `release/v<stable-semver>` from current `main`, consume the
 pending change files with `pnpm run version-packages` (`quality release version`),
 and commit package versions, changelogs, lockfile updates, and migration notes
 together. The branch version must equal the Basic package version (for example,
-`release/v3.6.0` with Basic `3.6.0`). The `release/next` pull request that
+`release/v3.9.0` with Basic `3.9.0`). The `release/next` pull request that
 `quality release pr` keeps up to date after each merge to `main` remains supported;
 it waits while another `release/*` pull request is open.
 
@@ -60,7 +60,6 @@ mutation job executes only current-main code and reads historical files as data.
 The credential does not change artifact source checks or immutable tag policy.
 See [GitHub release API permissions](https://docs.github.com/en/rest/releases/releases#create-a-release).
 
-
 After publishing, `scripts/check-published-release.mjs` verifies each versioned npm
 package's artifact integrity and provenance source/workflow, umbrella/package tags,
 and stable GitHub Releases against the merged commit. It installs registry versions
@@ -79,59 +78,44 @@ tag SHAs, the GitHub Release, and the live documentation deployment. Run a packe
 consumer smoke check before retiring release branches. Delete local and remote
 release branches only after verification and explicit remote cleanup authorization.
 
-## 3.8.0 configuration and CLI preparation
+## Maintenance mode
 
-Basic 3.8.0 includes broader CSS class discovery and declared package-manager
-fallback, together with project-scoping, framework-flag, and CLI safeguard fixes.
-Core 3.2.3 contains the shared scoping and type changes; Full 3.2.9 carries the
-updated Basic dependency for batteries-included consumers. Published ESLint packages
-retain their Node `>=22.19.0` contract. The private development workspace now
-requires Node `>=22.23.4` for the patched Astro documentation tooling.
+ESLint Config Basic is in maintenance mode since 3.8.0, and [Pawl](https://github.com/santi020k/pawl)
+is its successor. Release fixes, compatibility updates and documentation corrections from here.
+Every published README, npm description and documentation page points to the
+[Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/) guide. Check that guide's commands
+against the current Pawl release before you change them.
 
-No ignore-path migration is required: custom child blocks with explicit `files`
-keep root-relative `ignores`, while blocks without `files` keep project-relative
-ignores. Customized ESLint modules must set `strict` manually before running
-`baseline` without `--preset`. Compare effective-rule snapshots and check sibling
-projects for rules that previously leaked outside the intended scope.
+## 3.9.0 maintenance release
 
-The private workspace pins Next 16.4.6 to address
-[GHSA-mfr8-8qww-v76h](https://github.com/advisories/GHSA-mfr8-8qww-v76h).
-This override protects the development dependency graph; published consumers
-must update their own Next dependency and lockfile.
+All 29 public packages are published, because every README and npm description changed. Basic, Core,
+Full, Extensions, NestJS and Tools take a minor version and the rest a patch.
 
-The documentation workspace upgrades to Astro 7.4.12, including the fixes for
-[GHSA-mh32-jxcr-mh9f](https://github.com/withastro/astro/security/advisories/GHSA-mh32-jxcr-mh9f)
-and [GHSA-r3h5-4585-7x3w](https://github.com/withastro/astro/security/advisories/GHSA-r3h5-4585-7x3w).
-Astro raised its minimum Node version to 22.23.4 in
-[7.4.2](https://github.com/withastro/astro/releases/tag/astro%407.4.2) for the
-October 2026 Node security fixes. Contributors must update their local runtime
-before installing dependencies or building the documentation. Deployment remains
-static output on GitHub Pages; the published ESLint packages keep their existing
-runtime requirements.
+- Published packages keep Node `>=22.19.0`, ESLint 10 and TypeScript `>=5 <7`.
+- `@stylistic/eslint-plugin` 6 replaces five rules with `list-style` and removes three JSX rules.
+- `@darraghor/eslint-plugin-nestjs-typed` 7.2.5 renames `should-specify-forbid-unknown-values` to
+  `validation-pipe-should-use-forbid-unknown`.
 
-This is a local release candidate until the authorized release pull request is
-merged and the GitHub workflow publishes it. Run the full release gate and
-independent review before pushing. Recover failed publication through the workflow
-at the original merged commit; correct a published regression with a new patch
-version, preserving immutable tags and artifacts.
+Both can surprise a project that sets those rules by name, because ESLint reports rules it cannot find.
+The [Release Center](https://eslint.santi020k.com/guide/releases/) has the migration notes. If a
+published package misbehaves, fix it in a new patch version. Never move a published tag.
 
-The private workspace overrides Prisma config's pinned Effect 3.20.0 with
-Effect 3.22.5, the latest compatible stable v3 patch reviewed for
-[GHSA-7589-6fvf-x4pw](https://github.com/advisories/GHSA-7589-6fvf-x4pw).
-The override is scoped to `@prisma/config`; published ESLint package contracts
-are unchanged. Remove it when Prisma pins a patched Effect release. Regression
-coverage exercises the actual resolved template decoder and Prisma config loader;
-the full release gate also generates and type-checks the Prisma playground.
+## Pinned versions
 
-## 3.6.0 security and runtime preparation
+`pnpm-workspace.yaml` states the reason next to each pin. The groups are:
 
-Version 3.6.0 kept every public package's advertised Node `>=22.19.0` contract.
-At that release, the private development workspace required Node `>=22.22.1` for
-lint-staged. Compatible stable dependencies were pinned deliberately: Astro plugin 1.7.0,
-Astro Doctor 1.2.0, Command 3.5.3, JSDoc 63.3.3, package-json 0.91.2, and
-Regexp 3.1.0. Reconsider these pins only with minimum-runtime consumer tests;
-newer releases require newer Node versions through their direct or transitive
-runtime dependencies. Astro uses the compatible plugin's `flat/recommended` API.
+| Pin | Reason | Revisit when |
+| :--- | :--- | :--- |
+| Astro plugin 1.7.0, Command 3.5.3, JSDoc 63.3.3, package-json 0.91.2, MDX 3.9.5 | Newer releases need Node `^22.22.2` or later | The packages raise their Node minimum |
+| NestJS typed 7.2.5 | 7.2.7 and later need Node 24 | The packages raise their Node minimum |
+| TypeScript 6 as `typescript`, 7 as `@typescript/native` | The ESLint parser supports TypeScript below 7 | typescript-eslint supports 7 |
+| Biome 2.6.11 | Pawl 1.1.0 accepts exactly that version | Pawl is updated |
+
+Security overrides in the same file protect this workspace only. They do not reach people who install
+the packages, who need to update their own lockfile. Delete an override when `pnpm audit` stays clean
+without it.
+
+## Guarded copies of braces and minimatch
 
 The official `braces@3.0.3` release remains affected by
 [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm).
@@ -171,51 +155,7 @@ pass. The source and removal plan are documented in `vendor/braces/README.md`.
 For rollback, release a new fixed version through the same GitHub workflow;
 do not move published tags or silently restore vulnerable dependencies.
 
-TypeScript 7, GraphQL 17, and Nest typed 7 remain deferred because their current
-peer or runtime requirements exceed the supported contracts. Wrangler's existing
-stable releases depend on an upstream Miniflare prerelease; this transitive tool
-was already present and is not a new prerelease selection.
-
-## 3.6.1 documentation patch
-
-All 29 public packages receive a patch version so their npm READMEs include the
-refreshed presentation, setup guidance, and resource links. Basic moves to 3.6.1;
-companion package minor and patch versions remain independent. No configuration
-APIs, lint rules, dependencies, runtime requirements, or persisted data change.
-No migration is required. To recover from a documentation error, correct the
-source or README generator and publish another patch through the same release
-workflow; preserve immutable tags and existing artifacts.
-
-## 3.7.0 dependency refresh
-
-This minor release refreshes compatible stable dependencies, including ESLint
-10.14 and typescript-eslint 8.72.1. TypeScript 7.1 remains beta and unsupported
-by the released lint parser; retain the TypeScript 6 tooling alias and the stable
-native TypeScript 7 compiler alias. The documented Node runtime floors and
-runtime-sensitive plugin pins remain in force.
-
-The refreshed graph fixes the reported Seroval, GraphQL legacy WebSocket,
-systeminformation, and qs advisories. Workspace overrides select Seroval 1.7.7
-and glob 14.0.3 for affected dependency ranges. The maintained minimatch 10.2.6
-derivative backports upstream optimization
-limits while retaining the makeRe API required by import-x. Its source,
-regeneration command, limitations, and removal condition are documented in
-`vendor/minimatch/README.md`. The release gate verifies both module formats
-and an original-code negative control. These overrides
-protect the maintainer workspace; they do not configure a consumer's ESLint host.
-Consumers should update their own lockfiles and audit their complete dependency
-graph. The maintained braces remediation remains required. The refreshed Formats
-bundle contains 4,930 files (140 more than the previous baseline) and measures
-32.81 MiB; only its file-count baseline changes, while the byte budget stays
-at 37,320,902 bytes.
-
-No configuration migration is required. Updated upstream plugins can change
-lint findings; compare effective-rule snapshots and run lint and type checks.
-Use the release workflow recovery process above for failed publication, or ship
-a new corrective version after publication. Never move published tags.
-
-The upgraded accessibility checker also verifies that the documentation search
-button includes its visible keyboard hint in its accessible name. Keyboard
-shortcuts remain exposed through aria-keyshortcuts. Visual tests verify the
-real package version before normalizing release digits to a stable fixture;
-full-page comparisons retain the existing strict pixel thresholds.
+The maintained minimatch 10.2.6 derivative backports upstream optimization limits while retaining the
+`makeRe` API that import-x needs. Its source, regeneration command, limitations and removal condition
+are in `vendor/minimatch/README.md`. The release gate checks both module formats and an original-code
+negative control.
