@@ -100,6 +100,28 @@ describe('CLI scaffolding', () => {
     expect(config).toBe('import { defineConfig } from \'@santi020k/eslint-config-basic\'\n\nexport default defineConfig()\n')
   })
 
+  test('should point new projects to the successor only when init writes a config', () => {
+    const cwd = createTempProject({ name: 'tmp-project' })
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined)
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+
+    handleInit(cwd)
+
+    expect(logSpy.mock.calls.at(-1)?.join('\n')).toContain('https://eslint.santi020k.com/guide/move-to-pawl/')
+
+    logSpy.mockClear()
+
+    handleInit(cwd)
+
+    handleInit(cwd, true)
+
+    // The JSON report of `init --check` must stay parseable.
+    expect(logSpy.mock.calls).toHaveLength(1)
+    expect(JSON.parse(String(logSpy.mock.calls[0]?.[0]))).toMatchObject({ exists: true })
+    logSpy.mockRestore()
+    errorSpy.mockRestore()
+  })
+
   test('should update an existing config file in place', () => {
     const cwd = createTempProject({
       dependencies: {
@@ -134,6 +156,7 @@ describe('CLI command UX', () => {
 
     expect(logSpy).toHaveBeenCalled()
     expect(logSpy.mock.calls.flat().join('\n')).toContain('Usage: basic-eslint <command> [options]')
+    expect(logSpy.mock.calls.flat().join('\n')).toContain('npx @santi020k/pawl migrate --dry-run')
     logSpy.mockRestore()
   })
 
