@@ -208,7 +208,7 @@
     "guide--changelog.webp": {
       "baseDirectory": "public/og",
       "digest": "472b523252c5bf1ebeaf93e95091d69132bd6812581de2aaebe40bfd2c3ac877",
-      "fingerprint": "c849947e54109eeac0ee1bc1bbe1c653ac9bb0b307fe76aa4ca1976caa1cec5c",
+      "fingerprint": "e2f1a74b7e01ebecf17ba3d44e68eede81af548a8bf5f4c1cbb9a8cd494c8187",
       "output": "guide--changelog.webp"
     },
     "guide--cli.webp": {
@@ -286,7 +286,7 @@
     "guide--move-to-pawl.webp": {
       "baseDirectory": "public/og",
       "digest": "823d452671aecd8a39a9109349963c4bcf8afefda202dd0efc466d7948563670",
-      "fingerprint": "d4e99cce1d3b4330a98c43da6eecc696557c0bee1d556d4cc051e9e90cff3ac2",
+      "fingerprint": "cd3601153feca6b3113c9ffde2b1549a3ca5f27a2d2284ccd73731882b8d30a9",
       "output": "guide--move-to-pawl.webp"
     },
     "guide--playgrounds.webp": {
@@ -304,7 +304,7 @@
     "guide--releases.webp": {
       "baseDirectory": "public/og",
       "digest": "bca6af913ab00cb6743376de485795b5822838e5f69610bc80228f27859d9c24",
-      "fingerprint": "f660497b3e0e5700b80814c32f45cbf52bfeff68fa078def32f9cd52487662ef",
+      "fingerprint": "d8f33923ccf9cff38ba0cc71a4a959585ebc9850874034c90e1e23b12e783bcb",
       "output": "guide--releases.webp"
     },
     "guide--runtime.webp": {

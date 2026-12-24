@@ -4,7 +4,7 @@
 
 ### Patch Changes
 
-- ESLint Config Basic is in maintenance mode, and [Pawl](https://pawl.santi020k.com/) is its successor. The README and npm description of every package now say so and link to [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/). Existing setups keep working: no package is removed, and the imports, options and supported Node, ESLint and TypeScript ranges stay the same.
+- ESLint Config Basic is in maintenance mode, and [Pawl](https://pawl.santi020k.com/) is its successor. The README and npm description of every package now say so and link to [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/). No package, import or option is removed, and the supported Node, ESLint and TypeScript ranges stay the same.
 
 - Load `eslint-plugin-mdx` through its ES module entry. Its CommonJS build `require()`s ES-only micromark packages. With `eslint-plugin-mdx` 3.10, that load fails with "Cannot require() ES Module ... because it is not yet fully loaded" when the Markdown and MDX formats are enabled together, because `@eslint/markdown` imports the same packages at the same time. The bundled version stays at 3.9.5, because 3.10 needs Node `^22.22.2`.
 

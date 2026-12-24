@@ -89,14 +89,17 @@ against the current Pawl release before you change them.
 ## 3.9.0 maintenance release
 
 All 29 public packages are published, because every README and npm description changed. Basic, Core,
-Full, Extensions, NestJS and Tools take a minor version and the rest a patch.
+Full, Libraries, NestJS, Solid and Tools take a minor version and the rest a patch.
 
 - Published packages keep Node `>=22.19.0`, ESLint 10 and TypeScript `>=5 <7`.
-- `@stylistic/eslint-plugin` 6 replaces five rules with `list-style` and removes three JSX rules.
+- `@stylistic/eslint-plugin` 6 replaces six rules with `list-style`, removes four rules and drops
+  deprecated option values.
 - `@darraghor/eslint-plugin-nestjs-typed` 7.2.5 renames `should-specify-forbid-unknown-values` to
   `validation-pipe-should-use-forbid-unknown`.
+- `eslint-plugin-storybook` 11.1 replaces `meta-inline-properties` with `static-csf-properties`, which
+  is an error. `eslint-plugin-solid` 0.20 adds `validate-jsx-nesting`, also an error.
 
-Both can surprise a project that sets those rules by name, because ESLint reports rules it cannot find.
+These can fail a project's lint run. ESLint also stops if a config enables a rule that no longer exists.
 The [Release Center](https://eslint.santi020k.com/guide/releases/) has the migration notes. If a
 published package misbehaves, fix it in a new patch version. Never move a published tag.
 
@@ -107,6 +110,7 @@ published package misbehaves, fix it in a new patch version. Never move a publis
 | Pin | Reason | Revisit when |
 | :--- | :--- | :--- |
 | Astro plugin 1.7.0, Command 3.5.3, JSDoc 63.3.3, package-json 0.91.2, MDX 3.9.5 | Newer releases need Node `^22.22.2` or later | The packages raise their Node minimum |
+| Astro Doctor plugin 1.2.0 | Newer releases need Node `^22.22.3` and a native Astro compiler. A bundle with that compiler runs only on the platform that built it | The packages raise their Node minimum and stop bundling the plugin |
 | NestJS typed 7.2.5 | 7.2.7 and later need Node 24 | The packages raise their Node minimum |
 | TypeScript 6 as `typescript`, 7 as `@typescript/native` | The ESLint parser supports TypeScript below 7 | typescript-eslint supports 7 |
 | Biome 2.6.11 | Pawl 1.1.0 accepts exactly that version | Pawl is updated |
@@ -119,8 +123,8 @@ without it.
 
 The official `braces@3.0.3` release remains affected by
 [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm).
-Next root-directory globs and GraphQL schema/document glob pointers reach this
-code. The private Expo runtime playground also contains a dependency path.
+Next root-directory globs reach this code, and the GraphQL plugin ships it through
+`fast-glob`. The private Expo runtime playground also contains a dependency path.
 Ordinary GraphQL source text is not established as an attack vector.
 
 The owner approved maintaining the depth patch and the increased adapter sizes.
@@ -140,11 +144,14 @@ and types are unchanged. ESLint, GraphQL, and TypeScript stay external host
 peers. Full receives the same protection through its adapter dependencies.
 This intentionally increases the affected package sizes; lean Basic and Core
 remain outside these bundles. Artifact budgets track the approved increase.
+A bundle built on one platform is published for all of them, so
+`scripts/check-portable-bundles.mjs` fails the release gate when a bundle contains
+a native addon (`.node` file).
 
 Security CI runs the high-severity audit and the depth/cycle regression check,
 including an original-code negative control. The release gate additionally
 installs actual packed adapters and Full without consumer braces overrides,
-checks protected Next and GraphQL globs and shared peers, and loads the selected
+checks protected Next globs, the GraphQL plugin's `fast-glob` and shared peers, and loads the selected
 features on the minimum Node 22.19.0 runtime. The maintained source previously
 passed all 764 upstream release tests; rerun the upstream suite when changing
 the patch. A renamed dependency or clean audit alone is not remediation evidence.

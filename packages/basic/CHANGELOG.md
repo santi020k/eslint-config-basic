@@ -4,15 +4,17 @@
 
 ### Minor Changes
 
-- Move to `@stylistic/eslint-plugin` 6. Core replaces the deprecated `array-element-newline`, `function-call-argument-newline`, `function-paren-newline`, `object-curly-spacing` and `object-property-newline` rules with `@stylistic/list-style`, as a warning. A list in brackets, braces, parentheses or generics now either keeps its items next to the opening bracket or puts each item and the closing bracket on its own line. Code that wraps only some items, such as a call whose first argument stays on the opening line while the next one wraps, gets new warnings, and `--fix` joins or splits the list. Single-line braces keep their inner spaces and other brackets have none, as before.
+- Move to `@stylistic/eslint-plugin` 6. `@stylistic/list-style` replaces the deprecated `array-bracket-spacing`, `array-element-newline`, `function-call-argument-newline`, `function-paren-newline`, `object-curly-spacing` and `object-property-newline` rules. It is a warning, or an error with `strict: 'ci'` or `strict: 'pedantic'`. A list in brackets, braces, parentheses or generics now either keeps its items next to the opening bracket or puts each item and the closing bracket on its own line. Code that wraps only some items, such as a call whose first argument stays on the opening line while the next one wraps, gets new reports, and `--fix` joins or splits the list. Single-line braces keep their inner spaces and other brackets have none, as before.
 
-  Stylistic 6 also requires a property value that starts on the line after its `:` to be indented one level, and removes `jsx-indent`, `jsx-props-no-multi-spaces` and `jsx-sort-props`. The Astro preset no longer turns off `jsx-indent`. `Extension.Biome` turns off `list-style` instead of the deprecated rules. If your own config enables one of the removed rules, delete it, because ESLint reports rules it cannot find. The Node, ESLint and TypeScript ranges are unchanged.
+  If your own config sets one of the replaced rules, configure `list-style` instead. Turning a replaced rule `off` no longer has an effect, and `object-curly-spacing` set to `never` contradicts `list-style`, so one of the two reports every single-line object. For braces without inner spaces, set `'@stylistic/list-style': ['warn', { overrides: { '{}': { singleLine: { spacing: 'never' } } } }]`. To keep the old checks, turn `list-style` off and enable the old rules, which Stylistic 6 still includes. Delete `eslint-disable` comments that name a replaced rule, because ESLint reports them as unused.
+
+  Stylistic 6 removes `exp-list-style`, `jsx-indent`, `jsx-props-no-multi-spaces` and `jsx-sort-props`. It also removes deprecated option values, such as the string `avoid-escape` and a boolean `allowTemplateLiterals` for `quotes`, and `unix` or `windows` for `eol-last`. ESLint stops if your own config still enables a removed rule or sets a removed value. A property value that starts on the line after its `:` must now be indented one level. The Astro preset no longer turns off `jsx-indent`, and `Extension.Biome` turns off `list-style` instead of the replaced rules. The Node, ESLint and TypeScript ranges are unchanged.
 
 - `basic-eslint init` prints one line that names Pawl as the choice for new projects after it writes a config, and `--help` ends with the command that previews a move. Nothing else in the output or the generated files changes, and `init` stays quiet when it writes nothing.
 
 ### Patch Changes
 
-- ESLint Config Basic is in maintenance mode, and [Pawl](https://pawl.santi020k.com/) is its successor. The README and npm description of every package now say so and link to [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/). Existing setups keep working: no package is removed, and the imports, options and supported Node, ESLint and TypeScript ranges stay the same.
+- ESLint Config Basic is in maintenance mode, and [Pawl](https://pawl.santi020k.com/) is its successor. The README and npm description of every package now say so and link to [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/). No package, import or option is removed, and the supported Node, ESLint and TypeScript ranges stay the same.
 
 - Refresh the plugin dependencies. typescript-eslint moves to 8.77, which treats `React` as unused when the tsconfig uses the automatic JSX runtime. Unicorn moves to 81, `@eslint/markdown` to 9, the HTML plugin to 0.70, the bundled GraphQL plugin to 5 (GraphQL 16 or 17), Storybook's plugin to 11.1, the Vue plugin to 10.14, the Angular plugin to 22.9, the Vercel AI security plugin to 3, `eslint-plugin-solid` to 0.20, `eslint-config-expo` to 58 and the bundled Next.js plugin to 16.5. The Node, ESLint and TypeScript ranges you need are unchanged.
 
@@ -26,13 +28,13 @@
 
 - Updated dependency: @santi020k/eslint-config-expo@3.1.6
 
-- Updated dependency: @santi020k/eslint-config-extensions@3.2.0
+- Updated dependency: @santi020k/eslint-config-extensions@3.1.7
 
 - Updated dependency: @santi020k/eslint-config-formats@3.1.8
 
 - Updated dependency: @santi020k/eslint-config-hono@3.1.6
 
-- Updated dependency: @santi020k/eslint-config-libraries@3.1.8
+- Updated dependency: @santi020k/eslint-config-libraries@3.2.0
 
 - Updated dependency: @santi020k/eslint-config-lit@3.1.6
 
@@ -52,7 +54,7 @@
 
 - Updated dependency: @santi020k/eslint-config-slidev@3.1.6
 
-- Updated dependency: @santi020k/eslint-config-solid@3.1.6
+- Updated dependency: @santi020k/eslint-config-solid@3.2.0
 
 - Updated dependency: @santi020k/eslint-config-svelte@3.1.6
 

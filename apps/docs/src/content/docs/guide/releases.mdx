@@ -18,7 +18,7 @@ export const updateCommands = [
   <div>
     <Badge variant="success">Maintenance release</Badge>
     <h2>Current plugins, and a clear path to Pawl.</h2>
-    <p>Version 3.9.0 brings the bundled plugins up to date for the packages' Node.js range and points every package, page and command to the successor. Existing configurations keep working.</p>
+    <p>Version 3.9.0 brings the bundled plugins up to date for the packages' Node.js range and points every package, page and command to the successor. No option was removed, but updated plugins can report new problems. Read the <a href="#migration-notes-for-390">migration notes</a> before you update.</p>
   </div>
   <div class="s2k-release-version">
     <span>Current v3 version</span>
@@ -31,14 +31,14 @@ ESLint Config Basic is in maintenance mode, and no v4 is scheduled. Start new pr
 ## Highlights
 
 - Core moves to `@stylistic/eslint-plugin` 6 and checks lists with one rule,
-  `@stylistic/list-style`, instead of five deprecated ones. It is a warning, and
-  `--fix` can join or split the list.
+  `@stylistic/list-style`, instead of six deprecated ones. `--fix` can join or split
+  the list.
 - The NestJS plugin moves to version 7, which renames one rule. See the migration
   notes below.
-- The Astro Doctor rules move to 2.0.0 and add frontmatter, hydration,
-  navigation-listener and image-priority checks, which warn by default.
-- typescript-eslint, Unicorn, `@eslint/markdown`, GraphQL, Storybook, Vue, Angular,
-  Expo, Solid, Next.js and Vercel AI plugins are updated.
+- Libraries accepts Storybook 11 as well as Storybook 10. The Storybook and Solid
+  plugins each add one rule that is an error.
+- typescript-eslint, Unicorn, `@eslint/markdown`, GraphQL, Vue, Angular, Expo, Next.js
+  and Vercel AI plugins are updated.
 - Formats loads the MDX plugin through its ES module entry, so the Markdown and MDX
   formats can be enabled together.
 - `basic-eslint init` and `basic-eslint --help` name Pawl as the successor. Generated
@@ -47,18 +47,79 @@ ESLint Config Basic is in maintenance mode, and no v4 is scheduled. Start new pr
 ## Migration notes for 3.9.0
 
 The supported Node.js, ESLint and TypeScript ranges are the same as in 3.8.0, and no
-option was removed. Check these points if your own config sets rules by name, because
-ESLint reports rules it cannot find:
+option was removed. The updated plugins can still add errors or warnings, and ESLint stops
+if your own config enables a rule that no longer exists. Read the parts that apply to you.
 
-- `@darraghor/nestjs-typed/should-specify-forbid-unknown-values` is now
-  `@darraghor/nestjs-typed/validation-pipe-should-use-forbid-unknown`.
-- Stylistic 6 removes `jsx-indent`, `jsx-props-no-multi-spaces` and `jsx-sort-props`.
-  Delete them from your overrides.
-- `@stylistic/list-style` can add warnings where only some items of a list are wrapped.
-  Run `eslint . --fix` once and commit the result on its own.
+### Lists and formatting
 
-This release versions Basic at 3.9.0, Core at 3.3.0 and Full at 3.3.0. Other package
-versions remain independent.
+`@stylistic/list-style` replaces `array-bracket-spacing`, `array-element-newline`,
+`function-call-argument-newline`, `function-paren-newline`, `object-curly-spacing` and
+`object-property-newline`. It is a warning, or an error with `strict: 'ci'` or
+`strict: 'pedantic'`. It reports lists where only some items are wrapped. Run
+`eslint . --fix` once and commit the result on its own.
+
+Projects that use the Prettier or Biome option are not affected, because those options
+turn the rule off.
+
+If your own config sets one of the replaced rules:
+
+- Turning it `off` no longer has an effect. Configure or turn off
+  `@stylistic/list-style` instead.
+- `object-curly-spacing` set to `never` contradicts `list-style`, so one of the two
+  reports every single-line object. Use the entry below instead.
+- To keep the old checks, turn `list-style` off and enable the old rules. Stylistic 6
+  still includes them as deprecated rules.
+- Delete `eslint-disable` comments that name a replaced rule. ESLint reports them as
+  unused.
+
+This entry asks for braces without inner spaces:
+
+```js
+import { defineConfig } from '@santi020k/eslint-config-basic'
+
+export default await defineConfig(
+  {},
+  {
+    rules: {
+      '@stylistic/list-style': ['warn', {
+        overrides: { '{}': { singleLine: { spacing: 'never' } } }
+      }]
+    }
+  }
+)
+```
+
+### Rules and values that ESLint no longer accepts
+
+ESLint stops when your own config still enables one of these:
+
+| Old name or value | What to do |
+| :--- | :--- |
+| `@darraghor/nestjs-typed/should-specify-forbid-unknown-values` | Rename it to `@darraghor/nestjs-typed/validation-pipe-should-use-forbid-unknown` |
+| `storybook/meta-inline-properties` | Delete it. `storybook/static-csf-properties` replaces it and is already on |
+| `@stylistic/jsx-indent`, `jsx-props-no-multi-spaces`, `jsx-sort-props`, `exp-list-style` | Delete them |
+| `@stylistic/quotes` with `'avoid-escape'`, or a boolean `allowTemplateLiterals` | Use `{ avoidEscape: true }`, and `'always'` or `'never'` |
+| `@stylistic/eol-last` with `'unix'` or `'windows'` | Use `'always'`, and `@stylistic/linebreak-style` for the line ending |
+
+Stylistic 6 removes a few more deprecated values. Its
+[release notes](https://github.com/eslint-stylistic/eslint-stylistic/releases/tag/v6.0.0)
+list them all.
+
+### New errors and warnings
+
+- **Storybook:** `storybook/static-csf-properties` is an error. It reports `title`, `id`,
+  `tags`, `includeStories` and `excludeStories` values that Storybook cannot read without
+  running the file, such as `title: getTitle()`.
+- **Solid:** `solid/validate-jsx-nesting` is an error. It reports HTML nesting that browsers
+  rewrite, such as a `div` inside a `p`. `solid/no-unassigned-vars` replaces the core
+  `no-unassigned-vars` rule and accepts variables that JSX assigns through `ref`.
+- **React with type-aware TypeScript:** an `import React` that the automatic JSX runtime does
+  not need is reported as unused.
+- **Formatting:** a property value that starts on the line after its `:` must be indented one
+  level. `--fix` corrects it.
+
+This release versions Basic at 3.9.0, Core and Full at 3.3.0, and Libraries, NestJS,
+Solid and Tools at 3.2.0. The other packages take a patch version.
 
 ## Upgrade the package
 
