@@ -1,7 +1,9 @@
 {
-  "name": "Santi020k ESLint Config",
+  "id": "/",
+  "name": "ESLint Config Basic",
   "short_name": "ESLint Config",
-  "description": "Composable ESLint flat-config docs for JavaScript and TypeScript teams.",
+  "description": "Documentation for ESLint Config Basic, an ESLint 10 flat config in maintenance mode, and the guide to moving to Pawl.",
+  "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -9,15 +11,25 @@
   "theme_color": "#6319BE",
   "icons": [
     {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
-    },
-    {
-      "src": "/logo-square.svg",
-      "sizes": "128x128",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
     }
   ]
 }

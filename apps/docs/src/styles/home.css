@@ -8,7 +8,7 @@
   max-width: 12ch;
   font-size: clamp(2.75rem, 6vw, 5rem);
   font-weight: 600;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.045em;
   line-height: 1.04;
 }
 
@@ -76,6 +76,48 @@
   transform: none;
 }
 
+.sl-markdown-content .s2k-home-successor {
+  margin-block: 0 clamp(3rem, 6vw, 5rem);
+}
+
+.sl-markdown-content .s2k-home-successor .s2k-home-heading { margin-bottom: 1.75rem; }
+
+.s2k-home-successor__paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+}
+
+.sl-markdown-content .s2k-home-successor__path {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid hsl(var(--line) / 0.6);
+  border-radius: 1.5rem;
+  background: hsl(var(--surface));
+}
+
+.sl-markdown-content .s2k-home-successor__path h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sl-markdown-content .s2k-home-successor__path p {
+  margin: 0.5rem 0 1.25rem;
+  color: hsl(var(--ink-soft));
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* Both command blocks line up, whichever description is longer. */
+.s2k-home-successor__path > :last-child { margin-top: auto; }
+
+.sl-markdown-content .s2k-home-successor > .s2k-home-text-link { margin-top: 1rem; }
+
 .s2k-quickstart[data-slot='card'] {
   padding: clamp(1.5rem, 4vw, 3rem);
   margin-block: 0 2.5rem;
@@ -112,6 +154,7 @@
 }
 
 .s2k-home-proof .s2k-stat-card {
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -149,7 +192,7 @@
   font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 500;
   line-height: 1.1;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.04em;
 }
 
 .sl-markdown-content .s2k-home-heading > p:last-child {
@@ -176,7 +219,7 @@
 }
 
 .s2k-home-row__number { color: hsl(var(--ink-soft)); font-size: 0.75rem; }
-.s2k-home-row strong { display: flex; align-items: center; gap: 1rem; font-weight: 500; font-size: 1.125rem; letter-spacing: -0.035em; }
+.s2k-home-row strong { display: flex; align-items: center; gap: 1rem; font-weight: 500; font-size: 1.125rem; letter-spacing: -0.02em; }
 .s2k-home-row > span:last-child { color: hsl(var(--ink-soft)); font-size: 0.875rem; line-height: 1.8; }
 .s2k-home-row strong svg { flex-shrink: 0; width: 1rem; }
 .s2k-home-row:hover strong { color: hsl(var(--s2k-link)); }
@@ -227,12 +270,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   :is(.s2k-home-section, .s2k-quickstart) a { transition: none; }
-}
-
-:root:has(.s2k-home-section) .hero .actions a[data-variant='primary'],
-:root:has(.s2k-home-section) .hero .actions .sl-link-button.primary {
-  background: hsl(var(--ink)) !important;
-  color: hsl(var(--canvas)) !important;
 }
 
 .s2k-quickstart__copy h2 { border: 0; padding: 0; }

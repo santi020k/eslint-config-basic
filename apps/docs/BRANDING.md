@@ -17,36 +17,33 @@ The site feels like part of the Santi020k family through its color system, while
 
 This library uses a dedicated product logo that merges the classic ESLint hexagon with config toggles, retaining the Santi020k styling:
 
-- **Wordmark (Light)**: `src/assets/logo-santi020k.svg`
-- **Wordmark (Dark)**: `src/assets/logo-santi020k-dark.svg`
-- **Square Mark**: `src/assets/logo-square.svg`
-- **WebP & PNG Assets**: Stored in `public/` (e.g., `logo.webp`, `cover.webp`)
+- **Square mark**: `src/assets/logo-square.svg`, used in the header next to the site title
+- **Favicons**: `public/favicon-light.svg` and `public/favicon-dark.svg`, chosen by the active theme
+- **Install icons**: `public/icon-192.png`, `public/icon-512.png`, `public/icon-maskable-512.png` and
+  `public/apple-touch-icon.png`, rendered from the light favicon
 
 ### Recommended Usage:
 
-- **Header / Navbar**: Use the full wordmark (with `replacesTitle: true` in Starlight). The wordmark itself contains both `@santi020k` and `eslint-config-basic`.
+- **Header / Navbar**: Use the square mark with the site title.
 - **Favicon / App Icon**: Use the square hexagon-toggle mark (`favicon.svg`, `favicon.png`).
-- **Hero / Product Visual**: Emphasize the config sliders and the purple hexagon. The `cover.webp` should always use the new composition.
+- **Hero / Product Visual**: Emphasize the config sliders and the purple hexagon.
 
 ## Color System
 
 The canonical light and dark palettes come from `@santi020k/theme/tokens.css`. The documentation
-stylesheet imports those tokens after Lumen, maps them into Lumen and Starlight, and keeps the
+stylesheet imports those tokens after Lumen's foundation, maps them into Lumen and Starlight, and keeps the
 `--s2k-*` names only as compatibility aliases for existing product styles.
 
-The product applies two deliberate accessibility adaptations:
-
-- Light `--ink-muted` uses `268 6% 44%` so small supporting copy remains above WCAG AA contrast on
-  tinted surfaces while staying visually quieter than `--ink-soft`.
-- Dark `--accent` uses `264 90% 76%` because Lumen consumes it as foreground text on selected
-  `brand-soft` surfaces.
+The one adaptation is dark `--on-brand`, which stays white because filled actions keep the violet
+brand instead of Lumen's light graphite.
 
 Update the shared package when changing the canonical palette. Keep site-only overrides narrow,
 documented, and backed by the light and dark accessibility suite.
 
 ## Typography
 
-- **Font family**: Montserrat variable (self-hosted).
+- **Font family**: Inter variable, the family's current typeface, self-hosted through
+  `@fontsource-variable/inter`.
 - **Headings**: Sentence case, strong contrast. No negative letter-spacing in standard body text.
 
 ## Shape, Surface, And Layout
@@ -59,6 +56,5 @@ The UI uses a quiet, polished aesthetic:
 
 ## Implementation Notes
 
-- Always ensure the logo SVG aspect ratio is respected (`height: 2.75rem; width: auto; transform: scale(1.1);`) rather than forcing a strict pixel width, allowing the longer library name to scale properly.
-- All Starlight pages should seamlessly match the `cover.webp` branding on social platforms.
-- Re-run the logo generation script if you update the SVG paths to keep `apple-touch-icon.png`, `favicon.png`, and `.webp` assets in sync.
+- Social images come from `scripts/generate-og-images.mjs` and use the dark mark, so shared links match the site.
+- After changing the mark, render the install icons again. The maskable and Apple icons need an opaque background, and the maskable mark must stay inside the central 80% circle.

@@ -1,27 +1,6 @@
-@import '@santi020k/lumen-astro/styles.css';
+@import '@santi020k/lumen-astro/styles/foundation.css';
 @import '@santi020k/theme/tokens.css';
-
-@font-face {
-  font-family: 'Montserrat';
-  src: url('/fonts/montserrat-variable-font-wght.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Montserrat';
-  src: url('/fonts/montserrat-italic-variable-font-wght.woff2') format('woff2');
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-:root,
-:root[data-theme='light'] {
-  /* Preserve the theme hierarchy while keeping small muted copy above WCAG AA. */
-  --ink-muted: 268 6% 44%;
-}
+@import '@fontsource-variable/inter';
 
 :root {
   --s2k-theme-bg: var(--theme-bg);
@@ -47,7 +26,7 @@
   --danger: 3 70% 48%;
 
   --sl-font: var(--santi020k-font-sans);
-  --sl-font-mono: 'SFMono-Regular', 'SF Mono', 'Consolas', monospace;
+  --sl-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
   --ui-font: var(--sl-font);
   --ui-radius: var(--s2k-radius);
   --ui-shadow-sm: 0 1px 2px hsl(var(--s2k-shadow) / 0.06);
@@ -73,9 +52,7 @@
 }
 
 :root[data-theme='dark'] {
-  /* Lumen uses accent as foreground text on selected brand-soft surfaces. */
-  --accent: 264 90% 76%;
-  /* Lumen 6 pairs its light graphite dark-mode actions with dark text; the brand stays violet here. */
+  /* Lumen pairs its light graphite dark-mode actions with dark text; the brand stays violet here. */
   --on-brand: 0 0% 100%;
   --s2k-link: var(--accent);
   --s2k-shadow: 260 40% 4%;
@@ -964,6 +941,16 @@ header.header > .header {
     min-width: 15rem;
   }
 
+  /* Two columns fit a phone without a sideways scroll. */
+  .sl-markdown-content table:not(:has(th:nth-child(3))) :is(th, td) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sl-markdown-content table:not(:has(th:nth-child(3))) :is(th, td):first-child {
+    min-width: 7.5rem;
+  }
+
   .s2k-home-card,
   .s2k-framework-grid a,
   .s2k-stat-card {
@@ -1053,7 +1040,8 @@ header.header > .header {
 .sl-markdown-content table {
   display: block;
   overflow-x: auto;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   border-collapse: collapse;
   border: 1px solid hsl(var(--line) / 0.6);
   border-radius: var(--s2k-radius);
@@ -1088,6 +1076,11 @@ header.header > .header {
   font-size: 0.82em;
   letter-spacing: 0.06em;
   border-bottom: 2px solid hsl(var(--brand) / 0.35);
+}
+
+.sl-markdown-content table th code {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .sl-markdown-content hr {
@@ -1159,10 +1152,9 @@ header.header > .header {
   left: 50%;
   transform: translateX(-50%);
   color: hsl(var(--s2k-brand-solid));
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--sl-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
   margin: 0;
   border: 1px solid hsl(var(--s2k-brand) / 0.26);
   border-radius: 999px;
