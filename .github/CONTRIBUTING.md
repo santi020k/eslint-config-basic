@@ -2,6 +2,10 @@
 
 Thank you for your interest in contributing! This guide will help you get started.
 
+ESLint Config Basic is in maintenance mode: fixes, compatibility updates and
+documentation corrections are welcome here, while new rules and integrations belong
+in its successor, [Pawl](https://github.com/santi020k/pawl).
+
 ## Prerequisites
 
 - Node.js 22.23.4 or newer (`.nvmrc` pins the development version)
@@ -151,32 +155,37 @@ the merged commit and that already contained the previous `main` commit. Recover
 dispatches, diverged trees, and missing or failed checks run the complete gate again.
 The dependency audit always runs because advisories change independently of the tree.
 
-The security refresh uses compatible patched releases of Next, Storybook, Vite,
-MCP, Markdown, Undici, Zod, and URI handling dependencies. Lighthouse uses a patched
-Puppeteer release within its existing major. The Vitest ESLint plugin is pinned to
-1.6.27 because 1.6.28 requires TypeScript 6 while Testing promises TypeScript 5
-support. Fresh consumers verify both TypeScript majors.
+## Checks, hooks and deployments
 
-### Rollout benchmark
+[Quality](https://quality.santi020k.com) runs the shared checks. `.quality-version`
+pins the release and `quality.yml` holds the setup; CI installs the same release
+through `.github/actions/setup-quality`.
 
-Two alternating local macOS/Node 22.23.1 pairs measured `test:affected` versus
-full test selection on the same committed source and installed dependencies.
-Build prerequisites were already available; neither mode used task-result caching.
-
-| Change | Full median | Affected median | Time reduction |
-| --- | --- | --- | --- |
-| Docs | 31.39 s | 8.18 s | 73.9% |
-| React | 31.48 s | 24.25 s | 23.0% |
-| Core | 31.71 s | 32.91 s | -3.8% |
-
-Docs and React edits show savings in this test-selection lane. Core changes have
-no measured benefit and retain the broad dependent selection. These figures exclude
-builds, installation, audit, package consumers, and the unchanged full coverage job;
-they do not claim total CI savings. An incomplete local Corepack cache initially
-blocked a fresh fixture install, so timings use the validated isolated worktree's existing dependency installation.
-Restoring the missing files from the integrity-verified official pnpm 11.6.0 archive
-made the clean-install gate pass without changing the pinned version. Hosted CI
-must establish fresh-run compatibility before merge.
+- **Checks.** The repository lints itself with the configuration it publishes, so
+  the `repository-check` task runs `pnpm run pre-push`: ESLint, Tilde, type checks
+  and tests. Quality adds actionlint, Pawl, Astro Doctor on the docs app and the
+  audit of the built docs site (`og-audit`, after `pnpm run docs:build`).
+  `quality stack check` compares the tools in use with the versions the pinned
+  Quality recommends.
+- **Hooks.** `pre-commit` runs lint-staged, `commit-msg` runs `quality commit check`
+  against `.commitlintrc.json`, and `pre-push` runs the release checks, workspace
+  lint, dependency audit, docs build, browser tests, Lighthouse and packed
+  consumers. `quality ci local` reproduces the hook. Keep npm and pnpm on your path;
+  the hook runs Yarn and, if needed, Bun in a temporary environment.
+- **Impact planning.** The CI impact job records a plan of what a change can affect.
+  Shared configuration, unknown paths, missing history and release branches need the
+  full graph. The plan never authorizes skipping a release check. Run
+  `node --test scripts/quality-impact.node-test.mjs` after changing its policy.
+- **Task caches.** Persisted Turbo hashes include `QUALITY_TASK_RUNTIME`, the actual
+  Node and pnpm versions, platform and architecture, so a runtime patch never reuses
+  older outputs. Audits, publication and live deployment checks are never cached.
+- **Releases.** Change files live in `.changeset/`. See
+  [Release preparation and recovery](RELEASE_RECOVERY.md).
+- **Docs deployments.** `quality deploy plan` compares the docs inputs in the
+  `deploy` section of `quality.yml` with the last recorded deployment, so a push that
+  changes none of them builds nothing. The Deploy Docs workflow builds and tests the
+  site, publishes it to GitHub Pages, verifies the live site and records the
+  deployment.
 
 ## Documentation
 

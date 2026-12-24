@@ -70,6 +70,5 @@ exclude = [
     "llms.txt",
     "llms-full.txt",
     ".pnpm-store",
-    ".pnpm-patches",
 ]
 hidden = false
