@@ -1,5 +1,67 @@
 # @santi020k/eslint-config-full
 
+## 3.3.0
+
+### Minor Changes
+
+- Move to `@stylistic/eslint-plugin` 6. Core replaces the deprecated `array-element-newline`, `function-call-argument-newline`, `function-paren-newline`, `object-curly-spacing` and `object-property-newline` rules with `@stylistic/list-style`, as a warning. A list in brackets, braces, parentheses or generics now either keeps its items next to the opening bracket or puts each item and the closing bracket on its own line. Code that wraps only some items, such as a call whose first argument stays on the opening line while the next one wraps, gets new warnings, and `--fix` joins or splits the list. Single-line braces keep their inner spaces and other brackets have none, as before.
+
+  Stylistic 6 also requires a property value that starts on the line after its `:` to be indented one level, and removes `jsx-indent`, `jsx-props-no-multi-spaces` and `jsx-sort-props`. The Astro preset no longer turns off `jsx-indent`. `Extension.Biome` turns off `list-style` instead of the deprecated rules. If your own config enables one of the removed rules, delete it, because ESLint reports rules it cannot find. The Node, ESLint and TypeScript ranges are unchanged.
+
+- Update the bundled Astro Doctor rules to `@santi020k/eslint-plugin-astro-doctor` 2.0.0. The `astro-doctor` feature gains its new frontmatter, hydration, navigation-listener and image-priority checks, which warn by default. The rules load TypeScript from your project, as the TypeScript configs do.
+
+### Patch Changes
+
+- ESLint Config Basic is in maintenance mode, and [Pawl](https://pawl.santi020k.com/) is its successor. The README and npm description of every package now say so and link to [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/). Existing setups keep working: no package is removed, and the imports, options and supported Node, ESLint and TypeScript ranges stay the same.
+
+- Updated dependency: @santi020k/eslint-config-angular@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-astro@3.1.8
+
+- Updated dependency: @santi020k/eslint-config-basic@3.9.0
+
+- Updated dependency: @santi020k/eslint-config-expo@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-extensions@3.2.0
+
+- Updated dependency: @santi020k/eslint-config-formats@3.1.8
+
+- Updated dependency: @santi020k/eslint-config-hono@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-libraries@3.1.8
+
+- Updated dependency: @santi020k/eslint-config-lit@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-nest@3.2.0
+
+- Updated dependency: @santi020k/eslint-config-next@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-nuxt@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-preact@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-qwik@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-react@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-react-router@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-slidev@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-solid@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-svelte@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-tanstack-start@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-testing@3.1.8
+
+- Updated dependency: @santi020k/eslint-config-tools@3.2.0
+
+- Updated dependency: @santi020k/eslint-config-vite@3.1.6
+
+- Updated dependency: @santi020k/eslint-config-vue@3.1.6
+
 ## 3.2.9
 
 ### Patch Changes

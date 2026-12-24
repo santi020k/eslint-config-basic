@@ -1,5 +1,21 @@
 # @santi020k/eslint-config-tools
 
+## 3.2.0
+
+### Minor Changes
+
+- Update `@darraghor/eslint-plugin-nestjs-typed` to 7.2.5. The plugin renamed `should-specify-forbid-unknown-values` to `validation-pipe-should-use-forbid-unknown`. The NestJS preset already uses the new name. If your own config sets the old rule, rename it, because ESLint reports rules it cannot find. The plugin also reports `@ApiProperty()` on an enum that does not pass `enum`, accepts a model listed in `@ApiExtraModels()`, treats `@HealthCheck()` as a documented response, and scans modules without building a TypeScript program for each file.
+
+### Patch Changes
+
+- ESLint Config Basic is in maintenance mode, and [Pawl](https://pawl.santi020k.com/) is its successor. The README and npm description of every package now say so and link to [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/). Existing setups keep working: no package is removed, and the imports, options and supported Node, ESLint and TypeScript ranges stay the same.
+
+- Refresh the plugin dependencies. typescript-eslint moves to 8.77, which treats `React` as unused when the tsconfig uses the automatic JSX runtime. Unicorn moves to 81, `@eslint/markdown` to 9, the HTML plugin to 0.70, the bundled GraphQL plugin to 5 (GraphQL 16 or 17), Storybook's plugin to 11.1, the Vue plugin to 10.14, the Angular plugin to 22.9, the Vercel AI security plugin to 3, `eslint-plugin-solid` to 0.20, `eslint-config-expo` to 58 and the bundled Next.js plugin to 16.5. The Node, ESLint and TypeScript ranges you need are unchanged.
+
+- Updated dependency: @santi020k/eslint-config-core@3.3.0
+
+- Updated dependency: @santi020k/eslint-config-formats@3.1.8
+
 ## 3.1.6
 
 ### Patch Changes

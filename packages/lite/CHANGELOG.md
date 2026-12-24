@@ -1,5 +1,13 @@
 # @santi020k/eslint-config-lite
 
+## 3.1.6
+
+### Patch Changes
+
+- ESLint Config Basic is in maintenance mode, and [Pawl](https://pawl.santi020k.com/) is its successor. The README and npm description of every package now say so and link to [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/). Existing setups keep working: no package is removed, and the imports, options and supported Node, ESLint and TypeScript ranges stay the same.
+
+- Updated dependency: @santi020k/eslint-config-basic@3.9.0
+
 ## 3.1.5
 
 ### Patch Changes
