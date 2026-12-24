@@ -9,62 +9,62 @@
     },
     "api--reference--astro--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "a8dae0cbcac08a6c1aaf8a790ecf079c559240d535edd4b8cb7ee7065e2afc6b",
-      "fingerprint": "c6212c682b42e9bb00c6d96b81810e2fb43ebe58e838109c2660aa4d7921c6dc",
+      "digest": "4af059b35b6cbb480f014a1a1c092b91da96abe33f7b2aba590a4030740e936d",
+      "fingerprint": "ceef6f483ea720974fce4f5e4f68d74d4a37621ae83f377343a9c14e0208b56c",
       "output": "api--reference--astro--src.webp"
     },
     "api--reference--basic--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "d6e125766d63755ec6812108cf535ae651a54e5cc9183a422897ac84daf74c1e",
-      "fingerprint": "d7e26d063f9b3401cba65d69a7e0a9bee863edd52482276ffc9238497529a062",
+      "digest": "90500a73104046969806ebfccbe55e45a39f5c8e1b98ebc723035cec933c3a28",
+      "fingerprint": "55a8afb96418ba0946e2933ddb779bfb185011af3dc0aedb653782e8e69a0d6e",
       "output": "api--reference--basic--src.webp"
     },
     "api--reference--core--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "465385a8e149a603bd0725c2b7cc1552569b82338341c7a7eeef2ba2b6f54f3e",
-      "fingerprint": "1d75ec4b3f541e0fb429b06918a258b2f245380bd97836a34bf85061cba35b71",
+      "digest": "ebbf09a0c8dcc9513dc8f17278b015458f9fab2ff2ba0f2eafee2f3b7f4ae6fb",
+      "fingerprint": "f742d3dc19aab1545251b5ae7e69c347de0eb31db659de478ea6a0f33dd2cc4c",
       "output": "api--reference--core--src.webp"
     },
     "api--reference--expo--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "5e7065bae09b5ba3f3b7692d47a29884fecfe426e2b06475d803dcdb283385c4",
-      "fingerprint": "275d940a3a7778e933aabe54c5557f8c5e43a47d5c04dd399d17204553f16953",
+      "digest": "287f932f1e3b2e5f784b00f6adef0d224518f3da63d7425ab11c42a7e03499e2",
+      "fingerprint": "1528714c1ef76570b8d548c51c24189f6a759bf99a1cbd1835206aadd54134a8",
       "output": "api--reference--expo--src.webp"
     },
     "api--reference.webp": {
       "baseDirectory": "public/og",
-      "digest": "534b17d1dcf11524282ec2c132f3767191aa30489eaa2c9d9dc7f26d1ceb6b24",
-      "fingerprint": "d6821aa29f8322a038b461d6200c945fd9662af5b6f8fcadea55a64ffd304fca",
+      "digest": "4d7293b76ce4581a4e10d9c457f18f2b66b3a1674c47a5138f3ef42198e507b3",
+      "fingerprint": "f65b2af47cd4423c1669089a807ad8a21a24c314e15839977c48ad01f0405dea",
       "output": "api--reference.webp"
     },
     "api--reference--integrations--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "4ce6adf7044bf230cdf661b8611f6040149fcc90d355c4a1c01386af81113205",
-      "fingerprint": "90fcc4ebf705b9e2d76663cc855fe9a75bf9132d969057e0ebe71ef70ae9cf62",
+      "digest": "69b62a649bcac65f64391583c264260a14ee8e91c4997b050deb5cbd137ffb50",
+      "fingerprint": "cbc02cfa49bf2e2cc566f9430e57e33b83de5bbc2413c6c26534bf5eae1307c4",
       "output": "api--reference--integrations--src.webp"
     },
     "api--reference--nest--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "708db2cdb10f663493c1d1a44209d8947a591760243a1f1150a0661d881260ae",
-      "fingerprint": "01a9eb3144a3f8afee7a3cc9b7b13ef5164170a1e0b914555fd43b92ea138c3a",
+      "digest": "1807fb203a6932123489ec5b22e14393e32cd30885a6fc004a641091c2070391",
+      "fingerprint": "b385e46f53b761f73263e5a84389cdbc1347fcc39da511a09aeea44015dd686e",
       "output": "api--reference--nest--src.webp"
     },
     "api--reference--next--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "258f5167a7d59d65e67c1d9f10c2955765cc00651190c5e60c0bc6d02b77f502",
-      "fingerprint": "eeeb89cc60bc07ea01f6a88414cc71ea7cf802b4cd3bed1c8287dcab21819345",
+      "digest": "06be6f8039941339dd0ea07f5f2c1055a850df30d69a9bd7f1e7cd49ffc98d26",
+      "fingerprint": "bdca21bbb6bd99d960bcb0308536ddf444124c082c024ed4d0b3e83897971985",
       "output": "api--reference--next--src.webp"
     },
     "api--reference--react--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "62e8ea399524f642e83a792090674f4072e968b3ba71d76e802dac1d80660431",
-      "fingerprint": "596304989bc1937e37779239a4068df4e54c374baf8aa25058f3902dda73d6ec",
+      "digest": "f92f83b4953c0db2a27b5717dbf23d383a2b42a6fd8caf5354dc1df5460924b7",
+      "fingerprint": "81f37879ec369e5678b1ddd60aad4cbf08de2e909675e04c38ed1ef267a2ad4a",
       "output": "api--reference--react--src.webp"
     },
     "api--reference--typescript--src.webp": {
       "baseDirectory": "public/og",
-      "digest": "a2376d2cd62853fd2890332e37de7b7404d3d6326e41be94821e5c529214041c",
-      "fingerprint": "33afa5c4779afcc151c61e0954f6a13dcde349123696ceaeac0efe15b313c8e3",
+      "digest": "880185808ed08cee5419d89848296b80f4c8557273cd06d64827f150e6f61aec",
+      "fingerprint": "5f3b1ba3f0c3b7bf760b88ce261901b8f8a3d5741d8a92b912837ab9169a2435",
       "output": "api--reference--typescript--src.webp"
     },
     "frameworks--angular.webp": {

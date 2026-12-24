@@ -127,6 +127,28 @@ test.describe('SEO', () => {
     }
   })
 
+  // The live inspection after a deployment reads only the first 50 pages, and it is too late to stop one.
+  test('every page has a description of its own that search results can show in full', async ({ request }) => {
+    const sitemap = await (await request.get('/sitemap-0.xml')).text()
+    const routes = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu), ([, url = '']) => new URL(url).pathname)
+    const pagesByDescription = new Map<string, string[]>()
+
+    expect(routes.length).toBeGreaterThan(150)
+
+    for (const route of routes) {
+      const html = await (await request.get(route)).text()
+      const description = /<meta name="description" content="([^"]*)"/u.exec(html)?.[1]?.replaceAll(/&#?\w+;/gu, '&') ?? ''
+
+      expect.soft(description.length, `${route} is described as "${description}"`).toBeGreaterThanOrEqual(50)
+
+      expect.soft(description.length, `${route} is described as "${description}"`).toBeLessThanOrEqual(160)
+
+      pagesByDescription.set(description, [...pagesByDescription.get(description) ?? [], route])
+    }
+
+    expect([...pagesByDescription.values()].filter(pages => pages.length > 1)).toEqual([])
+  })
+
   for (const route of ['/', '/guide/installation/', '/guide/config-builder/', '/guide/releases/']) {
     test(`${route} has matching canonical metadata and a reachable social image`, async ({ page, request }) => {
       await page.goto(route)

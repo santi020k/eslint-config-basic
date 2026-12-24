@@ -1,6 +1,6 @@
 ---
 title: "basic/src"
-description: "@santi020k/eslint-config-basic"
+description: "Exported functions, types and constants of @santi020k/eslint-config-basic."
 ---
 
 ## Interfaces
