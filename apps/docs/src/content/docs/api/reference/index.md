@@ -1,6 +1,6 @@
 ---
 title: "@santi020k/eslint-config-basic"
-description: "@santi020k/eslint-config-basic"
+description: "Exported functions, types and constants of every ESLint Config Basic package."
 ---
 
 ## Modules

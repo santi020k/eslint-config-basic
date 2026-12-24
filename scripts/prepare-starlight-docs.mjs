@@ -21,6 +21,14 @@ const normalizeTitle = value => value
   .trim()
   .toLowerCase()
 
+/** TypeDoc opens every module page with the project name, which would describe all of them alike. */
+function describeApiReference(path) {
+  const relativePath = relative(docsRoot.pathname, path).replaceAll('\\', '/')
+  const [, name] = /^([\w-]+)\/src\.md$/u.exec(relativePath) ?? []
+
+  return `Exported functions, types and constants of ${name ? `@santi020k/eslint-config-${name}` : 'every ESLint Config Basic package'}.`
+}
+
 function deriveDescription(content) {
   const body = content.replace(/^---[\s\S]*?---\s*/u, '')
 
@@ -59,7 +67,7 @@ function ensureFrontmatter(path, content) {
   }
 
   const title = deriveTitle(path, content)
-  const description = deriveDescription(content)
+  const description = process.env.DOCS_API_REFERENCE === 'true' ? describeApiReference(path) : deriveDescription(content)
 
   const frontmatter = [
     '---',

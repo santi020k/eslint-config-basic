@@ -41,6 +41,7 @@ await run('pnpm', ['exec', 'typedoc', '--options', 'typedoc.markdown.mjs', '--ou
 await run(process.execPath, ['scripts/prepare-starlight-docs.mjs'], {
   env: {
     ...process.env,
+    DOCS_API_REFERENCE: 'true',
     DOCS_ROOT: tempRoot
   }
 })

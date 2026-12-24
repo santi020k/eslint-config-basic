@@ -1,6 +1,6 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data'
 
-import { archiveTitle } from './data/archive-title'
+import { archiveDescription, archiveTitle } from './data/archive-title'
 
 // Starlight announces every page as an article, in a language without a region. These are reference
 // pages with no publication date, and social readers expect a full locale.
@@ -25,5 +25,7 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
     if (content) tag.attrs.content = content
 
     if (property === 'og:title' && isArchivePage) tag.attrs.content = title
+
+    if (property === 'og:description' || tag.attrs.name === 'description') tag.attrs.content = archiveDescription(id, String(tag.attrs.content))
   }
 })

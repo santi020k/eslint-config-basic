@@ -4,12 +4,13 @@ import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal
 import StarlightMetadataHead from '@santi020k/og/astro/starlight'
 import { serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
 
-import { archiveTitle } from '../data/archive-title'
+import { archiveDescription, archiveTitle } from '../data/archive-title'
 import { readDocumentMetadata } from '../data/document-metadata'
 
 const route: StarlightRouteData = Astro.locals.starlightRoute
-const { description, title: documentTitle } = readDocumentMetadata(route.entry, route.siteTitle)
-const title = archiveTitle(route.id, documentTitle)
+const documentMetadata = readDocumentMetadata(route.entry, route.siteTitle)
+const title = archiveTitle(route.id, documentMetadata.title)
+const description = archiveDescription(route.id, documentMetadata.description)
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href
 const indexable = Astro.url.pathname !== '/404' && Astro.url.pathname !== '/404/'
 
