@@ -5,7 +5,15 @@
     "access": "public",
     "provenance": true
   },
-  "description": "Batteries-included ESLint 10 flat config with every supported framework and integration.",
+  "description": "Batteries-included ESLint 10 flat config with every supported framework and integration. In maintenance mode; new projects should use @santi020k/pawl.",
+  "keywords": [
+    "eslint",
+    "eslint-config",
+    "eslintconfig",
+    "flat-config",
+    "typescript",
+    "pawl"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

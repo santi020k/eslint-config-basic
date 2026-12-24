@@ -9,6 +9,20 @@
 
 <h1 align="center">Integrations package</h1>
 
+> **This package is in maintenance mode. Start new projects with [Pawl](https://pawl.santi020k.com/).**
+>
+> Existing projects can keep using it, or preview the move from the project root without changing a file:
+>
+> ```sh
+> npx @santi020k/pawl migrate --dry-run
+> ```
+>
+> [Move to Pawl](https://eslint.santi020k.com/guide/move-to-pawl/) covers who should move, how options map and how to keep ESLint as your linter.
+
+> [!WARNING]
+> Deprecated in v3 and scheduled for removal in v4. Install the granular
+> `extensions`, `formats`, `libraries`, `testing`, and `tools` packages instead.
+
 Libraries, tools, testing, formats, and extensions integrations.
 
 <p align="center">
@@ -25,12 +39,6 @@ Libraries, tools, testing, formats, and extensions integrations.
 </p>
 
 **On this page:** [Recommended replacement](#recommended-replacement) · [Compatibility](#compatibility) · [Documentation](#documentation) · [License](#license)
-
-> [!WARNING]
-> Deprecated in v3 and scheduled for removal in v4. Install the granular
-> `extensions`, `formats`, `libraries`, `testing`, and `tools` packages instead.
-
-> **Maintenance mode.** Use [Pawl](https://pawl.santi020k.com/) for new projects. For existing projects, see the [Pawl migration guide](https://pawl.santi020k.com/guide/migrate/).
 
 Package: `@santi020k/eslint-config-integrations`.
 

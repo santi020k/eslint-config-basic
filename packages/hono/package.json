@@ -5,7 +5,7 @@
     "access": "public",
     "provenance": true
   },
-  "description": "Hono ESLint configuration for Fetch API and edge runtime projects",
+  "description": "Hono ESLint configuration for Fetch API and edge runtime projects. In maintenance mode; new projects should use @santi020k/pawl.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

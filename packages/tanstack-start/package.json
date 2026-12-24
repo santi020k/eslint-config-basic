@@ -5,7 +5,7 @@
     "access": "public",
     "provenance": true
   },
-  "description": "TanStack Start ESLint configuration bundling TanStack Router and Query rules",
+  "description": "TanStack Start ESLint configuration bundling TanStack Router and Query rules. In maintenance mode; new projects should use @santi020k/pawl.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

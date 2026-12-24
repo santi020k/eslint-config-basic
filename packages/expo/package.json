@@ -5,7 +5,7 @@
     "access": "public",
     "provenance": true
   },
-  "description": "Expo ESLint configuration",
+  "description": "Expo ESLint configuration. In maintenance mode; new projects should use @santi020k/pawl.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

@@ -5,7 +5,7 @@
     "access": "public",
     "provenance": true
   },
-  "description": "Nuxt ESLint configuration with Nuxt-specific rules on top of the Vue config",
+  "description": "Nuxt ESLint configuration with Nuxt-specific rules on top of the Vue config. In maintenance mode; new projects should use @santi020k/pawl.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

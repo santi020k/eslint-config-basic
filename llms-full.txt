@@ -1,6 +1,6 @@
 # Full Technical Context: @santi020k/eslint-config-basic
 
-This document provides deep technical details for AI agents performing maintenance on this monorepo.
+This document provides technical details for maintaining this monorepo. The package is in maintenance mode: new rules and integrations belong in its successor, [Pawl](https://github.com/santi020k/pawl).
 
 ## Dependency Graph
 
@@ -14,34 +14,29 @@ core → typescript → react → next
      ↘ nest
      ↘ hono
      ↘ expo
+     ↘ preact
      ↘ qwik
      ↘ react-router
      ↘ tanstack-start
      ↘ lit
      ↘ vite
      ↘ slidev
-     ↘ integrations
-basic (composes all above)
+     ↘ extensions, formats, libraries, testing, tools
+basic (composes core and typescript; loads the others as optional peers)
+full (basic with every framework and feature pack)
+integrations, lite (deprecated v3 compatibility packages)
 ```
 
-## Bundled Frameworks (v2+)
+## Optional Frameworks (v3)
 
-Framework-specific configurations are loaded as optional peers of `packages/basic`. Applications enable frameworks with booleans (for example, `frameworks.react: true`) or rely on auto-detection. Next.js, Expo, React Router, TanStack Start, and detected Remix projects automatically include React rules; Nuxt and Slidev include Vue rules. Remix dependencies map to the `react-router` framework key. Supported frameworks: React, Next.js, Astro, Vue, Nuxt, Svelte, SolidJS, Angular, NestJS, Hono, Expo, Qwik, React Router, TanStack Start, Lit, Vite, and Slidev.
+Framework-specific configurations are loaded as optional peers of `packages/basic`. Applications enable frameworks with booleans (for example, `frameworks.react: true`) or rely on auto-detection. Next.js, Expo, React Router, TanStack Start, and detected Remix projects automatically include React rules; Nuxt and Slidev include Vue rules. Remix dependencies map to the `react-router` framework key. Supported frameworks: React, Next.js, Astro, Vue, Nuxt, Svelte, SolidJS, Angular, NestJS, Hono, Expo, Preact, Qwik, React Router, TanStack Start, Lit, Vite, and Slidev.
 
 ## Package Management
 
 - **pnpm Workspaces**: Manages local packages and shared devDependencies.
 - **Turborepo**: Orchestrates builds, linting, and tests across the monorepo.
-- **Changesets**: Automates semantic versioning and publishing. **Never edit `packages/*/CHANGELOG.md` by hand for release notes**—run `pnpm run changeset`, commit `.changeset/*.md`, and follow `.agent/skills/release-process/SKILL.md`.
-- **pnpm Overrides**: Ensures consistent plugin versions across the ecosystem.
-
-```json
-"overrides": {
-  "eslint": "$eslint",
-  "eslint-plugin-n": "$eslint-plugin-n",
-  "eslint-plugin-promise": "$eslint-plugin-promise"
-}
-```
+- **quality release**: Versions packages and publishes them. **Never edit `packages/*/CHANGELOG.md` by hand for release notes**: run `pnpm run changeset`, commit the change file under `.changeset/`, and follow `.claude/skills/release/SKILL.md`.
+- **pnpm catalog**: `pnpm-workspace.yaml` holds one version of each shared dependency. Its `overrides` only patch vulnerable transitive versions and protect this workspace, not consumers.
 
 ## Technical Decisions
 
@@ -109,20 +104,20 @@ const config = defineConfig({ typescript: false, frameworks: { react: true } })
 1. Create `packages/{name}/src/index.ts` exporting `TSESLint.FlatConfig.ConfigArray`
 2. Add `package.json`, `tsconfig.json` (extending `../../tsconfig.base.json`), `tsup.config.ts`
 3. Add the framework to `frameworks` type in `packages/core/src/types.ts`
-4. Compose in `packages/basic/src/index.ts` (wire into `packages/basic/src/frameworks.ts`) + add as a workspace dependency in `packages/basic/package.json`
+4. Register the loader in `packages/basic/src/frameworks.ts`, add an optional peer to `packages/basic/package.json` and a workspace dependency to `packages/full/package.json`
 5. Add playground under `packages/playground/{name}/`
 6. Update tests (configs, composition, snapshots, options, detection)
 
 ### Adding an Integration
-1. Create `packages/integrations/src/{category}/{name}.ts`
-2. Export from `packages/integrations/src/index.ts`
-3. Add enum value to the appropriate enum in `packages/core/src/types.ts`
-4. Wire in `packages/basic/src/integrations.ts` via enum check
+1. Add the enum value to the appropriate enum in `packages/core/src/types.ts`
+2. Create `packages/{category}/src/{name}.ts` in extensions, formats, libraries, testing or tools
+3. Register its factory in `packages/{category}/src/registry.ts` and export it from `src/index.ts`
+4. Add its plugin to the category package's dependencies
 5. Update tests (options.test.ts, detection.test.ts if auto-detectable)
 
 ## Validation & CI
 
 - **Lint**: ESLint with this repository's own config, Tilde for spelling, and Knip (run from root only)
-- **Test**: Vitest integration tests in `packages/tests` (17 test files)
+- **Test**: Vitest integration tests in `packages/tests`
 - **Build**: `tsup` for ESM bundling per package
 - **CI**: GitHub Actions — build, lint, test, CodeQL, audit, dry-run publish on every PR

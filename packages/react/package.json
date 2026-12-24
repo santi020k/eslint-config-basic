@@ -5,7 +5,7 @@
     "access": "public",
     "provenance": true
   },
-  "description": "React ESLint configuration with hooks and JSX rules",
+  "description": "React ESLint configuration with hooks and JSX rules. In maintenance mode; new projects should use @santi020k/pawl.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
