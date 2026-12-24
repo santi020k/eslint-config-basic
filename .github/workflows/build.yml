@@ -227,6 +227,8 @@ jobs:
         run: pnpm exec turbo run build --affected --concurrency=50%
       - name: Dry-run affected publish artifacts
         run: pnpm run check:publish-dry-run -- --allow-empty
+      - name: Check that affected bundles run on every platform
+        run: pnpm run check:portable-bundles -- --allow-empty
       - name: Check affected published types (attw)
         run: pnpm run check:attw -- --allow-empty
 

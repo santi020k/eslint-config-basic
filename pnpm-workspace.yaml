@@ -34,7 +34,9 @@ catalog:
   '@playwright/test': ^1.66.1
   '@santi020k/astro-doctor': 2.0.0
   '@santi020k/commitprompt': 2.1.0
-  '@santi020k/eslint-plugin-astro-doctor': 2.0.0
+  # Extensions copies this plugin into its bundle. 1.2.1 and later need Node ^22.22.3 and parse with
+  # a native Astro compiler, which runs only on the platform that built the release.
+  '@santi020k/eslint-plugin-astro-doctor': 1.2.0
   '@santi020k/pawl': 1.1.0
   '@santi020k/pawl-policy': 1.1.0
   '@santi020k/site': 1.0.0
