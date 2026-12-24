@@ -102,7 +102,8 @@ try {
   }
 
   if (manager === 'yarn') {
-    writeFileSync(join(consumerDir, '.yarnrc.yml'), 'nodeLinker: node-modules\n')
+    // In CI, Yarn refuses to create a lockfile, and this new project does not have one yet.
+    writeFileSync(join(consumerDir, '.yarnrc.yml'), 'enableImmutableInstalls: false\nnodeLinker: node-modules\n')
   }
 
   writeFileSync(
