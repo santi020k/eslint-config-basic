@@ -328,7 +328,7 @@
     "index.webp": {
       "baseDirectory": "public/og",
       "digest": "f00d33b7962eda8bad41eb9fb58bf2470ddcd27915178df2a2c83bb769d349f7",
-      "fingerprint": "c9c12211182fc6b27858f60ed171540bc9f3a057a21135c9d60f1dbd50bc080f",
+      "fingerprint": "67d3e49564861e4a5bf47728e9909fa2b2f4dbc9794be1e5af2f551dd90761e6",
       "output": "index.webp"
     },
     "packages--basic.webp": {
@@ -970,7 +970,7 @@
     "v2--guide--releases.webp": {
       "baseDirectory": "public/og",
       "digest": "1d0194e88fb5dc41de29421a03646f326500207fd99d558c165580eea8c6533f",
-      "fingerprint": "b301f5e66c5e3cd212d09501b899019707134c06d20b9c48fa73f4513a272e5c",
+      "fingerprint": "42d98145bd49ef074672834eb72dbfa0ece870af8db8d71e8919138e7f647b7b",
       "output": "v2--guide--releases.webp"
     },
     "v2--guide--runtime.webp": {
@@ -988,7 +988,7 @@
     "v2.webp": {
       "baseDirectory": "public/og",
       "digest": "942ed0cbe86a31fe284af400a7ebcfca986ebac2476b6397d3c53d42f7f5f5e0",
-      "fingerprint": "0a4dff81097a3fc85d875925afdb147f5d41b427d6f4f61e824eb71bc4b7c868",
+      "fingerprint": "190e59b4a4ea8f383f34ba9c4e2f9fd906d53c3977330a3d371d28989ec1b6c1",
       "output": "v2.webp"
     },
     "v2--packages--basic.webp": {
